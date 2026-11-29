@@ -122,7 +122,7 @@ export const CK_CSS = `
 .ck-an-kpi{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px 10px 9px;min-width:0}
 .ck-an-kpi .n{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:28px;line-height:1;color:var(--ink)}
 .ck-an-kpi .l{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:5px}
-.ck-an-kpi .s{font-size:11px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-an-kpi .s{font-size:11px;line-height:1.3;color:var(--faint);margin-top:3px}
 .ck-an-chart{margin:0 0 14px}
 .ck-an-chart svg{display:block;width:100%;height:64px}
 .ck-an-chart rect{fill:var(--accent, var(--infra));opacity:.85}

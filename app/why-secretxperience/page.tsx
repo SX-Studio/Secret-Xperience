@@ -540,20 +540,6 @@ export default function WhySecretXperience() {
           </div>
         </section>
 
-        {/* ── FOOTER ── */}
-        <footer style={{ borderTop: `0.5px solid ${S.b}`, padding: '2rem 1.5rem', background: S.bg1 }}>
-          <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-            <Link href="/" style={{ fontFamily: S.serif, fontSize: '18px', color: G, textDecoration: 'none' }}>Secret<em style={{ fontStyle: 'italic', fontWeight: 300 }}>Xperience</em></Link>
-            <div style={{ display: 'flex', gap: '1.5rem', fontSize: '13px', flexWrap: 'wrap' }}>
-              {[['/escorts','Escorts'],['/nightlife','Nightlife'],['/creators','Creators'],['/rentals','Rentals'],['/events','Events'],['/advertise','Advertise'],['/how-it-works','How it works'],['/terms','Terms'],['/privacy','Privacy']].map(([h,l]) => (
-                <Link key={h} href={h} style={{ color: S.t3, textDecoration: 'none' }}>{l}</Link>
-              ))}
-            </div>
-          </div>
-          <p style={{ maxWidth: '1100px', margin: '1.5rem auto 0', fontSize: '12px', color: S.t3, textAlign: 'center' }}>
-            © {new Date().getFullYear()} 3S.lifestyle bv · Tangendallaan 23, 1850 Grimbergen · BE 0749.661.728
-          </p>
-        </footer>
 
       </div>
     </>

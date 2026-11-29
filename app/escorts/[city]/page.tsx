@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr'
+import { cityOrFilter } from '../../lib/cities'
 import { cookies } from 'next/headers'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -104,7 +105,7 @@ export default async function EscortsCityPage({ params }: { params: { city: stri
     // Match both full name ("Belgium") and 2-letter code ("BE")
     query = query.or(`country.ilike.%${countryInfo.name}%,country.ilike.${countryInfo.code}`)
   } else {
-    query = query.ilike('city', `%${cityName}%`)
+    query = query.or(cityOrFilter(cityName))
   }
 
   const { data: listings } = await query

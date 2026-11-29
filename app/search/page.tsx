@@ -3,6 +3,7 @@ import { cookies } from 'next/headers'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { focusPosition } from '../lib/imageFocus'
+import { CITY_ALIASES, canonicalCity, cityOrFilter } from '../lib/cities'
 
 const CATEGORIES = [
   { value: 'all',           label: 'All',             icon: 'ti-layout-grid' },
@@ -17,7 +18,6 @@ const CATEGORIES = [
   { value: 'hotels',        label: 'Hotels',           icon: 'ti-bed' },
 ]
 
-const CITIES = ['All cities', 'Brussels', 'Antwerp', 'Ghent', 'Amsterdam', 'Berlin', 'Paris', 'Barcelona', 'London']
 
 const CAT_GRAD: Record<string, string> = {
   escorts:       'linear-gradient(140deg,#1a0a1a,#0d0610)',
@@ -66,6 +66,34 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
   // Escape PostgREST-significant chars and ILIKE wildcards so user input can't break parsing or match unintentionally
   const safeQ = q.replace(/[,()*\\%_]/g, ' ').trim()
 
+  // Filter chips come from what is actually listed, so no chip leads to an empty page.
+  const { data: facetRows } = await supabase.from('listings').select('category,city').eq('active', true).limit(5000)
+  const catCount: Record<string, number> = {}
+  const cityCount: Record<string, number> = {}
+  for (const r of facetRows || []) {
+    const c = String(r.category || '').toLowerCase()
+    if (c) catCount[c] = (catCount[c] || 0) + 1
+    const name = canonicalCity(r.city)
+    if (name && (category === 'all' || c.startsWith(category))) cityCount[name] = (cityCount[name] || 0) + 1
+  }
+  const categoryChips = CATEGORIES.filter(c => c.value === 'all' || c.value === category || Object.keys(catCount).some(k => k.startsWith(c.value)))
+  const topCities = Object.entries(cityCount).sort((x, y) => y[1] - x[1]).slice(0, 9).map(([name]) => name)
+  const pickedCity = city && city !== 'All cities' ? canonicalCity(city) : ''
+  const CITIES = ['All cities', ...topCities, ...(pickedCity && !topCities.includes(pickedCity) ? [pickedCity] : [])]
+
+  // Every chip keeps the other filters; only the one it changes moves (and the page resets).
+  const current: Record<string, string> = {
+    q, category: category !== 'all' ? category : '', city: city && city !== 'All cities' ? city : '',
+    sort: sort !== 'relevance' ? sort : '', verified: verified ? '1' : '', meet,
+    min: minPrice != null ? String(minPrice) : '', max: maxPrice != null ? String(maxPrice) : '',
+  }
+  const href = (over: Record<string, string>) => {
+    const p = new URLSearchParams()
+    for (const [k, v] of Object.entries({ ...current, ...over })) if (v) p.set(k, v)
+    const qs = p.toString()
+    return qs ? `/search?${qs}` : '/search'
+  }
+
   let query = supabase
     .from('listings')
     .select('id,title,description,category,subcategory,city,country,price_from,price_to,verified,premium,trending,meet_type,featured_until,tags,images,image_focus', { count: 'exact' })
@@ -73,12 +101,14 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
 
   if (safeQ) {
     const pattern = `%${safeQ}%`
+    // "brussels" must also find ads whose city is stored as "Brussel" or "Bruxelles"
+    const cityHit = CITY_ALIASES[canonicalCity(safeQ)] ? ',' + cityOrFilter(safeQ) : ''
     query = query.or(
-      `title.ilike.${pattern},description.ilike.${pattern},city.ilike.${pattern},subcategory.ilike.${pattern}`
+      `title.ilike.${pattern},description.ilike.${pattern},city.ilike.${pattern},subcategory.ilike.${pattern}${cityHit}`
     )
   }
   if (category && category !== 'all') query = query.ilike('category', category + '%')
-  if (city && city !== 'All cities') query = query.ilike('city', city + '%')
+  if (city && city !== 'All cities') query = query.or(cityOrFilter(city))
   if (verified) query = query.eq('verified', true)
   if (meet) query = query.or(`meet_type.eq.${meet},meet_type.eq.both`)
   if (minPrice != null) query = query.gte('price_from', minPrice)
@@ -183,10 +213,10 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
 
           {/* CATEGORY PILLS */}
           <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px', marginBottom: '1.5rem', scrollbarWidth: 'none' }}>
-            {CATEGORIES.map(cat => (
+            {categoryChips.map(cat => (
               <Link
                 key={cat.value}
-                href={`/search?${new URLSearchParams({ ...(q && { q }), category: cat.value, ...(city && city !== 'All cities' && { city }), ...(sort !== 'relevance' && { sort }) }).toString()}`}
+                href={href({ category: cat.value === 'all' ? '' : cat.value })}
                 className={`s-cat-pill${category === cat.value ? ' active' : ''}`}
               >
                 <i className={`ti ${cat.icon}`} style={{ fontSize: '13px' }} />
@@ -199,11 +229,11 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '2rem', flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', flex: 1 }}>
               {CITIES.map(c => {
-                const isActive = (c === 'All cities' && (!city || city === 'All cities')) || city === c
+                const isActive = c === 'All cities' ? !pickedCity : pickedCity === c
                 return (
                   <Link
                     key={c}
-                    href={`/search?${new URLSearchParams({ ...(q && { q }), ...(category !== 'all' && { category }), city: c === 'All cities' ? '' : c, ...(sort !== 'relevance' && { sort }) }).toString()}`}
+                    href={href({ city: c === 'All cities' ? '' : c })}
                     style={{ fontSize: '12px', padding: '4px 12px', borderRadius: '12px', border: `0.5px solid ${isActive ? 'var(--gbrd)' : 'var(--b)'}`, background: isActive ? 'var(--gbg)' : 'transparent', color: isActive ? 'var(--gold)' : 'var(--t3)', textDecoration: 'none', whiteSpace: 'nowrap' }}
                   >
                     {c}
@@ -215,7 +245,7 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
               {[{ v: 'relevance', label: 'Relevant' }, { v: 'price_asc', label: 'Price ↑' }, { v: 'price_desc', label: 'Price ↓' }].map(s => (
                 <Link
                   key={s.v}
-                  href={`/search?${new URLSearchParams({ ...(q && { q }), ...(category !== 'all' && { category }), ...(city && city !== 'All cities' && { city }), sort: s.v }).toString()}`}
+                  href={href({ sort: s.v === 'relevance' ? '' : s.v })}
                   style={{ fontSize: '12px', padding: '4px 12px', borderRadius: '12px', border: `0.5px solid ${sort === s.v ? 'var(--gbrd)' : 'var(--b)'}`, background: sort === s.v ? 'var(--gbg)' : 'transparent', color: sort === s.v ? 'var(--gold)' : 'var(--t3)', textDecoration: 'none', whiteSpace: 'nowrap' }}
                 >
                   {s.label}
@@ -230,19 +260,21 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
             {category !== 'all' && <input type="hidden" name="category" value={category} />}
             {city && city !== 'All cities' && <input type="hidden" name="city" value={city} />}
             {sort !== 'relevance' && <input type="hidden" name="sort" value={sort} />}
+            {verified && <input type="hidden" name="verified" value="1" />}
+            {meet && <input type="hidden" name="meet" value={meet} />}
 
             {/* Verified toggle */}
-            <button type="submit" name="verified" value={verified ? '' : '1'}
-              style={{ height: 32, padding: '0 14px', borderRadius: 20, border: `0.5px solid ${verified ? 'var(--gbrd)' : 'var(--b)'}`, background: verified ? 'var(--gbg)' : 'transparent', color: verified ? 'var(--gold)' : 'var(--t3)', fontSize: 12, cursor: 'pointer', fontFamily: 'var(--sans)', display: 'flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap' }}>
+            <Link href={href({ verified: verified ? '' : '1' })}
+              style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', height: 32, padding: '0 14px', borderRadius: 20, border: `0.5px solid ${verified ? 'var(--gbrd)' : 'var(--b)'}`, background: verified ? 'var(--gbg)' : 'transparent', color: verified ? 'var(--gold)' : 'var(--t3)', fontSize: 12, cursor: 'pointer', fontFamily: 'var(--sans)', gap: 5, whiteSpace: 'nowrap' }}>
               ✓ Verified only
-            </button>
+            </Link>
 
             {/* Meet type */}
             {(['', 'incall', 'outcall'] as const).map(m => (
-              <button key={m || 'all'} type="submit" name="meet" value={m}
-                style={{ height: 32, padding: '0 14px', borderRadius: 20, border: `0.5px solid ${meet === m ? 'var(--gbrd)' : 'var(--b)'}`, background: meet === m ? 'var(--gbg)' : 'transparent', color: meet === m ? 'var(--gold)' : 'var(--t3)', fontSize: 12, cursor: 'pointer', fontFamily: 'var(--sans)', whiteSpace: 'nowrap' }}>
+              <Link key={m || 'all'} href={href({ meet: m })}
+                style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', height: 32, padding: '0 14px', borderRadius: 20, border: `0.5px solid ${meet === m ? 'var(--gbrd)' : 'var(--b)'}`, background: meet === m ? 'var(--gbg)' : 'transparent', color: meet === m ? 'var(--gold)' : 'var(--t3)', fontSize: 12, cursor: 'pointer', fontFamily: 'var(--sans)', whiteSpace: 'nowrap' }}>
                 {m === '' ? 'Any location' : m === 'incall' ? 'Incall' : 'Outcall'}
-              </button>
+              </Link>
             ))}
 
             <div className="s-price-row" style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>

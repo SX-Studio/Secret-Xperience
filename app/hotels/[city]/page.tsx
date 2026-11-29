@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr'
+import { cityOrFilter } from '../../lib/cities'
 import { cookies } from 'next/headers'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -64,7 +65,7 @@ export default async function HotelsCityPage({ params }: { params: { city: strin
     .select('id, title, category, city, price_from, images, verified, premium, tags')
     .eq('active', true)
     .in('category', ['hotels', 'hotel'])
-    .ilike('city', `%${cityName}%`)
+    .or(cityOrFilter(cityName))
     .order('premium', { ascending: false })
     .limit(48)
 

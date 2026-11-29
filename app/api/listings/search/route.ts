@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
+import { cityOrFilter } from '../../../lib/cities'
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
@@ -40,7 +41,7 @@ export async function GET(req: NextRequest) {
     }
   }
   if (category && category !== 'all') query = query.ilike('category', category + '%')
-  if (city) query = query.ilike('city', city + '%')
+  if (city) query = query.or(cityOrFilter(city.replace(/[%_(),"\\]/g, ' ')))
   if (verified) query = query.eq('verified', true)
   if (meetType) query = query.or(`meet_type.eq.${meetType},meet_type.eq.both`)
   if (minPrice) query = query.gte('price_from', parseInt(minPrice))

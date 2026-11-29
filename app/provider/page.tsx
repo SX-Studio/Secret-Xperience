@@ -122,7 +122,7 @@ export default function AdvertiserHubPage() {
     async function init() {
       const { data: { user }, error } = await supabase.auth.getUser()
       if (error || !user) {
-        window.location.href = '/login?next=/advertiser'
+        window.location.href = '/login?next=/provider'
         return
       }
       setUserId(user.id)

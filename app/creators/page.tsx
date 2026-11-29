@@ -55,12 +55,16 @@ export default async function CreatorsPage() {
 
   const { data: postRows } = await supabase
     .from('creator_posts')
-    .select('id, caption, media_url, media_type, created_at, creator:profiles!creator_id(id, full_name, username, avatar_url, verified, external_links)')
+    .select('id, caption, media_url, media_type, created_at, creator:profiles!creator_id(id, full_name, username, avatar_url, verified, external_links, studio_config)')
     .eq('active', true)
     .order('created_at', { ascending: false })
     .limit(200)
 
-  const posts = (postRows || []) as any[]
+  // A creator's page (/c/<username>) only exists once they publish their studio, so a
+  // post is shown only when its card has somewhere to go. The config itself stays server-side.
+  const posts = ((postRows || []) as any[])
+    .filter(p => p.creator?.username && p.creator?.studio_config?.published === true)
+    .map(p => ({ ...p, creator: { ...p.creator, studio_config: undefined } }))
 
   // Full directory of published content-creator profiles (role = 'creator' and
   // they have clicked "Upload profile" → studio_config.published). Read with the

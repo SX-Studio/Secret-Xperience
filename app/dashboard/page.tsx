@@ -1925,7 +1925,7 @@ export default function DashboardPage() {
               {(profile?.role === 'provider' || profile?.role === 'creator' || profile?.role === 'venue') && (
                 <button
                   className="db-quick-btn-gold"
-                  onClick={() => window.location.href = '/advertiser'}
+                  onClick={() => window.location.href = '/provider'}
                 >
                   Advertiser Hub →
                 </button>

@@ -2402,6 +2402,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
             </div>
           </div>
           <div
+            className="sx-partners"
             style={{
               display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px,100%), 1fr))', gap: '1.25rem',
             }}

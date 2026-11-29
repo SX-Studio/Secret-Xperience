@@ -1814,3 +1814,18 @@ html.pride-mode ::selection { background: rgba(185,107,216,0.45); }
 @media(max-width:640px){
   .sx-stat-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:1.25rem!important;gap:1rem!important}
 }
+
+/* Curated partner banners (homepage): owner 2026-11-29 — on phones half the
+   size, two side by side. Cards carry inline styles, hence !important. */
+@media(max-width:768px){
+  .sx-partners{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .sx-partners>a>div{min-height:118px!important;padding:10px!important;border-radius:13px!important;gap:8px!important}
+  .sx-partners img[src*="sdc-logo"]{height:40px!important}
+  .sx-partners>a>div>div>div{font-size:7.5px!important;letter-spacing:.08em!important}
+  .sx-partners span[style*="inline-flex"]{font-size:10px!important;padding:7px 9px!important;gap:4px!important;border-radius:8px!important}
+  .sx-partners>a>div>div[style*="flex-end"]{gap:6px!important}
+  .sx-partners>a>div>div[style*="padding"]{padding:8px 10px 10px!important;gap:6px!important}
+  .sx-partners div[style*="Cormorant"]{font-size:11px!important}
+  .sx-partners span[style*="34px"]{font-size:19px!important}
+  .sx-partners a[href*="thepornlinks"] div[style*="Cormorant"]{display:none}
+}

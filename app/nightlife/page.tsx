@@ -668,7 +668,7 @@ export default async function NightlifePage() {
                 <span key={t} style={{ padding: '6px 14px', background: 'rgba(255,255,255,0.92)', borderRadius: 20, color: '#2a2a2a', fontSize: 12, fontWeight: 600 }}>{t}</span>
               ))}
             </div>
-            <span style={{ marginTop: 6, display: 'inline-block', padding: '11px 26px', background: '#ff5f7e', borderRadius: 10, color: '#fff', fontSize: 13.5, fontWeight: 700, letterSpacing: '0.03em' }}>Ontdek venues wereldwijd →</span>
+            <span style={{ marginTop: 6, display: 'inline-block', padding: '11px 26px', background: '#ff5f7e', borderRadius: 10, color: '#fff', fontSize: 13.5, fontWeight: 700, letterSpacing: '0.03em' }}>Discover venues worldwide →</span>
           </div>
         </a>
       </div>

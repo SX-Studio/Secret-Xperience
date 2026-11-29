@@ -14,15 +14,15 @@ type Deal = {
 }
 
 const ALL_INCLUSIVE: Deal[] = [
-  { name: 'Hotel Las Águilas Tenerife, Affiliated by Meliá', loc: 'Puerto de la Cruz, Spanje', slug: 'las-aguilas-tenerife', stars: 4, rating: 4.0, reviews: 1614, nights: 4, dates: '16 – 20 nov', from: 720, allInclusive: true, grad: 'linear-gradient(140deg,#1f4a52,#0b1c1e)' },
-  { name: 'Checkin Bungalows Atlántida', loc: 'Los Cristianos, Spanje', slug: 'checkin-bungalows-atlantida', stars: 3, rating: 3.0, reviews: 2046, nights: 5, dates: '12 – 17 okt', from: 671, allInclusive: true, grad: 'linear-gradient(140deg,#245266,#0b1a22)' },
-  { name: 'Ona Alborada', loc: 'Buzanada, Spanje', slug: 'ona-alborada', stars: 3, rating: 3.5, reviews: 660, nights: 5, dates: '21 – 26 sep', from: 646, allInclusive: true, flash: true, grad: 'linear-gradient(140deg,#2a5560,#0d1c20)' },
+  { name: 'Hotel Las Águilas Tenerife, Affiliated by Meliá', loc: 'Puerto de la Cruz, Spain', slug: 'las-aguilas-tenerife', stars: 4, rating: 4.0, reviews: 1614, nights: 4, dates: '16 – 20 nov', from: 720, allInclusive: true, grad: 'linear-gradient(140deg,#1f4a52,#0b1c1e)' },
+  { name: 'Checkin Bungalows Atlántida', loc: 'Los Cristianos, Spain', slug: 'checkin-bungalows-atlantida', stars: 3, rating: 3.0, reviews: 2046, nights: 5, dates: '12 – 17 okt', from: 671, allInclusive: true, grad: 'linear-gradient(140deg,#245266,#0b1a22)' },
+  { name: 'Ona Alborada', loc: 'Buzanada, Spain', slug: 'ona-alborada', stars: 3, rating: 3.5, reviews: 660, nights: 5, dates: '21 – 26 sep', from: 646, allInclusive: true, flash: true, grad: 'linear-gradient(140deg,#2a5560,#0d1c20)' },
 ]
 
 const FLASH_SALE: Deal[] = [
-  { name: 'Ilunion Bel-Art', loc: 'Barcelona, Spanje', slug: 'ilunion-bel-art', stars: 4, rating: 4.0, reviews: 549, nights: 2, dates: '2 – 4 okt', from: 394, flash: true, grad: 'linear-gradient(140deg,#3a2e40,#160f1c)' },
-  { name: 'behotelisboa', loc: 'Lissabon, Portugal', slug: 'behotelisboa', stars: 4, rating: 4.5, reviews: 846, nights: 2, dates: '22 – 24 jan', from: 197, flash: true, grad: 'linear-gradient(140deg,#3a3320,#18120a)' },
-  { name: 'Hôtel Aqua Mirage Club & Aqua Parc – All Inclusive – Marrakech', loc: 'Marrakesh, Marokko', slug: 'aqua-mirage-marrakech', stars: 4, rating: 4.0, reviews: 9191, nights: 3, dates: '19 – 22 nov', from: 390, allInclusive: true, flash: true, grad: 'linear-gradient(140deg,#4a3320,#1c1008)' },
+  { name: 'Ilunion Bel-Art', loc: 'Barcelona, Spain', slug: 'ilunion-bel-art', stars: 4, rating: 4.0, reviews: 549, nights: 2, dates: '2 – 4 okt', from: 394, flash: true, grad: 'linear-gradient(140deg,#3a2e40,#160f1c)' },
+  { name: 'behotelisboa', loc: 'Lisbon, Portugal', slug: 'behotelisboa', stars: 4, rating: 4.5, reviews: 846, nights: 2, dates: '22 – 24 jan', from: 197, flash: true, grad: 'linear-gradient(140deg,#3a3320,#18120a)' },
+  { name: 'Hôtel Aqua Mirage Club & Aqua Parc – All Inclusive – Marrakech', loc: 'Marrakesh, Morocco', slug: 'aqua-mirage-marrakech', stars: 4, rating: 4.0, reviews: 9191, nights: 3, dates: '19 – 22 nov', from: 390, allInclusive: true, flash: true, grad: 'linear-gradient(140deg,#4a3320,#1c1008)' },
 ]
 
 type Tile = { city: string; slug: string; from: number; grad: string }
@@ -74,13 +74,13 @@ function DealCard({ d }: { d: Deal }) {
           <span style={{ fontSize: '11px', color: 'var(--t2)' }}>● {d.rating.toFixed(1)} · {d.reviews.toLocaleString('nl-BE')} reviews</span>
         </div>
         <div style={{ fontSize: '12px', color: 'var(--t2)', lineHeight: 1.6 }}>
-          {d.nights} nachten · {d.dates}<br />
-          Vlucht inbegrepen · Brussel{d.allInclusive ? <><br />All-inclusive</> : null}
+          {d.nights} nights<br />
+          Flight included · from Brussels{d.allInclusive ? <><br />All-inclusive</> : null}
         </div>
         <div style={{ marginTop: 'auto', paddingTop: '6px' }}>
-          <span style={{ fontSize: '11px', color: 'var(--t3)' }}>vanaf </span>
+          <span style={{ fontSize: '11px', color: 'var(--t3)' }}>from </span>
           <span style={{ fontSize: '22px', fontWeight: 700, color: 'var(--gold)' }}>€{d.from}</span>
-          <span style={{ fontSize: '11px', color: 'var(--t3)' }}> / persoon</span>
+          <span style={{ fontSize: '11px', color: 'var(--t3)' }}> / person</span>
         </div>
       </div>
     </a>
@@ -128,7 +128,7 @@ export default function HolidayDeals() {
       </div>
 
       <div style={{ textAlign: 'center', fontSize: '11px', color: 'var(--t3)', marginTop: '1.75rem' }}>
-        Prijzen per persoon, indicatief · vluchten vanaf Brussel · boeking &amp; actuele beschikbaarheid bij onze reispartner.
+        Prices per person, indicative · flights from Brussels · booking &amp; current availability with our travel partner.
       </div>
       <style dangerouslySetInnerHTML={{ __html: `.hd-card:hover{ transform:translateY(-3px); border-color:var(--gbrd,rgba(197,160,90,0.4)) !important; }` }} />
     </div>

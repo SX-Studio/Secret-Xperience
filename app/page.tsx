@@ -3128,7 +3128,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
           </span>
           <div style="font-family:var(--serif);font-size:clamp(20px,3vw,28px);color:#fff;line-height:1.2;text-shadow:0 2px 12px rgba(0,0,0,0.8);">Brussels&apos; most <em style="font-style:italic;color:#ff9ec4;">exclusive escort agency</em></div>
           <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;text-shadow:0 1px 8px rgba(0,0,0,0.8);">High-class companions, hotel &amp; home visits, dinner dates — discreet en stijlvol.</div>
-          <span style="display:inline-block;padding:12px 28px;background:linear-gradient(90deg,#ff5c8a,#e0356e);border-radius:10px;color:#fff;font:600 13.5px var(--sans);letter-spacing:0.03em;">Bezoek Victoria Secret Garden →</span>
+          <span style="display:inline-block;padding:12px 28px;background:linear-gradient(90deg,#ff5c8a,#e0356e);border-radius:10px;color:#fff;font:600 13.5px var(--sans);letter-spacing:0.03em;">Visit Victoria Secret Garden →</span>
         </div>
       </a>
       </div>

@@ -350,7 +350,7 @@ function AppStyle() {
         {story(PROFILES[2].img, green, PROFILES[2].href)}
         {story(PROFILES[3].img, 'linear-gradient(140deg,#e8c97e,#c5883f)', PROFILES[3].href)}
         {story(PROFILES[4].img, 'linear-gradient(140deg,#b45cff,#7a4dff)', PROFILES[4].href)}
-        <span style={{ fontSize: 12, color: '#c9a3b1', marginLeft: 6, whiteSpace: 'nowrap' }}><b style={{ color: '#26d4a0' }}>●</b> groen = nu beschikbaar</span>
+        <span style={{ fontSize: 12, color: '#c9a3b1', marginLeft: 6, whiteSpace: 'nowrap' }}><b style={{ color: '#26d4a0' }}>●</b> green = available now</span>
       </div>
       <div style={{ display: 'flex', gap: 16, overflowX: 'auto', marginBottom: 30, paddingBottom: 6 }}>
         {cc(PROFILES[0], '● NU BESCHIKBAAR', green)}
@@ -453,7 +453,7 @@ export default function HeroThemes() {
             ? { position: 'fixed', top: panelPos?.top ?? 70, left: panelPos?.left ?? 8, width: panelPos?.width ?? 228, maxHeight: panelPos?.maxHeight ?? '70vh', zIndex: 2147483000, background: 'rgba(14,10,16,0.98)', border: '0.5px solid rgba(197,160,90,0.35)', borderRadius: 16, padding: 10, boxShadow: '0 20px 60px rgba(0,0,0,0.6)', backdropFilter: 'blur(12px)', overflowY: 'auto', WebkitOverflowScrolling: 'touch', overscrollBehavior: 'contain' }
             : { marginBottom: 10, background: 'rgba(14,10,16,0.97)', border: '0.5px solid rgba(197,160,90,0.35)', borderRadius: 16, padding: 10, width: 228, boxShadow: '0 20px 60px rgba(0,0,0,0.6)', backdropFilter: 'blur(12px)', maxHeight: '60vh', overflowY: 'auto' }
           }>
-            <div style={{ fontSize: 10, letterSpacing: '.14em', color: 'rgba(197,160,90,0.7)', textTransform: 'uppercase', padding: '4px 8px 8px' }}>✨ Kies jouw look</div>
+            <div style={{ fontSize: 10, letterSpacing: '.14em', color: 'rgba(197,160,90,0.7)', textTransform: 'uppercase', padding: '4px 8px 8px' }}>✨ Choose your look</div>
             <button onClick={() => { setTheme(''); setOpen(false) }} style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '9px 10px', background: theme === '' ? 'rgba(197,160,90,0.14)' : 'transparent', border: 'none', borderRadius: 10, cursor: 'pointer', color: '#ece8e1', fontSize: 13, fontFamily: 'inherit', textAlign: 'left' }}>
               <span style={{ display: 'inline-flex' }}><span style={{ width: 14, height: 14, borderRadius: '50%', background: '#c5a05a' }} /><span style={{ width: 14, height: 14, borderRadius: '50%', background: '#1a1024', marginLeft: -5 }} /></span>
               Klassiek {theme === '' && '✓'}
@@ -469,10 +469,10 @@ export default function HeroThemes() {
             ))}
           </div>
         )}
-        <button ref={btnRef} className={inNav ? 'sx-look-btn' : undefined} aria-expanded={open} onClick={(e) => { e.stopPropagation(); setOpen(o => !o) }} aria-label="Kies jouw look" style={inNav
+        <button ref={btnRef} className={inNav ? 'sx-look-btn' : undefined} aria-expanded={open} onClick={(e) => { e.stopPropagation(); setOpen(o => !o) }} aria-label="Choose your look" style={inNav
           ? { display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(14,10,16,0.85)', border: '0.5px solid rgba(197,160,90,0.4)', borderRadius: 999, padding: '6px 12px', color: '#e8c97e', fontSize: 12.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' }
           : { display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(14,10,16,0.95)', border: '0.5px solid rgba(197,160,90,0.5)', borderRadius: 999, padding: '10px 16px', color: '#e8c97e', fontSize: 13, fontWeight: 600, cursor: 'pointer', boxShadow: '0 10px 30px rgba(0,0,0,0.5)', fontFamily: 'inherit' }}>
-          🎨 <span className="sx-look-label">{active ? active.name : 'Kies jouw look'}</span>
+          🎨 <span className="sx-look-label">{active ? active.name : 'Choose your look'}</span>
         </button>
       </div>
   )

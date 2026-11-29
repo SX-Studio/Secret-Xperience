@@ -188,6 +188,10 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
 
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '2rem 1.5rem 6rem' }}>
 
+          <h1 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(26px,4vw,38px)', fontWeight: 400, lineHeight: 1.15, margin: '0 0 1.25rem', color: 'var(--t)' }}>
+            {q ? <>Results for <em style={{ fontStyle: 'italic', color: 'var(--gold)' }}>“{q}”</em></> : 'Browse all listings'}
+          </h1>
+
           {/* SEARCH BAR */}
           <div style={{ position: 'relative', maxWidth: '640px', margin: '0 auto 2.5rem' }}>
             <i className="ti ti-search" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'var(--t3)', fontSize: '18px', pointerEvents: 'none' }} />

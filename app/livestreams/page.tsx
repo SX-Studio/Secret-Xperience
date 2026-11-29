@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '../lib/supabase'
+import SiteFooter from '../components/SiteFooter'
 
 export default function LiveStreamsPage() {
   const [streams, setStreams] = useState<any[]>([])
@@ -125,6 +126,7 @@ export default function LiveStreamsPage() {
           All performers are verified SecretXperience advertisers, consenting adults aged 18+. By watching you confirm you are 18 or older and agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.
         </div>
       </div>
+      <SiteFooter />
     </>
   )
 }

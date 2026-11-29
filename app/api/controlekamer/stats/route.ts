@@ -1,7 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
-import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
-import { verifyGrant, GRANT_COOKIE } from '../../../lib/controlekamer'
+import { controlRoomAccess } from '../../../lib/controlRoomAccess'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,10 +12,9 @@ function admin() {
   )
 }
 
-// Aggregate-only counts for the control-room dashboard. Grant-gated; no PII leaves here.
+// Aggregate-only counts for the control-room dashboard. Control-room access only; no PII leaves here.
 export async function GET() {
-  const grant = verifyGrant(cookies().get(GRANT_COOKIE)?.value)
-  if (!grant) return NextResponse.json({ error: 'locked' }, { status: 401 })
+  if (!(await controlRoomAccess())) return NextResponse.json({ error: 'locked' }, { status: 401 })
 
   const db = admin()
   const head = () => ({ count: 'exact' as const, head: true })

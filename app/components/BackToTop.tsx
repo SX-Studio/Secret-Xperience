@@ -10,6 +10,8 @@ export default function BackToTop() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
+    // The control room is a dense data screen; a floating button there covers figures.
+    if (window.location.pathname.startsWith('/controlekamer')) return
     const onScroll = () => setVisible(window.scrollY > 400)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })

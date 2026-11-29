@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { CK_GROUPS } from '../data/controlekamer'
 import { CK_CSS } from './styles'
+import Analytics from './Analytics'
 
 type Stats = {
   listings: number; pendingListings: number; users: number; advertisers: number
@@ -13,7 +14,7 @@ function ArrowIcon() {
   return <svg viewBox="0 0 24 24" className="ck-ic ck-arr" width="16" height="16"><path d="M7 17L17 7M9 7h8v8"/></svg>
 }
 
-export default function ControlRoom() {
+export default function ControlRoom({ via }: { via: 'grant' | 'admin' }) {
   const [stats, setStats] = useState<Stats | null>(null)
   const [locking, setLocking] = useState(false)
 
@@ -28,13 +29,13 @@ export default function ControlRoom() {
   }
 
   const statCards: { n: number | string; l: string; alert?: boolean }[] = stats ? [
-    { n: stats.listings, l: 'Advertenties' },
+    { n: stats.listings, l: 'Listings' },
     { n: stats.pendingListings, l: 'In review', alert: stats.pendingListings > 0 },
-    { n: stats.pendingVerifications, l: 'Verificaties', alert: stats.pendingVerifications > 0 },
+    { n: stats.pendingVerifications, l: 'Verifications', alert: stats.pendingVerifications > 0 },
     { n: stats.openReports, l: 'Open reports', alert: stats.openReports > 0 },
-    { n: stats.users, l: 'Leden' },
-    { n: stats.advertisers, l: 'Adverteerders' },
-    { n: stats.subscribers, l: 'Nieuwsbrief' },
+    { n: stats.users, l: 'Members' },
+    { n: stats.advertisers, l: 'Advertisers' },
+    { n: stats.subscribers, l: 'Newsletter' },
   ] : []
 
   return (
@@ -43,19 +44,28 @@ export default function ControlRoom() {
       <div className="ck-wrap">
         <div className="ck-top">
           <div>
-            <div className="ck-eyebrow">Controlekamer · Command Centre</div>
+            <div className="ck-eyebrow">Control Room · Command Centre</div>
             <h1 className="ck-serif ck-h1"><span className="a">SX.eu</span> <span style={{ color: 'var(--faint)' }}>×</span> <span className="b">Content24</span></h1>
-            <p className="ck-sub">Eén scherm om beide websites te besturen — alle backends, dashboards en programma’s die aan SX &amp; Content24 gekoppeld zijn.</p>
+            <p className="ck-sub">One screen to run both websites: every backend, dashboard and program linked to SX &amp; Content24.</p>
           </div>
           <div className="ck-top-actions">
-            <span className="ck-pill">
-              <svg viewBox="0 0 24 24" className="ck-ic" width="14" height="14"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              Sessie · 12u geldig
-            </span>
-            <button className="ck-lock" onClick={lock} disabled={locking}>
-              <svg viewBox="0 0 24 24" className="ck-ic" width="14" height="14"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-              {locking ? 'Vergrendelen…' : 'Vergrendel'}
-            </button>
+            {via === 'admin' ? (
+              <span className="ck-pill">
+                <svg viewBox="0 0 24 24" className="ck-ic" width="14" height="14"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+                Signed in as admin
+              </span>
+            ) : (
+              <>
+                <span className="ck-pill">
+                  <svg viewBox="0 0 24 24" className="ck-ic" width="14" height="14"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  Session · valid 12h
+                </span>
+                <button className="ck-lock" onClick={lock} disabled={locking}>
+                  <svg viewBox="0 0 24 24" className="ck-ic" width="14" height="14"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+                  {locking ? 'Locking…' : 'Lock'}
+                </button>
+              </>
+            )}
           </div>
         </div>
 
@@ -66,12 +76,14 @@ export default function ControlRoom() {
               <div className="l">{s.l}</div>
             </div>
           )) : Array.from({ length: 7 }).map((_, i) => (
-            <div key={i} className="ck-stat"><div className="n" style={{ color: 'var(--faint)' }}>—</div><div className="l">laden…</div></div>
+            <div key={i} className="ck-stat"><div className="n" style={{ color: 'var(--faint)' }}>—</div><div className="l">loading…</div></div>
           ))}
         </div>
 
+        <Analytics />
+
         <div className="ck-section-h">
-          <h2>Backend &amp; gekoppelde programma’s</h2>
+          <h2>Backend &amp; linked programs</h2>
           <span className="tag">{CK_GROUPS.reduce((n, g) => n + g.links.length, 0)} links</span>
         </div>
         <div className="ck-grid">
@@ -86,7 +98,7 @@ export default function ControlRoom() {
                     <li key={link.name}>
                       <a href={link.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
                         <div className="ck-ln">
-                          <div className="t">{link.name}{link.configure && <span className="ck-cfg" title="URL nog te bevestigen">check url</span>}</div>
+                          <div className="t">{link.name}{link.configure && <span className="ck-cfg" title="URL still to be confirmed">check url</span>}</div>
                           <div className="d">{link.desc}</div>
                         </div>
                         <ArrowIcon />
@@ -101,7 +113,7 @@ export default function ControlRoom() {
 
         <div className="ck-foot">
           <span>SX × Content24 · Front &amp; Backend API</span>
-          <span>Toegang via QR · GSM 2FA</span>
+          <span>Access: admin sign-in or QR</span>
         </div>
       </div>
     </div>

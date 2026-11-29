@@ -24,6 +24,8 @@ export default function PageviewTracker() {
   const pathname = usePathname()
 
   useEffect(() => {
+    // Back-office pages are our own visits, not audience.
+    if (!pathname || pathname.startsWith('/admin') || pathname.startsWith('/controlekamer')) return
     try {
       const params = new URLSearchParams(window.location.search)
       const payload = JSON.stringify({

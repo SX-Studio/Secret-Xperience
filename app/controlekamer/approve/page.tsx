@@ -30,7 +30,7 @@ export default function ApprovePage() {
         if (!r.ok) { setPhase('error'); return }
         const j = await r.json()
         setInfo(j)
-        if (j.status !== 'pending') { setResult({ ok: false, text: `Deze aanvraag is al ${j.status}.` }); setPhase('done'); return }
+        if (j.status !== 'pending') { setResult({ ok: false, text: `This request is already ${j.status}.` }); setPhase('done'); return }
         setPhase('ready')
       } catch { setPhase('error') }
     })()
@@ -44,16 +44,16 @@ export default function ApprovePage() {
         body: JSON.stringify({ token, action }),
       })
       const j = await r.json()
-      if (!r.ok) { setResult({ ok: false, text: j.error === 'expired' ? 'De code is verlopen.' : 'Kon niet verwerken.' }) }
+      if (!r.ok) { setResult({ ok: false, text: j.error === 'expired' ? 'The code has expired.' : 'Could not process the request.' }) }
       else if (action === 'approve') setResult({
         ok: true,
         text: j.otpRequired
-          ? 'Goedgekeurd. We stuurden een SMS-code — voer die nu in op de desktop om af te ronden.'
-          : 'Desktop goedgekeurd. Je kan verder op de computer.',
+          ? 'Approved. We sent an SMS code. Enter it on the desktop to finish.'
+          : 'Desktop approved. You can continue on the computer.',
       })
-      else setResult({ ok: false, text: 'Aanvraag geweigerd.' })
+      else setResult({ ok: false, text: 'Request denied.' })
       setPhase('done')
-    } catch { setResult({ ok: false, text: 'Netwerkfout.' }); setPhase('done') }
+    } catch { setResult({ ok: false, text: 'Network error.' }); setPhase('done') }
     finally { setWorking(false) }
   }
 
@@ -63,39 +63,39 @@ export default function ApprovePage() {
     <div className="ck ck-appr">
       <style>{CK_CSS}</style>
       <div className="ck-appr-card">
-        <div className="ck-eyebrow">Controlekamer · Goedkeuring</div>
-        <h1 className="ck-serif">Desktop toegang</h1>
+        <div className="ck-eyebrow">Control Room · Approval</div>
+        <h1 className="ck-serif">Desktop access</h1>
 
-        {phase === 'checking' && <p className="ck-lede">Bezig met controleren…</p>}
+        {phase === 'checking' && <p className="ck-lede">Checking…</p>}
 
         {phase === 'anon' && (
           <>
-            <p className="ck-lede">Log in als admin om deze desktop goed te keuren.</p>
-            <a className="ck-authlink" href={nextUrl}>Inloggen →</a>
+            <p className="ck-lede">Sign in as admin to approve this desktop.</p>
+            <a className="ck-authlink" href={nextUrl}>Sign in →</a>
           </>
         )}
 
-        {phase === 'forbidden' && <p className="ck-lede">Dit account heeft geen admin-rechten voor de controlekamer.</p>}
+        {phase === 'forbidden' && <p className="ck-lede">This account has no admin rights for the control room.</p>}
 
-        {phase === 'error' && <p className="ck-lede">Ongeldige of verlopen goedkeuringslink.</p>}
+        {phase === 'error' && <p className="ck-lede">Invalid or expired approval link.</p>}
 
         {phase === 'ready' && info && (
           <>
-            <p className="ck-lede">Een desktop vraagt toegang tot de controlekamer. Controleer of de code hieronder <b>exact</b> overeenkomt met wat op je scherm staat.</p>
+            <p className="ck-lede">A desktop is asking for access to the control room. Check that the code below matches <b>exactly</b> what is on that screen.</p>
             <div className="ck-appr-code">
-              <div className="l">Vergelijk deze code</div>
+              <div className="l">Compare this code</div>
               <div className="c">{info.code}</div>
             </div>
             <div className="ck-meta">
-              {info.device && <div><span>Toestel</span><b>{info.device.slice(0, 60)}</b></div>}
+              {info.device && <div><span>Device</span><b>{info.device.slice(0, 60)}</b></div>}
               {info.ip && <div><span>IP</span><b>{info.ip}</b></div>}
-              {info.created_at && <div><span>Aangevraagd</span><b>{new Date(info.created_at).toLocaleTimeString()}</b></div>}
+              {info.created_at && <div><span>Requested</span><b>{new Date(info.created_at).toLocaleTimeString()}</b></div>}
             </div>
             <div className="ck-appr-actions">
-              <button className="ck-deny" onClick={() => decide('deny')} disabled={working}>Weigeren</button>
-              <button className="ck-approve" onClick={() => decide('approve')} disabled={working}>{working ? '…' : 'Goedkeuren'}</button>
+              <button className="ck-deny" onClick={() => decide('deny')} disabled={working}>Deny</button>
+              <button className="ck-approve" onClick={() => decide('approve')} disabled={working}>{working ? '…' : 'Approve'}</button>
             </div>
-            <p className="ck-warn">Keur alleen goed als jij deze desktop nu zelf opent. De toegang blijft 12 uur geldig.</p>
+            <p className="ck-warn">Only approve if you are opening this desktop yourself right now. Access stays valid for 12 hours.</p>
           </>
         )}
 

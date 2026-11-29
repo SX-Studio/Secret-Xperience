@@ -93,7 +93,7 @@ export default function DiscoverPage() {
       setUserId(session.user.id)
       const { count } = await supabase
         .from('favorites')
-        .select('id', { count: 'exact', head: true })
+        .select('listing_id', { count: 'exact', head: true }) // the table has no id column
         .eq('user_id', session.user.id)
       setSavedCount(count || 0)
     })

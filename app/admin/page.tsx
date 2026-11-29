@@ -628,7 +628,7 @@ export default function AdminPage() {
           </a>
           <a href="/controlekamer" className="adm-tab-btn" style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '10px', padding: '0.75rem 1.5rem', textDecoration: 'none', background: 'transparent', borderLeft: '2px solid transparent', color: 'var(--gold, #c5a05a)', font: '600 13px/1 var(--sans)' }}>
             <i className="ti ti-shield-lock" style={{ fontSize: '16px' }} aria-hidden="true" />
-            <span style={{ flex: 1 }}>Controlekamer</span>
+            <span style={{ flex: 1 }}>Control Room</span>
             <i className="ti ti-qrcode" style={{ fontSize: '13px', opacity: 0.6 }} aria-hidden="true" />
           </a>
         </nav>

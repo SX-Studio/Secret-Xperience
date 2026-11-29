@@ -1,7 +1,7 @@
 // The approve page is a client component and cannot set metadata itself; without this
 // it would carry the public homepage title and be indexable.
 export const metadata = {
-  title: 'Controlekamer',
+  title: 'Control Room',
   robots: { index: false, follow: false },
 }
 

@@ -56,7 +56,7 @@ export const CK_CSS = `
 .ck-dots i{width:7px;height:7px;border-radius:50%;background:var(--core);opacity:.35;animation:ck-b 1.1s infinite}
 .ck-dots i:nth-child(2){animation-delay:.18s}.ck-dots i:nth-child(3){animation-delay:.36s}
 @keyframes ck-b{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
-.ck-linkbtn{margin-top:12px;background:none;border:none;color:var(--faint);font:500 12px/1 "IBM Plex Mono",monospace;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ck-linkbtn{display:inline-block;margin-top:12px;background:none;border:none;color:var(--faint);font:500 12px/1 "IBM Plex Mono",monospace;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .ck-linkbtn:hover{color:var(--ink)}
 .ck-state{display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--muted);font-size:15px;min-height:240px;justify-content:center}
 .ck-state-ic{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--faint)}

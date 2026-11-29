@@ -29,8 +29,8 @@ export default function Gate() {
       const j = await r.json().catch(() => ({}))
       if (!r.ok) {
         setErrText(j.error === 'not_configured'
-          ? 'De controlekamer is nog niet geconfigureerd op de server (INTERNAL_SECRET ontbreekt in Vercel).'
-          : 'De server kon geen sessie starten.')
+          ? 'The control room is not configured on the server yet (INTERNAL_SECRET is missing in Vercel).'
+          : 'The server could not start a session.')
         setStatus('error'); return
       }
       tokenRef.current = j.token
@@ -50,7 +50,7 @@ export default function Gate() {
         } catch { /* transient network — keep polling */ }
       }, 2500)
     } catch {
-      setErrText('Geen verbinding met de server.')
+      setErrText('Could not reach the server.')
       setStatus('error')
     }
   }, [])
@@ -62,7 +62,7 @@ export default function Gate() {
   }
 
   const submitOtp = async () => {
-    if (otp.trim().length < 4) { setOtpErr('Vul de code in.'); return }
+    if (otp.trim().length < 4) { setOtpErr('Enter the code.'); return }
     setOtpBusy(true); setOtpErr('')
     try {
       const r = await fetch('/api/controlekamer/otp', {
@@ -72,8 +72,8 @@ export default function Gate() {
       const j = await r.json()
       if (r.ok && j.status === 'approved') { setStatus('approved'); setTimeout(() => window.location.reload(), 500) }
       else if (r.status === 410) { setStatus('expired') }
-      else { setOtpErr(j.error === 'invalid_code' ? 'Onjuiste code — probeer opnieuw.' : 'Verificatie mislukt.') }
-    } catch { setOtpErr('Netwerkfout.') }
+      else { setOtpErr(j.error === 'invalid_code' ? 'Wrong code. Try again.' : 'Verification failed.') }
+    } catch { setOtpErr('Network error.') }
     finally { setOtpBusy(false) }
   }
 
@@ -83,41 +83,42 @@ export default function Gate() {
       <div className="ck-gate-card">
         <div className="ck-gate-side">
           <div className="ck-eyebrow">SecretXperience · Content24</div>
-          <h1 className="ck-serif ck-gate-title">Controlekamer</h1>
+          <h1 className="ck-serif ck-gate-title">Control Room</h1>
           <p className="ck-lede">
-            Beveiligde toegang. Scan de QR-code met je telefoon en keur dit toestel goed om de
-            controlekamer op deze desktop te openen.
+            Secured access. Scan the QR code with your phone and approve this device to open the
+            control room on this desktop.
           </p>
           <ol className="ck-steps">
-            <li><span>1</span> Scan de QR met de camera van je GSM</li>
-            <li><span>2</span> Log in als admin op je telefoon</li>
-            <li><span>3</span> Vergelijk de code &amp; tik <b>Goedkeuren</b></li>
+            <li><span>1</span> Scan the QR code with your phone camera</li>
+            <li><span>2</span> Sign in as admin on your phone</li>
+            <li><span>3</span> Compare the code &amp; tap <b>Approve</b></li>
           </ol>
           <div className="ck-shield">
             <svg viewBox="0 0 24 24" className="ck-ic"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-            Twee-factor via GSM · geen wachtwoord op de desktop nodig
+            Approved from your phone · no password needed on this desktop
           </div>
+          <a className="ck-linkbtn" href="/login?next=%2Fcontrolekamer">Already an admin? Sign in to open it directly →</a>
         </div>
 
         <div className="ck-gate-qr">
-          {status === 'loading' && <div className="ck-qr-box ck-skeleton" aria-label="Bezig met laden" />}
+          {status === 'loading' && <div className="ck-qr-box ck-skeleton" aria-label="Loading" />}
 
           {status === 'pending' && (
             <>
               <div className="ck-qr-box" dangerouslySetInnerHTML={{ __html: qrSvg }} />
-              <div className="ck-code-label">Verificatiecode</div>
+              <div className="ck-code-label">Verification code</div>
               <div className="ck-code">{code}</div>
-              <div className="ck-hint">Wacht op goedkeuring vanaf je telefoon…</div>
+              <div className="ck-hint">Waiting for approval from your phone…</div>
               <div className="ck-dots"><i /><i /><i /></div>
-              <button className="ck-linkbtn" onClick={copy}>{copied ? 'Gekopieerd ✓' : 'Kopieer goedkeuringslink'}</button>
+              <button className="ck-linkbtn" onClick={copy}>{copied ? 'Copied ✓' : 'Copy approval link'}</button>
             </>
           )}
 
           {status === 'awaiting_otp' && (
             <div className="ck-otp">
               <svg viewBox="0 0 24 24" className="ck-state-ic" style={{ color: 'var(--core)' }}><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>
-              <div className="ck-code-label">SMS-verificatie</div>
-              <div className="ck-hint">We stuurden een code naar {phoneHint || 'je telefoon'}.</div>
+              <div className="ck-code-label">SMS verification</div>
+              <div className="ck-hint">We sent a code to {phoneHint || 'your phone'}.</div>
               <input
                 className="ck-otp-input" inputMode="numeric" autoFocus maxLength={8}
                 placeholder="______" value={otp}
@@ -125,31 +126,31 @@ export default function Gate() {
                 onKeyDown={e => { if (e.key === 'Enter') submitOtp() }}
               />
               {otpErr && <div className="ck-otp-err">{otpErr}</div>}
-              <button className="ck-btn" onClick={submitOtp} disabled={otpBusy}>{otpBusy ? 'Controleren…' : 'Bevestigen'}</button>
-              <button className="ck-linkbtn" onClick={start}>Nieuwe code aanvragen</button>
+              <button className="ck-btn" onClick={submitOtp} disabled={otpBusy}>{otpBusy ? 'Checking…' : 'Confirm'}</button>
+              <button className="ck-linkbtn" onClick={start}>Request a new code</button>
             </div>
           )}
 
           {status === 'approved' && (
             <div className="ck-state ck-ok">
               <svg viewBox="0 0 24 24" className="ck-state-ic"><path d="M20 6L9 17l-5-5"/></svg>
-              <div>Goedgekeurd — openen…</div>
+              <div>Approved. Opening…</div>
             </div>
           )}
 
           {status === 'denied' && (
             <div className="ck-state ck-bad">
               <svg viewBox="0 0 24 24" className="ck-state-ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
-              <div>Toegang geweigerd op de telefoon.</div>
-              <button className="ck-btn" onClick={start}>Opnieuw proberen</button>
+              <div>Access was denied on the phone.</div>
+              <button className="ck-btn" onClick={start}>Try again</button>
             </div>
           )}
 
           {(status === 'expired' || status === 'error') && (
             <div className="ck-state">
               <svg viewBox="0 0 24 24" className="ck-state-ic"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              <div>{status === 'expired' ? 'De code is verlopen.' : (errText || 'Er ging iets mis.')}</div>
-              <button className="ck-btn" onClick={start}>Nieuwe code</button>
+              <div>{status === 'expired' ? 'The code has expired.' : (errText || 'Something went wrong.')}</div>
+              <button className="ck-btn" onClick={start}>New code</button>
             </div>
           )}
         </div>

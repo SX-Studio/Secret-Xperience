@@ -1,9 +1,11 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
 import { createClient } from '@supabase/supabase-js'
-import { ETHNICITIES, tagMatchesEthnicity, HAIR_COLOURS, tagMatchesHair, BUILDS, tagMatchesBuild, ORIENTATIONS, tagMatchesOrientation, tagMatchesType } from '../lib/attributes'
+import { ORIENTATIONS } from '../lib/attributes'
+import { canonicalCity } from '../lib/cities'
+import { ALL_CITIES, PRICE_CAP, filterListings, sortListings, listingFacets } from '../lib/listingFilters'
 import PremiumBanner from '../components/PremiumBanner/PremiumBanner'
 import { focusPosition } from '../lib/imageFocus'
 
@@ -60,10 +62,7 @@ const MEET_TYPES = [
   { value: 'all',     label: 'Any' },
 ]
 
-const ETHNICITY_FILTER = [...ETHNICITIES, 'Any']
-const HAIR_COLORS = [...HAIR_COLOURS, 'Any']
-const BUILDS_FILTER = [...BUILDS, 'Any']
-const CITIES      = ['Brussels', 'Antwerp', 'Ghent', 'Grimbergen', 'Amsterdam', 'Berlin', 'Paris', 'Cologne', 'Rotterdam', 'All Cities']
+const PAGE_SIZE = 60
 
 const SERVICES_LIST = ['69','Anal','BDSM','Body Massage','Couples','Cum on Body','Cum on Face','Deep Throat','Doggy Style','Domina','Duo','Erotic Massage','Facesitting','Fetish','Foot Worship','French Kissing','GFE','Golden Shower','Handjob','Kissing','Lap Dance','Massage','Mistress','Oral','Prostate Massage','Rimming','Roleplay','Spanking','Squirting','Strap-on','Striptease','Tantra','Thai Massage','Threesome','Toys']
 
@@ -269,7 +268,8 @@ function EscortCard({ l, discreet, isPremier, isLive }: { l: Listing; discreet: 
 
 /* ── Main page ──────────────────────────────────────────── */
 export default function EscortsPage() {
-  const [listings, setListings]         = useState<Listing[]>([])
+  const [all, setAll]                   = useState<Listing[]>([])
+  const [visible, setVisible]           = useState(PAGE_SIZE)
   const [liveSet, setLiveSet]           = useState<Set<string>>(new Set())
   const [loading, setLoading]           = useState(true)
   const [showFilters, setShowFilters]   = useState(false)
@@ -282,9 +282,9 @@ export default function EscortsPage() {
   const [escortType, setEscortType]     = useState('women')
   const [orientation, setOrientation]   = useState('all')
   const [meetType, setMeetType]         = useState('all')
-  const [city, setCity]                 = useState('All Cities')
+  const [city, setCity]                 = useState(ALL_CITIES)
   const [priceMin, setPriceMin]         = useState(0)
-  const [priceMax, setPriceMax]         = useState(1000)
+  const [priceMax, setPriceMax]         = useState(PRICE_CAP)
   const [verifiedOnly, setVerifiedOnly] = useState(false)
   const [ethnicity, setEthnicity]       = useState('Any')
   const [hairColor, setHairColor]       = useState('Any')
@@ -292,82 +292,39 @@ export default function EscortsPage() {
   const [selectedServices, setSelectedServices] = useState<string[]>([])
   const [sortBy, setSortBy]             = useState<'price_asc' | 'price_desc' | 'newest' | 'available' | 'city'>('newest')
 
-  const fetchListings = useCallback(async () => {
-    setLoading(true)
-    try {
-    let q = supabase
-      .from('listings')
-      .select('id,profile_id,title,description,category,subcategory,city,country,price_from,price_to,currency,meet_type,images,image_focus,verified,premium,tags,created_at,featured_until,age')
-      .eq('active', true)
-      // primary category OR one of the ad's up-to-3 extra categories
-      .or('category.in.(escorts,companionship,domination,experiences,massage),extra_categories.ov.{escorts,companionship,domination,experiences,massage}')
+  // Load every active ad once; all filtering and sorting happens on the full set,
+  // so a filter is never answered from only the newest page of results.
+  useEffect(() => {
+    let cancelled = false
+    ;(async () => {
+      try {
+        const { data } = await supabase
+          .from('listings')
+          .select('id,profile_id,title,category,subcategory,city,country,price_from,price_to,currency,meet_type,images,image_focus,verified,premium,tags,created_at,featured_until,age')
+          .eq('active', true)
+          // primary category OR one of the ad's up-to-3 extra categories
+          .or('category.in.(escorts,companionship,domination,experiences,massage),extra_categories.ov.{escorts,companionship,domination,experiences,massage}')
+          .order('created_at', { ascending: false })
+          .limit(2000)
+        if (!cancelled) setAll((data ?? []) as Listing[])
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    })()
+    return () => { cancelled = true }
+  }, [])
 
-    if (city !== 'All Cities') q = q.eq('city', city)
-    if (verifiedOnly) q = q.eq('verified', true)
-    if (meetType !== 'all') q = q.eq('meet_type', meetType)
-    if (priceMin > 0) q = q.gte('price_from', priceMin)
-    if (priceMax < 1000) q = q.lte('price_from', priceMax)
+  const filters = useMemo(() => ({
+    type: escortType, orientation, meetType, city, priceMin, priceMax, verifiedOnly,
+    ethnicity, hair: hairColor, build, services: selectedServices,
+  }), [escortType, orientation, meetType, city, priceMin, priceMax, verifiedOnly, ethnicity, hairColor, build, selectedServices])
 
-    if (sortBy === 'price_asc') q = q.order('price_from', { ascending: true, nullsFirst: false })
-    else if (sortBy === 'price_desc') q = q.order('price_from', { ascending: false, nullsFirst: false })
-    else if (sortBy === 'city') q = q.order('city', { ascending: true, nullsFirst: false })
-    else q = q.order('created_at', { ascending: false })
+  const facets = useMemo(() => listingFacets(all, filters, SERVICES_LIST), [all, filters])
 
-    q = q.limit(sortBy === 'city' ? 1000 : 60) // load full set for the per-municipality directory
+  const listings = useMemo(() => sortListings(filterListings(all, filters), sortBy, isAvailableNow), [all, filters, sortBy])
 
-    const { data } = await q
-    let results = data ?? []
-
-    // Client-side filters for tag-based fields
-    if (escortType !== 'all') {
-      results = results.filter(l => {
-        const rawTags = l.tags ?? []
-        const tags = rawTags.map((t: string) => t.toLowerCase())
-        const sub = (l.subcategory ?? '').toLowerCase()
-        if (rawTags.some((t: string) => tagMatchesType(t, escortType))) return true
-        // Category / subcategory fallbacks for listings without an explicit type tag
-        if (escortType === 'women') return !tags.some((t: string) => tagMatchesType(t, 'men') || t.includes('trans') || tagMatchesType(t, 'couples') || tagMatchesType(t, 'non-binary'))
-        if (escortType === 'men') return sub.includes('gigolo') || sub.includes('male')
-        if (escortType === 'couples') return sub.includes('couple') || sub.includes('duo')
-        if (escortType === 'trans-woman' || escortType === 'trans-man') return sub.includes('trans')
-        if (escortType === 'non-binary') return sub.includes('non-binary') || sub.includes('nonbinary')
-        if (escortType === 'fetish') return l.category === 'domination' || sub.includes('fetish')
-        return false
-      })
-    }
-    if (orientation !== 'all') {
-      results = results.filter(l => (l.tags ?? []).some((t: string) => tagMatchesOrientation(t, orientation)))
-    }
-    if (ethnicity !== 'Any') {
-      results = results.filter(l => (l.tags ?? []).some((t: string) => tagMatchesEthnicity(t, ethnicity)))
-    }
-    if (hairColor !== 'Any') {
-      results = results.filter(l => (l.tags ?? []).some((t: string) => tagMatchesHair(t, hairColor)))
-    }
-    if (build !== 'Any') {
-      results = results.filter(l => (l.tags ?? []).some((t: string) => tagMatchesBuild(t, build)))
-    }
-    if (selectedServices.length > 0) {
-      results = results.filter(l => {
-        const tags = (l.tags ?? []).map((t: string) => t.toLowerCase())
-        return selectedServices.some(s => tags.includes(s.toLowerCase()))
-      })
-    }
-
-    if (sortBy === 'available') {
-      results = [...results].sort((a, b) => {
-        const aAvail = isAvailableNow(a.tags) ? 1 : 0
-        const bAvail = isAvailableNow(b.tags) ? 1 : 0
-        return bAvail - aAvail
-      })
-    }
-
-    setListings(results)
-    setLoading(false)
-    } catch { setLoading(false) }
-  }, [escortType, orientation, meetType, city, priceMin, priceMax, verifiedOnly, ethnicity, hairColor, build, selectedServices, sortBy])
-
-  useEffect(() => { fetchListings() }, [fetchListings])
+  // A new filter or sort starts again from the first page of results.
+  useEffect(() => { setVisible(PAGE_SIZE) }, [filters, sortBy])
 
   // Read ?gender= query param from the pill dropdowns on the homepage and
   // pre-apply the matching filter on mount.
@@ -377,13 +334,13 @@ export default function EscortsPage() {
     const g = new URLSearchParams(window.location.search).get('gender')
     if (!g) return
     let label = ''
-    if (g === 'female')      { setEscortType('women');       label = 'Vrouwen' }
-    else if (g === 'male')   { setEscortType('men');         label = 'Mannen' }
-    else if (g === 'trans')  { setEscortType('trans-woman'); label = 'Transgenders' }
-    else if (g === 'couple') { setEscortType('couples');     label = 'Koppels' }
-    else if (g === 'gay')    { setEscortType('all'); setOrientation('gay'); label = "Homo's" }
+    if (g === 'female')      { setEscortType('women');       label = 'Women' }
+    else if (g === 'male')   { setEscortType('men');         label = 'Men' }
+    else if (g === 'trans')  { setEscortType('trans-woman'); label = 'Trans' }
+    else if (g === 'couple') { setEscortType('couples');     label = 'Couples' }
+    else if (g === 'gay')    { setEscortType('all'); setOrientation('gay'); label = 'Gay' }
     if (label) {
-      setFilterToast(`Gefilterd op: ${label}`)
+      setFilterToast(`Filtered by: ${label}`)
       const t = setTimeout(() => setFilterToast(null), 3500)
       return () => clearTimeout(t)
     }
@@ -407,14 +364,14 @@ export default function EscortsPage() {
 
   function resetFilters() {
     setEscortType('all'); setOrientation('all'); setMeetType('all')
-    setCity('All Cities'); setPriceMin(0); setPriceMax(1000)
+    setCity(ALL_CITIES); setPriceMin(0); setPriceMax(PRICE_CAP)
     setVerifiedOnly(false); setEthnicity('Any'); setHairColor('Any')
     setBuild('Any'); setSelectedServices([])
   }
 
   const activeFilterCount = [
     escortType !== 'all', orientation !== 'all', meetType !== 'all',
-    city !== 'All Cities', priceMin > 0, priceMax < 1000, verifiedOnly,
+    city !== ALL_CITIES, priceMin > 0, priceMax < PRICE_CAP, verifiedOnly,
     ethnicity !== 'Any', hairColor !== 'Any', build !== 'Any',
     selectedServices.length > 0,
   ].filter(Boolean).length
@@ -575,7 +532,8 @@ export default function EscortsPage() {
               <div>
                 <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--t3)', marginBottom: '8px', fontWeight: 600 }}>City</div>
                 <select className="filter-select" value={city} onChange={e => setCity(e.target.value)}>
-                  {CITIES.map(c => <option key={c} value={c}>{c}</option>)}
+                  <option value={ALL_CITIES}>{ALL_CITIES}</option>
+                  {facets.cities.map(c => <option key={c.value} value={c.value}>{c.value} ({c.count})</option>)}
                 </select>
               </div>
 
@@ -583,7 +541,7 @@ export default function EscortsPage() {
               <div>
                 <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--t3)', marginBottom: '8px', fontWeight: 600 }}>Sexual Orientation</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  {SEXUAL_ORIENTATION.map(o => (
+                  {SEXUAL_ORIENTATION.filter(o => o.value === 'all' || facets.orientations.some(f => f.value === o.value)).map(o => (
                     <button key={o.value} onClick={() => setOrientation(o.value)} style={{ display: 'flex', alignItems: 'center', gap: '8px', border: 'none', cursor: 'pointer', padding: '5px 8px', borderRadius: '8px', fontSize: '13px', color: orientation === o.value ? 'var(--gold)' : 'var(--t2)', background: orientation === o.value ? 'var(--gbg)' : 'transparent', fontFamily: 'var(--sans)', textAlign: 'left' } as any}>
                       <span style={{ width: '14px', height: '14px', borderRadius: '50%', border: '1.5px solid ' + (orientation === o.value ? 'var(--gold)' : 'var(--b2)'), display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                         {orientation === o.value && <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--gold)' }} />}
@@ -623,40 +581,51 @@ export default function EscortsPage() {
               </div>
 
               {/* Ethnicity */}
+              {facets.ethnicities.length > 0 && (
               <div>
                 <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--t3)', marginBottom: '8px', fontWeight: 600 }}>Ethnicity</div>
                 <select className="filter-select" value={ethnicity} onChange={e => setEthnicity(e.target.value)}>
-                  {ETHNICITY_FILTER.map(e => <option key={e}>{e}</option>)}
+                  <option value="Any">Any</option>
+                  {facets.ethnicities.map(o => <option key={o.value} value={o.value}>{o.value} ({o.count})</option>)}
                 </select>
               </div>
+              )}
 
               {/* Build */}
+              {facets.builds.length > 0 && (
               <div>
                 <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--t3)', marginBottom: '8px', fontWeight: 600 }}>Build</div>
                 <select className="filter-select" value={build} onChange={e => setBuild(e.target.value)}>
-                  {BUILDS_FILTER.map(b => <option key={b}>{b}</option>)}
+                  <option value="Any">Any</option>
+                  {facets.builds.map(o => <option key={o.value} value={o.value}>{o.value} ({o.count})</option>)}
                 </select>
               </div>
+              )}
 
               {/* Hair color */}
+              {facets.hair.length > 0 && (
               <div>
                 <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--t3)', marginBottom: '8px', fontWeight: 600 }}>Hair Color</div>
                 <select className="filter-select" value={hairColor} onChange={e => setHairColor(e.target.value)}>
-                  {HAIR_COLORS.map(h => <option key={h}>{h}</option>)}
+                  <option value="Any">Any</option>
+                  {facets.hair.map(o => <option key={o.value} value={o.value}>{o.value} ({o.count})</option>)}
                 </select>
               </div>
+              )}
 
               {/* Services */}
+              {facets.services.length > 0 && (
               <div>
                 <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--t3)', marginBottom: '8px', fontWeight: 600 }}>Services / Possibilities</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
-                  {SERVICES_LIST.map(s => (
+                  {facets.services.map(({ value: s }) => (
                     <button key={s} className={`service-chip${selectedServices.includes(s) ? ' active' : ''}`} onClick={() => toggleService(s)}>
                       {s}
                     </button>
                   ))}
                 </div>
               </div>
+              )}
 
               {/* Verified only */}
               <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}>
@@ -699,7 +668,7 @@ export default function EscortsPage() {
                 <option value="price_asc">Price: Low → High</option>
                 <option value="price_desc">Price: High → Low</option>
                 <option value="newest">Newest</option>
-                <option value="city">Per gemeente (A–Z)</option>
+                <option value="city">By city (A–Z)</option>
               </select>
             </div>
           </div>
@@ -713,7 +682,7 @@ export default function EscortsPage() {
               {escortType !== 'all' && <span style={{ padding: '3px 10px', borderRadius: '20px', background: 'var(--gbg)', border: '0.5px solid var(--gbrd)', color: 'var(--gold)', fontSize: '12px' }}>Type: {ESCORT_TYPES.find(t => t.value === escortType)?.label} <button onClick={() => setEscortType('all')} style={{ background: 'none', border: 'none', color: 'var(--gold)', cursor: 'pointer', marginLeft: '4px', fontSize: '12px' }}>×</button></span>}
               {orientation !== 'all' && <span style={{ padding: '3px 10px', borderRadius: '20px', background: 'var(--gbg)', border: '0.5px solid var(--gbrd)', color: 'var(--gold)', fontSize: '12px' }}>{SEXUAL_ORIENTATION.find(o => o.value === orientation)?.label} <button onClick={() => setOrientation('all')} style={{ background: 'none', border: 'none', color: 'var(--gold)', cursor: 'pointer', marginLeft: '4px', fontSize: '12px' }}>×</button></span>}
               {meetType !== 'all' && <span style={{ padding: '3px 10px', borderRadius: '20px', background: 'var(--gbg)', border: '0.5px solid var(--gbrd)', color: 'var(--gold)', fontSize: '12px' }}>{cap(meetType)} <button onClick={() => setMeetType('all')} style={{ background: 'none', border: 'none', color: 'var(--gold)', cursor: 'pointer', marginLeft: '4px', fontSize: '12px' }}>×</button></span>}
-              {city !== 'All Cities' && <span style={{ padding: '3px 10px', borderRadius: '20px', background: 'var(--gbg)', border: '0.5px solid var(--gbrd)', color: 'var(--gold)', fontSize: '12px' }}>📍 {city} <button onClick={() => setCity('All Cities')} style={{ background: 'none', border: 'none', color: 'var(--gold)', cursor: 'pointer', marginLeft: '4px', fontSize: '12px' }}>×</button></span>}
+              {city !== ALL_CITIES && <span style={{ padding: '3px 10px', borderRadius: '20px', background: 'var(--gbg)', border: '0.5px solid var(--gbrd)', color: 'var(--gold)', fontSize: '12px' }}>📍 {city} <button onClick={() => setCity('All Cities')} style={{ background: 'none', border: 'none', color: 'var(--gold)', cursor: 'pointer', marginLeft: '4px', fontSize: '12px' }}>×</button></span>}
               {verifiedOnly && <span style={{ padding: '3px 10px', borderRadius: '20px', background: 'rgba(38,212,160,0.08)', border: '0.5px solid rgba(38,212,160,0.3)', color: '#26d4a0', fontSize: '12px' }}>✓ Verified only <button onClick={() => setVerifiedOnly(false)} style={{ background: 'none', border: 'none', color: '#26d4a0', cursor: 'pointer', marginLeft: '4px', fontSize: '12px' }}>×</button></span>}
               {selectedServices.map(s => <span key={s} style={{ padding: '3px 10px', borderRadius: '20px', background: 'var(--gbg)', border: '0.5px solid var(--gbrd)', color: 'var(--gold)', fontSize: '12px' }}>{s} <button onClick={() => toggleService(s)} style={{ background: 'none', border: 'none', color: 'var(--gold)', cursor: 'pointer', marginLeft: '4px', fontSize: '12px' }}>×</button></span>)}
             </div>
@@ -736,11 +705,11 @@ export default function EscortsPage() {
               // Redlights-style: grouped per municipality, each header shows the city + ad count
               const groups = Object.entries(
                 listings.reduce((acc: Record<string, Listing[]>, l) => {
-                  const c = (l.city || '').trim() || 'Overige'
+                  const c = canonicalCity(l.city) || 'Other'
                   ;(acc[c] ||= []).push(l)
                   return acc
                 }, {})
-              ).sort((a, b) => a[0].localeCompare(b[0], 'nl'))
+              ).sort((a, b) => a[0].localeCompare(b[0]))
               return (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
                   {groups.map(([cityName, items]) => (
@@ -761,8 +730,9 @@ export default function EscortsPage() {
               )
             })() : (() => {
               const now = new Date().toISOString()
-              const premierList  = listings.filter(l => l.premium && !(l.featured_until && l.featured_until > now))
-              const standardList = listings.filter(l => !l.premium)
+              const shown        = listings.slice(0, visible)
+              const premierList  = shown.filter(l => l.premium && !(l.featured_until && l.featured_until > now))
+              const standardList = shown.filter(l => !l.premium)
               const firstBatch   = standardList.slice(0, 8)
               const restBatch    = standardList.slice(8)
               return (
@@ -787,6 +757,13 @@ export default function EscortsPage() {
                   {restBatch.length > 0 && (
                     <div className="listing-grid" style={{ marginTop: '1.5rem' }}>
                       {restBatch.map(l => <EscortCard key={l.id} l={l} discreet={discreetMode} isLive={liveSet.has(l.profile_id)} />)}
+                    </div>
+                  )}
+                  {listings.length > visible && (
+                    <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+                      <button onClick={() => setVisible(v => v + PAGE_SIZE)} style={{ background: 'none', border: '0.5px solid var(--gbrd)', borderRadius: '999px', padding: '11px 28px', color: 'var(--gold)', fontSize: '13px', fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--sans)' }}>
+                        Show more ({listings.length - visible} more)
+                      </button>
                     </div>
                   )}
                 </>

@@ -118,6 +118,7 @@ export default async function NightlifeCityPage({ params }: { params: { city: st
           .city-card-img img{width:100%;height:100%;object-fit:cover;display:block}
           .city-card-body{padding:10px 12px 12px}
           .city-card-name{font-family:${S.serif};font-size:15px;font-weight:400;color:${S.t};margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+          .city-chip:hover{border-color:${S.gold}!important;color:${S.gold}!important}
           .city-card-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:${S.t2}}
         `}</style>
 
@@ -209,8 +210,7 @@ export default async function NightlifeCityPage({ params }: { params: { city: st
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               {Object.entries(CITIES).filter(([k]) => k !== cityKey).map(([k, name]) => (
                 <a key={k} href={`/nightlife/${k}`} style={{ fontSize: 13, padding: '5px 14px', border: `0.5px solid ${S.b}`, borderRadius: '20px', color: S.t2, transition: 'border-color .2s,color .2s' }}
-                  onMouseOver={e => { (e.target as HTMLElement).style.borderColor = S.gold; (e.target as HTMLElement).style.color = S.gold }}
-                  onMouseOut={e => { (e.target as HTMLElement).style.borderColor = S.b; (e.target as HTMLElement).style.color = S.t2 }}
+                  className="city-chip"
                 >{name}</a>
               ))}
             </div>

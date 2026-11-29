@@ -13,6 +13,9 @@ import OnlyFansShowcase from './components/OnlyFansShowcase/OnlyFansShowcase'
 import AIAngelsBanner from './components/AIAngelsBanner'
 import StripchatLive from './components/StripchatLive/StripchatLive'
 import HeroThemes from './components/HeroThemes/HeroThemes'
+import { canonicalCity } from './lib/cities'
+import { tagMatchesOrientation, tagMatchesBuild, listingMatchesHair } from './lib/attributes'
+import { matchesProfileType, matchesMeetType } from './lib/listingFilters'
 import ShopShowcase from './components/ShopShowcase/ShopShowcase'
 import DesignDemos from './components/DesignDemos'
 
@@ -1562,7 +1565,61 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
           </div>
         </div>`
       }).join('')
-      if (countEl) countEl.textContent = listings.length + ' listings found'
+      // The total that matches, not the number of cards drawn so far.
+      const total = Math.max(totalListings.length, listings.length)
+      if (countEl) countEl.textContent = total + (total === 1 ? ' listing found' : ' listings found')
+    }
+
+    // Sidebar values → the shared, alias-aware matchers.
+    const TYPE_KEY: Record<string, string> = { 'trans woman': 'trans-woman', 'trans man': 'trans-man' }
+    const HAIR_KEY: Record<string, string> = { blonde: 'Blonde', brunette: 'Brunette', redhead: 'Red', black: 'Black', auburn: 'Auburn', dark: 'Brunette' }
+    const BUILD_KEY: Record<string, string> = { slim: 'Slim', athletic: 'Athletic', curvy: 'Curvy', petite: 'Petite', bbw: 'Full-figured', average: 'Average' }
+    const hasTag = (l: any, v: string) => (l.tags || []).some((t: string) => String(t).toLowerCase().trim() === v.toLowerCase())
+    const chipTests: Record<string, (l: any, v: string) => boolean> = {
+      etype: (l, v) => matchesProfileType(l, TYPE_KEY[v] || v),
+      ori:   (l, v) => (l.tags || []).some((t: string) => tagMatchesOrientation(t, v)),
+      meet:  (l, v) => matchesMeetType(l, v),
+      cityF: (l, v) => canonicalCity(l.city) === v,
+      svc:   hasTag,
+      lang:  hasTag,
+      hair:  (l, v) => listingMatchesHair(l.tags, HAIR_KEY[v] || v),
+      build: (l, v) => (l.tags || []).some((t: string) => tagMatchesBuild(t, BUILD_KEY[v] || v)),
+    }
+    const any = (list: string[] | undefined, test: (v: string) => boolean) => !list || list.length === 0 || list.some(test)
+    const every = (list: string[] | undefined, test: (v: string) => boolean) => !list || list.length === 0 || list.every(test)
+    const homeMatches = (l: any, f: any) => {
+      if (f.verified && !l.verified) return false
+      if (f.premium && !l.premium) return false
+      if (f.trending && !l.trending) return false
+      if (f.minRating > 0 && !(l.rating != null && l.rating >= f.minRating)) return false
+      if (f.priceMin && !(l.price_from != null && l.price_from >= f.priceMin)) return false
+      if (f.priceMax && !(l.price_from != null && l.price_from <= f.priceMax)) return false
+      const type = ((f.escortTypes && f.escortTypes[0]) || 'women').toLowerCase()
+      if (!chipTests.etype(l, type)) return false
+      return any(f.orientations, v => chipTests.ori(l, v))
+        && any(f.meetTypes, v => chipTests.meet(l, v))
+        && any(f.cities, v => chipTests.cityF(l, v))
+        && any(f.hairs, v => chipTests.hair(l, v))
+        && any(f.builds, v => chipTests.build(l, v))
+        && every(f.services, v => chipTests.svc(l, v))
+        && every(f.languages, v => chipTests.lang(l, v))
+    }
+    // A chip that no listing can satisfy is not offered; a group with none left is hidden.
+    const hideEmptyFilterChips = (rows: any[]) => {
+      const groups: [string, string][] = [['etype', 'data-etype'], ['ori', 'data-ori'], ['meet', 'data-meet'], ['cityF', 'data-city-f'], ['svc', 'data-svc'], ['lang', 'data-lang'], ['hair', 'data-hair'], ['build', 'data-build']]
+      for (const [key, attr] of groups) {
+        const buttons = Array.from(document.querySelectorAll('[' + attr + ']')) as HTMLElement[]
+        let shown = 0
+        for (const btn of buttons) {
+          const v = btn.getAttribute(attr) || ''
+          if (v === 'all') continue
+          const keep = btn.classList.contains('active') || rows.some(l => chipTests[key](l, v))
+          btn.style.display = keep ? '' : 'none'
+          if (keep) shown++
+        }
+        const section = buttons[0]?.closest('.fsec') as HTMLElement | null
+        if (section) section.style.display = shown > 0 ? '' : 'none'
+      }
     }
 
     const fetchListings = async (filters: any) => {
@@ -1570,39 +1627,8 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       // Join profiles to get blocked_countries for geo-filtering
       let query = (supabase as any).from('listings').select('*, profiles!profile_id(blocked_countries)').eq('active', true)
       if (filters.category && filters.category !== 'all') query = query.eq('category', filters.category)
-      if (filters.cities && filters.cities.length > 0) query = query.in('city', filters.cities)
-      if (filters.meetTypes && filters.meetTypes.length > 0) query = query.in('meet_type', filters.meetTypes)
-      if (filters.verified) query = query.eq('verified', true)
-      if (filters.premium) query = query.eq('premium', true)
-      if (filters.trending) query = query.eq('trending', true)
-      if (filters.minRating > 0) query = query.gte('rating', filters.minRating)
-      if (filters.priceMax) query = query.lte('price_from', filters.priceMax)
-      // Gender/type is single-select. Default (Women) HIDES gay/trans/men/couples/
-      // non-binary from the homepage — those only appear when explicitly chosen.
-      {
-        const sel = ((filters.escortTypes && filters.escortTypes[0]) || 'women').toLowerCase()
-        const HIDE_ON_HOME = '{type:men,type:trans,"type:trans woman","type:trans man",type:couple,type:nonbinary,type:non-binary}'
-        if (sel === 'all') {
-          // no type filter — show everything
-        } else if (sel === 'women') {
-          query = query.not('tags', 'ov', HIDE_ON_HOME)
-        } else if (sel === 'trans woman') {
-          query = query.overlaps('tags', ['type:trans woman', 'type:trans'])
-        } else if (sel === 'trans man') {
-          query = query.overlaps('tags', ['type:trans man'])
-        } else {
-          query = query.overlaps('tags', ['type:' + sel])
-        }
-      }
-      if (filters.orientations && filters.orientations.length > 0) query = query.overlaps('tags', filters.orientations.map((o: string) => 'orientation:' + o.toLowerCase()))
-      if (filters.hairs && filters.hairs.length > 0) query = query.overlaps('tags', filters.hairs)
-      if (filters.builds && filters.builds.length > 0) query = query.overlaps('tags', filters.builds)
-      if (filters.services && filters.services.length > 0) {
-        for (const svc of filters.services) { query = query.contains('tags', [svc]) }
-      }
-      if (filters.languages && filters.languages.length > 0) {
-        for (const lang of filters.languages) { query = query.contains('tags', [lang]) }
-      }
+      // Everything else is matched below on the loaded rows: tags and city names are free
+      // text ("Antwerpen", `type:couple`, `orientation:bi`), which exact SQL matches miss.
       query = query.order('featured_until', { ascending: false, nullsFirst: false })
       const sort = (filters.sort || 'relevance')
       if (sort === 'rating') query = query.order('rating', { ascending: false })
@@ -1616,11 +1642,13 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       liveProviderIds = new Set((liveData || []).map((r: any) => r.provider_id))
       // Geo-filter: hide listings where the advertiser blocked the viewer's country
       const viewerCountry: string = (window as any).__viewerCountry || ''
-      const visibleListings = (data || []).filter((l: any) => {
+      const baseRows = (data || []).filter((l: any) => {
         if (!viewerCountry) return true
         const blocked: string[] = l.profiles?.blocked_countries || []
         return !blocked.includes(viewerCountry)
       })
+      hideEmptyFilterChips(baseRows)
+      const visibleListings = baseRows.filter((l: any) => homeMatches(l, filters))
       ;(window as any).__sxCacheListings?.(visibleListings)
       totalListings = visibleListings
       currentPage = 0
@@ -1795,11 +1823,11 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
         document.querySelectorAll('.pp').forEach(p => p.classList.remove('active'))
         pill.classList.add('active')
         const text = pill.textContent || ''
-        if (text === '€0–100') activeFilters.priceMax = 100
-        else if (text === '€100–300') activeFilters.priceMax = 300
-        else if (text === '€300–500') activeFilters.priceMax = 500
-        else if (text === '€500+') activeFilters.priceMax = 99999
-        else activeFilters.priceMax = null
+        if (text === '€0–100') { activeFilters.priceMin = null; activeFilters.priceMax = 100 }
+        else if (text === '€100–300') { activeFilters.priceMin = 100; activeFilters.priceMax = 300 }
+        else if (text === '€300–500') { activeFilters.priceMin = 300; activeFilters.priceMax = 500 }
+        else if (text === '€500+') { activeFilters.priceMin = 500; activeFilters.priceMax = null }
+        else { activeFilters.priceMin = null; activeFilters.priceMax = null }
         fetchListings(activeFilters)
       })
     })
@@ -1951,7 +1979,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       activeFilters.meetTypes = []; activeFilters.cities = []
       activeFilters.hairs = []; activeFilters.builds = []
       activeFilters.verified = false; activeFilters.premium = false; activeFilters.trending = false
-      activeFilters.priceMax = null; activeFilters.minRating = 0
+      activeFilters.priceMin = null; activeFilters.priceMax = null; activeFilters.minRating = 0
       activeFilters.services = []; activeFilters.languages = []
       document.querySelectorAll('[data-etype]').forEach(b => b.classList.remove('active'))
       document.querySelector('[data-etype="women"]')?.classList.add('active')

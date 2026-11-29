@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { CK_GROUPS } from '../data/controlekamer'
 import { CK_CSS } from './styles'
+import Analytics from './Analytics'
 
 type Stats = {
   listings: number; pendingListings: number; users: number; advertisers: number
@@ -13,7 +14,7 @@ function ArrowIcon() {
   return <svg viewBox="0 0 24 24" className="ck-ic ck-arr" width="16" height="16"><path d="M7 17L17 7M9 7h8v8"/></svg>
 }
 
-export default function ControlRoom() {
+export default function ControlRoom({ via }: { via: 'grant' | 'admin' }) {
   const [stats, setStats] = useState<Stats | null>(null)
   const [locking, setLocking] = useState(false)
 
@@ -48,14 +49,23 @@ export default function ControlRoom() {
             <p className="ck-sub">Eén scherm om beide websites te besturen — alle backends, dashboards en programma’s die aan SX &amp; Content24 gekoppeld zijn.</p>
           </div>
           <div className="ck-top-actions">
-            <span className="ck-pill">
-              <svg viewBox="0 0 24 24" className="ck-ic" width="14" height="14"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              Sessie · 12u geldig
-            </span>
-            <button className="ck-lock" onClick={lock} disabled={locking}>
-              <svg viewBox="0 0 24 24" className="ck-ic" width="14" height="14"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-              {locking ? 'Vergrendelen…' : 'Vergrendel'}
-            </button>
+            {via === 'admin' ? (
+              <span className="ck-pill">
+                <svg viewBox="0 0 24 24" className="ck-ic" width="14" height="14"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+                Ingelogd als admin
+              </span>
+            ) : (
+              <>
+                <span className="ck-pill">
+                  <svg viewBox="0 0 24 24" className="ck-ic" width="14" height="14"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  Sessie · 12u geldig
+                </span>
+                <button className="ck-lock" onClick={lock} disabled={locking}>
+                  <svg viewBox="0 0 24 24" className="ck-ic" width="14" height="14"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+                  {locking ? 'Vergrendelen…' : 'Vergrendel'}
+                </button>
+              </>
+            )}
           </div>
         </div>
 
@@ -69,6 +79,8 @@ export default function ControlRoom() {
             <div key={i} className="ck-stat"><div className="n" style={{ color: 'var(--faint)' }}>—</div><div className="l">laden…</div></div>
           ))}
         </div>
+
+        <Analytics />
 
         <div className="ck-section-h">
           <h2>Backend &amp; gekoppelde programma’s</h2>
@@ -101,7 +113,7 @@ export default function ControlRoom() {
 
         <div className="ck-foot">
           <span>SX × Content24 · Front &amp; Backend API</span>
-          <span>Toegang via QR · GSM 2FA</span>
+          <span>Toegang: admin-login of QR</span>
         </div>
       </div>
     </div>

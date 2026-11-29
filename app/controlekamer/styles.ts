@@ -116,6 +116,30 @@ export const CK_CSS = `
 .ck-links a:hover .ck-arr{opacity:1;transform:translateX(0);color:var(--accent, var(--infra))}
 .ck-cfg{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--sx);background:var(--sx-bg);border:1px solid var(--sx-brd);border-radius:5px;padding:1px 5px}
 
+/* ---- visitor analytics ---- */
+.ck-an-card{padding-bottom:16px}
+.ck-an-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 14px}
+.ck-an-kpi{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px 10px 9px;min-width:0}
+.ck-an-kpi .n{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:28px;line-height:1;color:var(--ink)}
+.ck-an-kpi .l{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.ck-an-kpi .s{font-size:11px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-an-chart{margin:0 0 14px}
+.ck-an-chart svg{display:block;width:100%;height:64px}
+.ck-an-chart rect{fill:var(--accent, var(--infra));opacity:.85}
+.ck-an-chart rect:hover{opacity:1}
+.ck-an-chart rect.zero{fill:var(--line);opacity:1}
+.ck-an-axis{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--faint)}
+.ck-an-list h4{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+.ck-an-list ul{list-style:none;margin:0;padding:0}
+.ck-an-list li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line2);font-size:12.5px}
+.ck-an-list .k{color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-an-list .v{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:12px;flex:none}
+.ck-an-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ck-an-empty,.ck-an-off{color:var(--faint);font-size:12.5px;margin:4px 0;line-height:1.5}
+.ck-an-off{color:var(--muted);padding:6px 0 4px}
+.ck-an-note{color:var(--faint);font-size:11px;line-height:1.5;margin:12px 0 0}
+.ck-an-foot{color:var(--faint);font-size:11.5px;margin:12px 0 0}
+
 .ck-foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--line2);color:var(--faint);font-family:"IBM Plex Mono",monospace;font-size:11.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* ---- approve (phone) ---- */

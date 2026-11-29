@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { isOwnHost } from '../../lib/domains'
+import { isOwnHost, isShopHost } from '../../lib/domains'
 
 // First-party pageview beacon. Privacy-first by design:
 //  - stores the pathname only (query string dropped — never captures tokens/PII in URLs)
@@ -43,7 +43,12 @@ export async function POST(req: NextRequest) {
       req.headers.get('cf-ipcountry') ||
       null
 
+    // One deployment serves the marketplace and the storefront; the Host header is the
+    // only thing that tells their pageviews apart.
+    const site = isShopHost(req.headers.get('host')) ? 'store' : 'sx'
+
     await admin.from('page_events').insert({
+      site,
       path,
       referrer_host,
       utm_source: clean(body.utm_source, 120),

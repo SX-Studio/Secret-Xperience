@@ -279,7 +279,7 @@ export default function WatchPage({ params }: { params: { id: string } }) {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <style>{styles}</style>
+      <style dangerouslySetInnerHTML={{ __html: styles }} />
       <div className="wp-page">
         <a href="/livestreams" className="wp-back"><i className="ti ti-arrow-left" /> Live shows</a>
         {children}

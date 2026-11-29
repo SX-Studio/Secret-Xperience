@@ -456,9 +456,9 @@ export default function PrivateReceptionPage() {
           <span>🏠</span> {filterToast}
         </div>
       )}
-      <style>{`@keyframes sxFilterToastIn { from { opacity:0; transform:translate(-50%,-10px) } to { opacity:1; transform:translate(-50%,0) } }`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `@keyframes sxFilterToastIn { from { opacity:0; transform:translate(-50%,-10px) } to { opacity:1; transform:translate(-50%,0) } }` }} />
       <div style={{ minHeight: '100vh', background: 'var(--bg)', color: 'var(--t)', fontFamily: 'var(--sans)' }}>
-        <style>{`
+        <style dangerouslySetInnerHTML={{ __html: `
           *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
           .card-container:hover .card-hover-overlay { opacity: 1 !important; }
           .filter-select { background: var(--bg2); border: 0.5px solid var(--b2); border-radius: var(--r); color: var(--t); padding: 8px 12px; font-size: 13px; font-family: var(--sans); outline: none; width: 100%; cursor: pointer; }
@@ -483,7 +483,7 @@ export default function PrivateReceptionPage() {
           @media (max-width: 640px) { .pr-nav-links { display: none; } }
           .premier-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.1rem; }
           @media (max-width: 640px) { .premier-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; } }
-        `}</style>
+        ` }} />
 
         {/* Nav */}
         <nav style={{ position: 'sticky', top: 0, zIndex: 100, height: '60px', padding: '0 1.5rem', display: 'flex', alignItems: 'center', gap: '1.5rem', background: 'rgba(5,5,5,0.95)', borderBottom: '0.5px solid var(--b)', backdropFilter: 'blur(18px)' }}>
@@ -809,7 +809,7 @@ export default function PrivateReceptionPage() {
           </main>
         </div>
 
-        <style>{`@keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:0.7} }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:0.7} }` }} />
       </div>
     </>
   )

@@ -91,7 +91,7 @@ export default function DestinationDeals() {
       <div style={{ textAlign: 'center', fontSize: '11px', color: 'var(--t3)', marginTop: '1.5rem' }}>
         Prijzen indicatief · live tarieven &amp; beschikbaarheid op Booking.com · SecretXperience ontvangt een commissie op boekingen.
       </div>
-      <style>{`.dest-card:hover{ transform:translateY(-3px); border-color:var(--gbrd,rgba(197,160,90,0.4)) !important; }`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `.dest-card:hover{ transform:translateY(-3px); border-color:var(--gbrd,rgba(197,160,90,0.4)) !important; }` }} />
     </section>
   )
 }

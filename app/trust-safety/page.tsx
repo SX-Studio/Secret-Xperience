@@ -120,7 +120,7 @@ If you have reason to believe a verified badge has been obtained fraudulently, p
 export default function TrustSafetyPage() {
   return (
     <div style={{ background: '#080808', minHeight: '100vh', color: '#e8e0d0', fontFamily: "'Poppins', sans-serif" }}>
-      <style>{STYLES}</style>
+      <style dangerouslySetInnerHTML={{ __html: STYLES }} />
 
       {/* Header */}
       <header style={{

@@ -2285,7 +2285,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
     </div>
   </div>
 
-` }} />
+</div><!-- #app: closed here, where the browser closes it anyway. Leaving it open made the server HTML nest every later section inside it and broke hydration. -->` }} />
       <WorldsRail />
 
       <div dangerouslySetInnerHTML={{ __html: `
@@ -3916,8 +3916,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       <button class="bni" aria-label="Profile"><i class="ti ti-user-circle"></i><span>Profile</span></button>
     </div>
   </nav>
-
-</div><!-- #app -->` }} />
+` }} />
       {/* Live-now ticker — portal into #liveBannerMount, renders only when an advertiser is broadcasting */}
       <LiveBanner />
       {/* Upcoming event banner — portal into #upcomingEventMount */}

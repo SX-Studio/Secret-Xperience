@@ -29,7 +29,7 @@ export default function PartnersShowcase() {
 
   return createPortal(
     <section aria-label="Partners and links" style={{ background: 'var(--bg1, #0a090c)', borderTop: '0.5px solid var(--b, rgba(255,255,255,0.06))', padding: '3.5rem 1.5rem 3rem' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .psx-chip { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; background:var(--bg2, rgba(255,255,255,0.03)); border:0.5px solid var(--b2, rgba(255,255,255,0.08)); border-radius:20px; color:var(--t, #ece8e1); font:500 12px var(--sans, 'Poppins', sans-serif); text-decoration:none; white-space:nowrap; transition:border-color .15s, background .15s, transform .12s; }
         .psx-chip:hover { border-color:rgba(197,160,90,0.45); background:rgba(197,160,90,0.08); transform:translateY(-1px); }
         .psx-chip .psx-ext { font-size:10px; color:var(--t3, rgba(255,255,255,0.3)); }
@@ -38,7 +38,7 @@ export default function PartnersShowcase() {
         .psx-cat-label::after { content:''; flex:1; height:0.5px; background:var(--b, rgba(255,255,255,0.06)); }
         .psx-chips { display:flex; flex-wrap:wrap; gap:8px; }
         @media(max-width:640px){ .psx-chips { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:4px; } .psx-chips::-webkit-scrollbar { display:none; } }
-      `}</style>
+      ` }} />
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '1rem', marginBottom: '2rem' }}>
           <div>

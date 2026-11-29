@@ -667,10 +667,10 @@ export default function CreateListingPage() {
   /* ─── Success screen ─── */
   if (success) return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
         @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-      `}</style>
+      ` }} />
       <div style={{
         minHeight: '100vh',
         background: 'var(--bg, #050505)',
@@ -735,7 +735,7 @@ export default function CreateListingPage() {
     }[verifGate]
     return (
       <>
-        <style>{`@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css');@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css');@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}` }} />
         <div style={{ minHeight: '100vh', background: 'var(--bg, #050505)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem', fontFamily: 'var(--sans, "Poppins", sans-serif)' }}>
           <div style={{ maxWidth: 460, textAlign: 'center', color: 'var(--t, #ece8e1)', animation: 'fadeUp 0.5s ease' }}>
             <div style={{ width: 64, height: 64, margin: '0 auto 1.5rem', borderRadius: '50%', background: 'linear-gradient(135deg,rgba(197,160,90,0.15),rgba(197,160,90,0.05))', border: '0.5px solid rgba(197,160,90,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -756,7 +756,7 @@ export default function CreateListingPage() {
   /* ─── Main render ─── */
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
 
         @import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -965,7 +965,7 @@ export default function CreateListingPage() {
           .cl-location-grid { grid-template-columns: 1fr !important; }
           .cl-stats-grid    { grid-template-columns: 1fr !important; }
         }
-      `}</style>
+      ` }} />
 
       <div style={{ minHeight: '100vh', background: 'var(--bg, #050505)', color: 'var(--t, #ece8e1)' }}>
 

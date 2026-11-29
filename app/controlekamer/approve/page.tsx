@@ -61,7 +61,7 @@ export default function ApprovePage() {
 
   return (
     <div className="ck ck-appr">
-      <style>{CK_CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CK_CSS }} />
       <div className="ck-appr-card">
         <div className="ck-eyebrow">Control Room · Approval</div>
         <h1 className="ck-serif">Desktop access</h1>

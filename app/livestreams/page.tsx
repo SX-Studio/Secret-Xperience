@@ -44,7 +44,7 @@ export default function LiveStreamsPage() {
 
   return (
     <>
-      <style>{styles}</style>
+      <style dangerouslySetInnerHTML={{ __html: styles }} />
       <div className="ls">
         <a href="/" className="ls-back"><i className="ti ti-arrow-left" /> SecretXperience</a>
 

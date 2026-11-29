@@ -130,7 +130,7 @@ export default function HolidayDeals() {
       <div style={{ textAlign: 'center', fontSize: '11px', color: 'var(--t3)', marginTop: '1.75rem' }}>
         Prijzen per persoon, indicatief · vluchten vanaf Brussel · boeking &amp; actuele beschikbaarheid bij onze reispartner.
       </div>
-      <style>{`.hd-card:hover{ transform:translateY(-3px); border-color:var(--gbrd,rgba(197,160,90,0.4)) !important; }`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `.hd-card:hover{ transform:translateY(-3px); border-color:var(--gbrd,rgba(197,160,90,0.4)) !important; }` }} />
     </div>
   )
 }

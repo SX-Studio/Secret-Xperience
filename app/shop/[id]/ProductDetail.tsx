@@ -117,7 +117,7 @@ export default function ProductDetail({ params, standalone }: { params: { id: st
           </div>
         </div>
       )}
-      <style>{`@media(max-width:680px){ .pd-grid{ grid-template-columns:1fr !important; } .pd-grid > div:first-child{ height:320px !important; } }`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `@media(max-width:680px){ .pd-grid{ grid-template-columns:1fr !important; } .pd-grid > div:first-child{ height:320px !important; } }` }} />
     </div>
   )
 }

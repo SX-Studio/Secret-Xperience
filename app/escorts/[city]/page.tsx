@@ -177,7 +177,7 @@ export default async function EscortsCityPage({ params }: { params: { city: stri
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <div style={{ background: S.bg, minHeight: '100vh', color: S.t, fontFamily: S.sans }}>
-          <style>{`
+          <style dangerouslySetInnerHTML={{ __html: `
             *{box-sizing:border-box;margin:0;padding:0}
             a{color:inherit;text-decoration:none}
             .lp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
@@ -204,7 +204,7 @@ export default async function EscortsCityPage({ params }: { params: { city: stri
             .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(197,160,90,0.35)}
             .cta-btn-outline{display:inline-block;border:1px solid rgba(197,160,90,0.5);color:${S.gold};font-size:14px;padding:11px 24px;border-radius:999px;transition:all .15s;text-decoration:none}
             .cta-btn-outline:hover{background:rgba(197,160,90,0.08);border-color:${S.gold}}
-          `}</style>
+          ` }} />
 
           {/* ── Sticky header ── */}
           <header style={{ position: 'sticky', top: 0, zIndex: 100, background: 'rgba(5,5,5,0.96)', backdropFilter: 'blur(12px)', borderBottom: `0.5px solid rgba(197,160,90,0.12)`, padding: '0 24px', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -411,7 +411,7 @@ export default async function EscortsCityPage({ params }: { params: { city: stri
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div style={{ background: S.bg, minHeight: '100vh', color: S.t, fontFamily: S.sans }}>
-        <style>{`
+        <style dangerouslySetInnerHTML={{ __html: `
           *{box-sizing:border-box;margin:0;padding:0}
           a{color:inherit;text-decoration:none}
           .city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
@@ -425,7 +425,7 @@ export default async function EscortsCityPage({ params }: { params: { city: stri
           .city-card-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:${S.t2}}
           .pill-link{font-size:13px;padding:5px 14px;border:0.5px solid ${S.b};border-radius:20px;color:${S.t2};transition:border-color .2s,color .2s;display:inline-block}
           .pill-link:hover{border-color:${S.gold};color:${S.gold}}
-        `}</style>
+        ` }} />
 
         <header style={{ position: 'sticky', top: 0, zIndex: 100, background: 'rgba(5,5,5,0.95)', backdropFilter: 'blur(12px)', borderBottom: `0.5px solid rgba(197,160,90,0.12)`, padding: '0 24px', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <a href="/" style={{ fontFamily: S.serif, fontSize: 18, fontWeight: 600, letterSpacing: '0.04em' }}>

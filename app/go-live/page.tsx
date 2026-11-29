@@ -288,7 +288,7 @@ export default function GoLivePage() {
   // ── Studio ────────────────────────────────────────────────
   return (
     <>
-      <style>{styles}</style>
+      <style dangerouslySetInnerHTML={{ __html: styles }} />
       <div className="gl">
         <a href="/livestreams" className="gl-back"><i className="ti ti-arrow-left" /> Live shows</a>
 
@@ -357,7 +357,7 @@ export default function GoLivePage() {
 function Centered({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <style>{styles}</style>
+      <style dangerouslySetInnerHTML={{ __html: styles }} />
       <div style={{ minHeight: '100vh', background: '#050505', display: 'grid', placeItems: 'center', padding: 24 }}>{children}</div>
     </>
   )

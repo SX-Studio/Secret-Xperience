@@ -7,12 +7,12 @@ export default function DorcelBanner({ variant = 'wide' }: { variant?: 'wide' | 
   const tile = variant === 'tile'
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .dorcel-banner{transition:transform .25s ease,border-color .18s,box-shadow .18s}
         .dorcel-banner:hover{border-color:rgba(180,20,40,0.75)!important;box-shadow:0 12px 40px rgba(0,0,0,0.55)!important}
         .dorcel-banner.tile:hover{transform:translateY(-3px)}
         @media(max-width:560px){.dorcel-banner.wide{grid-template-columns:1fr!important;gap:1rem!important}}
-      `}</style>
+      ` }} />
       <a
         href={HREF}
         target="_blank"

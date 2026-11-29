@@ -48,7 +48,7 @@ export default function WelcomeChoice() {
         fontFamily: "'Poppins', sans-serif", animation: 'sxwc-fade .25s ease',
       }}
     >
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes sxwc-fade{from{opacity:0}to{opacity:1}}
         @keyframes sxwc-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
         .sxwc-card{animation:sxwc-rise .32s cubic-bezier(.2,.7,.2,1)}
@@ -60,7 +60,7 @@ export default function WelcomeChoice() {
         .sxwc-opt .go{margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.02em;display:inline-flex;align-items:center;gap:6px}
         @media(max-width:560px){.sxwc-grid{grid-template-columns:1fr !important}}
         @media(prefers-reduced-motion:reduce){.sxwc-card,.sxwc-opt{animation:none;transition:none}}
-      `}</style>
+      ` }} />
 
       <div
         className="sxwc-card"

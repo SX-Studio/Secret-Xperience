@@ -76,7 +76,7 @@ export default function PremiumBanner({ placement, category, portalTo }: Props) 
 
   const banner = (
     <>
-    <style>{`
+    <style dangerouslySetInnerHTML={{ __html: `
       .pbanner { transition: border-color .18s, box-shadow .18s; }
       .pbanner:hover { border-color: ${accent}99 !important; box-shadow: 0 12px 38px rgba(0,0,0,0.45), inset 0 0 0 1px ${accent}22 !important; }
       @media(max-width:520px){
@@ -84,7 +84,7 @@ export default function PremiumBanner({ placement, category, portalTo }: Props) 
         .pbanner > div:first-child { min-height: 150px; }
         .pbanner .pbanner-body { padding: 1.1rem 1.2rem !important; }
       }
-    `}</style>
+    ` }} />
     <a
       href={href}
       className="pbanner"

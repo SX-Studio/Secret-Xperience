@@ -187,13 +187,13 @@ export default function SliderAds() {
 
   const el = (
     <div style={{ margin: '0 0 1.5rem' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css');
         .sp-nav:hover { background: rgba(255,255,255,0.12) !important; }
         .sp-card-link:hover .sp-cta { opacity: 1 !important; transform: translateY(0) !important; }
         .sp-dot:hover { width: 16px !important; }
         @keyframes sp-tick { from { transform: translateX(0) } to { transform: translateX(-50%) } }
-      `}</style>
+      ` }} />
 
       {/* ── Header ─────────────────────────────────── */}
       <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:'0.6rem' }}>

@@ -229,7 +229,7 @@ export default function DiscoverPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#080608', color: '#ece8e1', fontFamily: "'Poppins', sans-serif", display: 'flex', flexDirection: 'column' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
         *{box-sizing:border-box;margin:0;padding:0}
         .disc-like-ind,.disc-skip-ind{position:absolute;top:32px;z-index:10;font-size:13px;font-weight:700;letter-spacing:.12em;padding:8px 18px;border-radius:10px;transition:none;pointer-events:none;opacity:0;text-transform:uppercase}
@@ -249,7 +249,7 @@ export default function DiscoverPage() {
         .disc-act.info{background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.35)}
         .disc-act.info:hover{border-color:rgba(197,160,90,0.4);color:#c5a05a}
         kbd{display:inline-flex;align-items:center;justify-content:center;padding:2px 7px;border-radius:5px;border:0.5px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);font:500 11px 'Poppins',sans-serif;color:rgba(255,255,255,0.3)}
-      `}</style>
+      ` }} />
 
       {/* Top bar — "Private Gallery" */}
       <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 1.25rem', height: 54, background: 'rgba(8,6,8,0.97)', borderBottom: '0.5px solid rgba(197,160,90,0.08)', position: 'sticky', top: 0, zIndex: 200, backdropFilter: 'blur(18px)' }}>
@@ -285,7 +285,7 @@ export default function DiscoverPage() {
         {loading ? (
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
             <div style={{ width: 32, height: 32, borderRadius: '50%', border: '0.5px solid rgba(197,160,90,0.3)', borderTopColor: '#c5a05a', animation: 'spin 0.8s linear infinite' }} />
-            <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
+            <style dangerouslySetInnerHTML={{ __html: `@keyframes spin{to{transform:rotate(360deg)}}` }} />
           </div>
         ) : noMore ? (
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 20 }}>

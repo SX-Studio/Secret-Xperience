@@ -506,7 +506,7 @@ export default function ProfilePage() {
             borderTopColor: GOLD,
             animation: 'spin 0.8s linear infinite',
           }} />
-          <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@keyframes spin { to { transform: rotate(360deg); } }` }} />
           <span style={{ color: TEXT_MUTED, fontSize: '13px', fontFamily: SANS }}>Loading profile…</span>
         </div>
       </div>
@@ -566,7 +566,7 @@ export default function ProfilePage() {
   // ── Full page ──────────────────────────────────────────────────────────────
   return (
     <div style={{ background: BG, minHeight: '100vh', fontFamily: SANS }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 640px) {
           .profile-main { padding: 20px 16px 60px !important; }
           .profile-hero { padding: 24px 18px 24px !important; }
@@ -576,7 +576,7 @@ export default function ProfilePage() {
         @media (max-width: 420px) {
           .profile-grid { grid-template-columns: 1fr !important; }
         }
-      `}</style>
+      ` }} />
       <NavBar />
 
       <main className="profile-main" style={{

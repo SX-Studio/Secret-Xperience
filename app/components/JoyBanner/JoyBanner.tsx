@@ -72,7 +72,7 @@ export default function JoyBanner({ portalTo }: Props) {
 
   const banner = (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .jb-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
         .jb-card:hover{transform:translateY(-3px);box-shadow:0 22px 60px rgba(0,0,0,.55);border-color:${GOLD}88}
         .jb-cta{transition:transform .18s ease,box-shadow .18s ease}
@@ -88,7 +88,7 @@ export default function JoyBanner({ portalTo }: Props) {
           .jb-name{font-size:44px !important}
           .jb-modal-grid{grid-template-columns:1fr !important}
         }
-      `}</style>
+      ` }} />
 
       {/* ── BANNER (kader): Joy left, Dorcel Club right ── */}
       <div className="jb-row">

@@ -113,7 +113,7 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
 
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { background: var(--bg); }
         .s-nav { display:flex; align-items:center; justify-content:space-between; padding:0 1.5rem; height:64px; position:sticky; top:0; z-index:200; background:rgba(8,6,18,0.92); backdrop-filter:blur(18px); border-bottom:0.5px solid var(--b); }
@@ -134,7 +134,7 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
         .s-search::placeholder { color:var(--t3); }
         @media(max-width:640px) { .s-grid { grid-template-columns:1fr 1fr; gap:10px; } .s-card-hero { height:140px; } .s-nav { padding:0 1rem; } }
         @media(max-width:480px) { .s-grid { grid-template-columns:1fr 1fr; gap:8px; } .s-card-hero { height:150px; } .s-price-row { width:100%; margin-left:0!important; } }
-      `}</style>
+      ` }} />
 
       <div style={{ background: 'var(--bg)', minHeight: '100vh', color: 'var(--t)' }}>
 

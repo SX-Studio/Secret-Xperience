@@ -75,7 +75,7 @@ export default async function NightlifePage() {
         ]},
         { '@context': 'https://schema.org', '@type': 'Service', name: 'Nightlife Services', serviceType: 'Adult Nightlife Services', advertiser: { '@type': 'Organization', name: 'SecretXperience', url: 'https://www.secretxperience.eu' }, areaServed: ['BE','NL','DE','FR','LU','CH'], url: 'https://www.secretxperience.eu/nightlife', description: 'Exclusive clubs, bars, strip venues and adult nightlife experiences across Europe.' },
       ]) }} />
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -605,7 +605,7 @@ export default async function NightlifePage() {
         }
         .nl-cta-block-btn:hover { opacity: 0.88; transform: translateY(-1px); }
 
-      `}</style>
+      ` }} />
 
       {/* Sticky Nav */}
       <nav className="nl-nav">

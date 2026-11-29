@@ -108,7 +108,7 @@ export default async function HotelsCityPage({ params }: { params: { city: strin
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div style={{ background: S.bg, minHeight: '100vh', color: S.t, fontFamily: S.sans }}>
-        <style>{`
+        <style dangerouslySetInnerHTML={{ __html: `
           *{box-sizing:border-box;margin:0;padding:0}
           a{color:inherit;text-decoration:none}
           .city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
@@ -121,7 +121,7 @@ export default async function HotelsCityPage({ params }: { params: { city: strin
           .city-card-name{font-family:${S.serif};font-size:15px;font-weight:400;color:${S.t};margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
           .city-chip:hover{border-color:${S.gold}!important;color:${S.gold}!important}
           .city-card-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:${S.t2}}
-        `}</style>
+        ` }} />
 
         <header style={{ position: 'sticky', top: 0, zIndex: 100, background: 'rgba(5,5,5,0.95)', backdropFilter: 'blur(12px)', borderBottom: `0.5px solid rgba(197,160,90,0.12)`, padding: '0 24px', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <a href="/" style={{ fontFamily: S.serif, fontSize: 18, fontWeight: 600, letterSpacing: '0.04em' }}>

@@ -24,7 +24,7 @@ export function ShopHeader({ standalone, back }: { standalone: boolean; back?: {
       background: 'rgba(8,6,18,0.96)', backdropFilter: 'blur(18px)',
       borderBottom: '0.5px solid var(--b)',
     }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .sxh-logo { white-space: nowrap; flex-shrink: 0; }
         .sxh-links { min-width: 0; }
         @media (max-width: 640px) {
@@ -34,7 +34,7 @@ export function ShopHeader({ standalone, back }: { standalone: boolean; back?: {
           .sxh-logo .sxh-sub, .sxh-hide-sm, .sxh-links .sxh-email { display: none !important; }
           .sxh-links { gap: 12px !important; }
         }
-      `}</style>
+      ` }} />
       {back ? (
         <Link href={back.href} style={{ fontSize: '13px', color: 'var(--t2)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}>
           <i className="ti ti-arrow-left" /> {back.label}

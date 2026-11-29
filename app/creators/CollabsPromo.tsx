@@ -40,7 +40,7 @@ export default function CollabsPromo() {
         height: 'clamp(300px, 34vw, 420px)',
       }}
     >
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .collabs-promo a { text-decoration: none; color: inherit; }
         .cp-cell { position: relative; overflow: hidden; border-radius: 16px; border: 0.5px solid var(--b2); box-shadow: 0 14px 44px rgba(0,0,0,0.5); display: block; height: 100%; transition: transform .25s ease, border-color .2s ease; }
         .cp-cell:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.25); }
@@ -51,7 +51,7 @@ export default function CollabsPromo() {
           .cp-banner { aspect-ratio: 970 / 260; height: auto !important; }
           .cp-video { height: 60vh; max-height: 520px; }
         }
-      `}</style>
+      ` }} />
 
       {/* LEFT — COLLABS animated promo (wide hero) */}
       <a href={HREF} target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label="COLLABS — Fashion Photography"

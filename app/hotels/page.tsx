@@ -48,7 +48,7 @@ export default async function HotelsPage() {
         ]},
         { '@context': 'https://schema.org', '@type': 'Service', name: 'Discreet Hotels & Suites', serviceType: 'Adult Hospitality', advertiser: { '@type': 'Organization', name: 'SecretXperience', url: 'https://www.secretxperience.eu' }, areaServed: ['BE','NL','DE','FR','LU','CH'], url: 'https://www.secretxperience.eu/hotels', description: 'Curated adult-friendly hotels and suites for discreet stays across Europe.' },
       ]) }} />
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         .hotel-card:hover { transform: translateY(-2px) !important; box-shadow: 0 12px 36px rgba(0,0,0,0.45) !important; border-color: var(--b3) !important; }
         .hotel-list { display: flex; flex-direction: column; gap: 16px; }
@@ -63,7 +63,7 @@ export default async function HotelsPage() {
           .hotel-card { flex-direction: column !important; }
           .hotel-card > div:first-child { width: 100% !important; min-width: unset !important; height: 160px; }
         }
-      `}</style>
+      ` }} />
 
       <div style={{ background: 'var(--bg)', minHeight: '100vh', color: 'var(--t)', fontFamily: 'var(--sans)' }}>
 

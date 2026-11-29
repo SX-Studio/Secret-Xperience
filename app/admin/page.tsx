@@ -490,7 +490,7 @@ export default function AdminPage() {
         <div style={{ width: '40px', height: '40px', border: '0.5px solid rgba(197,160,90,0.2)', borderTop: '0.5px solid var(--gold, #c5a05a)', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 1rem' }} />
         <div style={{ color: 'var(--t3, #4c4a47)', fontSize: '13px', fontFamily: 'var(--sans)' }}>Loading admin panel…</div>
       </div>
-      <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `@keyframes spin{to{transform:rotate(360deg)}}` }} />
     </div>
   )
 
@@ -498,7 +498,7 @@ export default function AdminPage() {
 
   return (
     <div className="adm-shell" style={{ height: '100vh', overflow: 'hidden', background: 'var(--bg, #050505)', color: 'var(--t, #ece8e1)', fontFamily: 'var(--sans)', display: 'flex' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes spin{to{transform:rotate(360deg)}}
         *{box-sizing:border-box}
         ::-webkit-scrollbar{width:4px}
@@ -592,7 +592,7 @@ export default function AdminPage() {
           gap: 4px;
         }
         .adm-action-icon-btn:hover { opacity: 0.85; }
-      `}</style>
+      ` }} />
 
       {/* ── Mobile nav overlay (tap to close drawer) ── */}
       <div className={`adm-nav-overlay${navOpen ? ' open' : ''}`} onClick={() => setNavOpen(false)} aria-hidden={!navOpen} />

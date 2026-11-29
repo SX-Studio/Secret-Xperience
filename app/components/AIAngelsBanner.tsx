@@ -32,7 +32,7 @@ export default function AIAngelsBanner({ portalTo }: { portalTo?: string }) {
         padding: 'clamp(1.25rem,3.5vw,2.25rem)',
       }}
     >
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .aia-banner{transition:transform .25s ease,border-color .2s ease}
         .aia-banner:hover{transform:translateY(-3px);border-color:${PINK}aa!important}
         .aia-banner:hover .aia-cta{filter:brightness(1.08)}
@@ -45,7 +45,7 @@ export default function AIAngelsBanner({ portalTo }: { portalTo?: string }) {
           .aia-media{height:230px}
         }
         @media(prefers-reduced-motion:reduce){.aia-banner{transition:none}}
-      `}</style>
+      ` }} />
 
       <div style={{ position: 'relative', zIndex: 1 }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 10, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#ffc2d6', background: `${PINK}1f`, border: `0.5px solid ${PINK}66`, padding: '5px 12px', borderRadius: 20, marginBottom: 14 }}>

@@ -79,7 +79,7 @@ export default function Gate() {
 
   return (
     <div className="ck ck-gate">
-      <style>{CK_CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CK_CSS }} />
       <div className="ck-gate-card">
         <div className="ck-gate-side">
           <div className="ck-eyebrow">SecretXperience · Content24</div>

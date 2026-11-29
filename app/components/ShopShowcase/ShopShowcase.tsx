@@ -25,12 +25,12 @@ export default function ShopShowcase({ variant, portalTo }: Props) {
 
   const body = (
     <section aria-label="Partner boutiques" style={{ background: 'var(--bg1, #0a090c)', borderTop: '0.5px solid var(--b, rgba(255,255,255,0.06))', padding: '3rem 1.5rem 2.5rem' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .sbx-card { display:block; width:${W}px; height:${H}px; flex-shrink:0; border-radius:14px; overflow:hidden; position:relative; border:0.5px solid rgba(197,160,90,0.28); box-shadow:0 8px 28px rgba(0,0,0,0.45); text-decoration:none; transition:transform .15s, border-color .2s; }
         .sbx-card:hover { transform:translateY(-3px); border-color:rgba(197,160,90,0.7); }
         .sbx-row { display:flex; flex-wrap:wrap; gap:16px; justify-content:flex-start; }
         @media(max-width:700px){ .sbx-row { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:6px; -webkit-overflow-scrolling:touch; } .sbx-row::-webkit-scrollbar{display:none} }
-      `}</style>
+      ` }} />
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.75rem' }}>
           <div>

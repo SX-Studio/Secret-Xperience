@@ -277,7 +277,7 @@ export default function MessagesPage() {
 
   return (
     <div style={{ display: 'flex', height: 'calc(100vh - var(--nav-h, 60px))', overflow: 'hidden', fontFamily: 'var(--sans, "Poppins", sans-serif)', color: 'var(--t, #ece8e1)' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
         @import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css');
         *, *::before, *::after { box-sizing: border-box; }
@@ -585,7 +585,7 @@ export default function MessagesPage() {
           .msg-right-pane { display: var(--thread-panel-display, none) !important; }
           .mobile-back-btn { display: inline-block !important; }
         }
-      `}</style>
+      ` }} />
 
       {/* ── Toast notifications ── */}
       <div className="msg-toast-container">

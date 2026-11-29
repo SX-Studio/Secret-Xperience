@@ -134,7 +134,8 @@ export const CK_CSS = `
 .ck-an-list li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line2);font-size:12.5px}
 .ck-an-list .k{color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ck-an-list .v{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:12px;flex:none}
-.ck-an-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ck-an-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.ck-an-list{min-width:0}
 .ck-an-empty,.ck-an-off{color:var(--faint);font-size:12.5px;margin:4px 0;line-height:1.5}
 .ck-an-off{color:var(--muted);padding:6px 0 4px}
 .ck-an-note{color:var(--faint);font-size:11px;line-height:1.5;margin:12px 0 0}

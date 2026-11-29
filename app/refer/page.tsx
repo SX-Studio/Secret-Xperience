@@ -69,9 +69,9 @@ export default function ReferPage() {
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 0%,rgba(197,160,90,0.08) 0%,transparent 65%)', pointerEvents: 'none' }} />
         <div style={{ position: 'relative', maxWidth: '620px', margin: '0 auto' }}>
           <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.3em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: '1.25rem' }}>Refer & earn</div>
-          <h1 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(30px,6vw,46px)', fontWeight: 400, margin: '0 0 1rem', lineHeight: 1.1 }}>Invite advertisers. Earn featured credit.</h1>
+          <h1 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(30px,6vw,46px)', fontWeight: 400, margin: '0 0 1rem', lineHeight: 1.1 }}>Invite advertisers. Earn tokens.</h1>
           <p style={{ fontSize: '15px', color: 'var(--t2)', lineHeight: 1.7, margin: 0 }}>
-            Share your link with other advertisers. When someone you invite publishes their first listing, we credit you <strong style={{ color: 'var(--gold)' }}>75 tokens</strong> automatically — enough to feature a listing and rise to the top.
+            Share your link with other advertisers. When someone you invite publishes their first listing, we credit you <strong style={{ color: 'var(--gold)' }}>75 tokens</strong> automatically. Tokens are used to tip performers during live shows.
           </p>
         </div>
       </section>

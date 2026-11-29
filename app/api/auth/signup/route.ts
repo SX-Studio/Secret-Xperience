@@ -50,7 +50,7 @@ function advertiserWelcomeHtml(name: string) {
       <a href="${SITE}/listings/create" style="display:inline-block;background:linear-gradient(135deg,#e7c87f,#c5a05a 55%,#a0803d);color:#1a1206;text-decoration:none;font-weight:700;font-size:15px;padding:14px 34px;border-radius:10px;">Create my listing →</a>
     </div>
     <div style="margin:24px 36px;padding:18px 20px;background:rgba(197,160,90,0.07);border:1px solid rgba(197,160,90,0.2);border-radius:12px;">
-      <div style="font-size:14px;color:#c5a05a;font-weight:600;margin-bottom:4px;">Invite advertisers, earn featured credit</div>
+      <div style="font-size:14px;color:#c5a05a;font-weight:600;margin-bottom:4px;">Invite advertisers, earn tokens</div>
       <div style="font-size:13px;line-height:1.6;color:rgba(236,232,225,0.6);">Share your referral link — when someone you invite publishes their first listing, you're rewarded automatically. <a href="${SITE}/refer" style="color:#c5a05a;">Get your link →</a></div>
     </div>
     <div style="padding:8px 36px 34px;border-top:1px solid rgba(255,255,255,0.06);margin-top:8px;">

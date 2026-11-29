@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr'
+import { ADVERTISING_PLANS } from '../../data/advertisingPlans'
 import { cityOrFilter } from '../../lib/cities'
 import { cookies } from 'next/headers'
 import { notFound } from 'next/navigation'
@@ -166,11 +167,10 @@ export default async function PrivateReceptionCityPage({ params }: { params: { c
       { n: '02', title: 'Get identity verified', body: 'Upload a quick ID selfie. Our team reviews within 24 h and awards your Verified badge — clients trust it.' },
       { n: '03', title: 'Receive visitors at your location', body: 'Clients browse and message you directly. You confirm who to invite, set the time, and host on your terms.' },
     ]
-    const TIERS = [
-      { name: 'Free', price: '€0', period: '/month', highlight: false, features: ['1 host listing', 'Basic photo gallery (5 photos)', 'Direct messaging', 'City search visibility', 'Visit requests'] },
-      { name: 'Premium', price: '€29', period: '/month', highlight: true, features: ['Unlimited advertisements', 'Full photo gallery (20 photos)', 'Priority in search results', 'Verified badge eligibility', 'Spotlight placement', 'Analytics dashboard', 'Featured on homepage'] },
-      { name: 'Elite', price: '€69', period: '/month', highlight: false, features: ['Everything in Premium', 'Top-of-page placement', 'Profile featured in newsletter', 'Dedicated account manager', 'Token wallet (500 tokens/mo)', 'Video profile support'] },
-    ]
+    const TIERS = ADVERTISING_PLANS.map(plan => ({
+      name: plan.name, price: plan.price, period: plan.price === '€0' ? '' : ` ${plan.period}`,
+      highlight: !!plan.highlight, features: plan.features, href: plan.price === '€0' ? '/listings/create' : plan.ctaHref,
+    }))
     const countryCities = Object.entries(CITIES)
 
     return (
@@ -310,8 +310,8 @@ export default async function PrivateReceptionCityPage({ params }: { params: { c
                         </li>
                       ))}
                     </ul>
-                    <a href="/listings/create" className={t.highlight ? 'cta-btn' : 'cta-btn-outline'} style={{ textAlign: 'center', marginTop: '0.5rem' }}>
-                      {t.price === '€0' ? 'Start for free' : `Choose ${t.name}`}
+                    <a href={t.href} className={t.highlight ? 'cta-btn' : 'cta-btn-outline'} style={{ textAlign: 'center', marginTop: '0.5rem' }}>
+                      {t.price === '€0' ? 'Start for free' : 'Contact us'}
                     </a>
                   </div>
                 ))}

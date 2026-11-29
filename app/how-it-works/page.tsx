@@ -73,8 +73,8 @@ const creatorSteps = [
   {
     num: '05',
     icon: '◆',
-    title: 'Receive Gifts & Tips',
-    body: 'Fans can send token gifts (25 – 200 tokens) directly from any post as a show of appreciation. Received tokens land instantly in your wallet — redeem them for boosts or withdraw as platform credit.',
+    title: 'Receive Tips',
+    body: 'When you go live, viewers can tip you in tokens during the show. Every tip is recorded against your account the moment it is sent.',
   },
 ]
 

@@ -136,6 +136,13 @@ export default async function CategoryPage({ params }: { params: { category: str
     .order('rating', { ascending: false })
     .limit(48)
 
+  // The category strip links only to categories that have something to show: the ones
+  // with their own page always, the listing-backed ones when at least one ad is live.
+  const OWN_PAGE = ['escorts', 'nightlife', 'creators', 'rentals', 'hotels']
+  const { data: catRows } = await supabase.from('listings').select('category').eq('active', true).limit(5000)
+  const liveCats = new Set((catRows || []).map(r => String(r.category || '').toLowerCase()))
+  const catNav = CAT_NAV.filter(c => OWN_PAGE.includes(c.value) || c.value === params.category || liveCats.has(c.value))
+
   const featured = (listings || []).filter(l => l.featured_until && new Date(l.featured_until) > new Date())
   const regular  = (listings || []).filter(l => !l.featured_until || new Date(l.featured_until) <= new Date())
   const heroBg = CAT_HERO_BG[params.category] || 'linear-gradient(140deg,rgba(20,12,30,0.9),rgba(8,6,18,0.9))'
@@ -199,7 +206,7 @@ export default async function CategoryPage({ params }: { params: { category: str
         {/* CATEGORY PILLS */}
         <div style={{ borderBottom: '0.5px solid var(--b)', background: 'var(--bg1)', overflowX: 'auto' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem', display: 'flex', gap: '8px', alignItems: 'center', height: '52px', scrollbarWidth: 'none' }}>
-            {CAT_NAV.map(cat => (
+            {catNav.map(cat => (
               <Link
                 key={cat.value}
                 href={`/${cat.value}`}

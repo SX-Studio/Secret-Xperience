@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr'
+import { cityOrFilter } from '../../lib/cities'
 import { cookies } from 'next/headers'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -63,7 +64,7 @@ export default async function NightlifeCityPage({ params }: { params: { city: st
     .select('id, title, category, city, images, verified, premium, tags')
     .eq('active', true)
     .in('category', ['nightlife'])
-    .ilike('city', `%${cityName}%`)
+    .or(cityOrFilter(cityName))
     .order('premium', { ascending: false })
     .limit(48)
 
@@ -107,7 +108,7 @@ export default async function NightlifeCityPage({ params }: { params: { city: st
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div style={{ background: S.bg, minHeight: '100vh', color: S.t, fontFamily: S.sans }}>
-        <style>{`
+        <style dangerouslySetInnerHTML={{ __html: `
           *{box-sizing:border-box;margin:0;padding:0}
           a{color:inherit;text-decoration:none}
           .city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
@@ -118,8 +119,9 @@ export default async function NightlifeCityPage({ params }: { params: { city: st
           .city-card-img img{width:100%;height:100%;object-fit:cover;display:block}
           .city-card-body{padding:10px 12px 12px}
           .city-card-name{font-family:${S.serif};font-size:15px;font-weight:400;color:${S.t};margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+          .city-chip:hover{border-color:${S.gold}!important;color:${S.gold}!important}
           .city-card-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:${S.t2}}
-        `}</style>
+        ` }} />
 
         <header style={{ position: 'sticky', top: 0, zIndex: 100, background: 'rgba(5,5,5,0.95)', backdropFilter: 'blur(12px)', borderBottom: `0.5px solid rgba(197,160,90,0.12)`, padding: '0 24px', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <a href="/" style={{ fontFamily: S.serif, fontSize: 18, fontWeight: 600, letterSpacing: '0.04em' }}>
@@ -209,8 +211,7 @@ export default async function NightlifeCityPage({ params }: { params: { city: st
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               {Object.entries(CITIES).filter(([k]) => k !== cityKey).map(([k, name]) => (
                 <a key={k} href={`/nightlife/${k}`} style={{ fontSize: 13, padding: '5px 14px', border: `0.5px solid ${S.b}`, borderRadius: '20px', color: S.t2, transition: 'border-color .2s,color .2s' }}
-                  onMouseOver={e => { (e.target as HTMLElement).style.borderColor = S.gold; (e.target as HTMLElement).style.color = S.gold }}
-                  onMouseOut={e => { (e.target as HTMLElement).style.borderColor = S.b; (e.target as HTMLElement).style.color = S.t2 }}
+                  className="city-chip"
                 >{name}</a>
               ))}
             </div>

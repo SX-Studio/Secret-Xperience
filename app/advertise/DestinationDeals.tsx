@@ -2,9 +2,9 @@
 
 // Destination showcase for the advertise page: image + visible "from" price per
 // destination, deep-linking into Booking.com (with our affiliate id). Prices are
-// indicative starting rates (labelled "vanaf · indicatief"); the live price is
-// one click away on Booking, sorted popularity (hot) or price (deal). Photos are
-// drop-in: put <slug>.jpg in /public/destinations and it replaces the gradient.
+// indicative starting rates (labelled "from · indicative"); the live price is
+// one click away on Booking, sorted popularity (hot) or price (deal). Cards use a
+// gradient postcard; there are no destination photos in /public.
 
 const AID = process.env.NEXT_PUBLIC_BOOKING_AID || '8132308'
 
@@ -56,13 +56,6 @@ export default function DestinationDeals() {
           }}>
             {/* image / gradient postcard */}
             <div style={{ position: 'relative', height: '150px', background: d.grad, overflow: 'hidden' }}>
-              <img
-                src={`/destinations/${d.slug}.jpg`}
-                alt={d.city}
-                loading="lazy"
-                onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-              />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.72))' }} />
               <span style={{
                 position: 'absolute', top: '10px', right: '10px',
@@ -80,18 +73,18 @@ export default function DestinationDeals() {
             {/* price row */}
             <div style={{ padding: '12px 14px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
               <div>
-                <div style={{ fontSize: '10px', color: 'var(--t3)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>vanaf · indicatief</div>
-                <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--gold)' }}>€{d.from}<span style={{ fontSize: '11px', fontWeight: 400, color: 'var(--t3)' }}> / nacht</span></div>
+                <div style={{ fontSize: '10px', color: 'var(--t3)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>from · indicative</div>
+                <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--gold)' }}>€{d.from}<span style={{ fontSize: '11px', fontWeight: 400, color: 'var(--t3)' }}> / night</span></div>
               </div>
-              <span style={{ fontSize: '12px', color: 'var(--gold)', fontWeight: 600, whiteSpace: 'nowrap' }}>Live prijzen →</span>
+              <span style={{ fontSize: '12px', color: 'var(--gold)', fontWeight: 600, whiteSpace: 'nowrap' }}>Live prices →</span>
             </div>
           </a>
         ))}
       </div>
       <div style={{ textAlign: 'center', fontSize: '11px', color: 'var(--t3)', marginTop: '1.5rem' }}>
-        Prijzen indicatief · live tarieven &amp; beschikbaarheid op Booking.com · SecretXperience ontvangt een commissie op boekingen.
+        Prices are indicative · live rates &amp; availability on Booking.com · SecretXperience earns a commission on bookings.
       </div>
-      <style>{`.dest-card:hover{ transform:translateY(-3px); border-color:var(--gbrd,rgba(197,160,90,0.4)) !important; }`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `.dest-card:hover{ transform:translateY(-3px); border-color:var(--gbrd,rgba(197,160,90,0.4)) !important; }` }} />
     </section>
   )
 }

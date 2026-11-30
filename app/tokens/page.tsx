@@ -241,7 +241,7 @@ export default function TokensPage() {
 
   return (
     <div style={{ background: '#08060e', minHeight: '100vh', color: '#ece8e1', fontFamily: "'Poppins', sans-serif" }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
         @import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css');
 
@@ -391,7 +391,7 @@ export default function TokensPage() {
           .tok-hero-balance { font-size: clamp(52px, 15vw, 72px) !important; }
           .tok-main { padding: 2rem 16px 4rem !important; }
         }
-      `}</style>
+      ` }} />
 
       {/* ── NAV ── */}
       <header style={{

@@ -15,13 +15,13 @@ export default function BrandRow({ brands, basePath, eyebrow, title, accent, lab
   if (brands.length === 0) return null
   return (
     <section aria-label={`${title} ${accent}`} style={{ margin: '3rem 0 0' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .brw-row { display:flex; flex-wrap:wrap; gap:14px; }
         .brw-card { display:block; width:200px; height:260px; flex-shrink:0; border-radius:14px; overflow:hidden; position:relative; border:0.5px solid rgba(197,160,90,0.28); box-shadow:0 8px 28px rgba(0,0,0,0.45); text-decoration:none; transition:transform .15s, border-color .2s; background:linear-gradient(150deg,#2a0d18,#0d0a14); }
         .brw-card:hover { transform:translateY(-3px); border-color:rgba(197,160,90,0.7); }
         .brw-card.brw-wide { width:340px; height:167px; }
         @media(max-width:700px){ .brw-row{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:6px; margin:0 -1.5rem; padding-left:1.5rem; padding-right:1.5rem; } .brw-row::-webkit-scrollbar{display:none} .brw-card{ width:150px; height:200px; } .brw-card.brw-wide{ width:260px; height:128px; } .brw-wide .brw-tag{ display:none; } }
-      `}</style>
+      ` }} />
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
         <div>
           <p style={{ fontSize: 10, letterSpacing: '.18em', textTransform: 'uppercase', color: 'rgba(197,160,90,0.6)', marginBottom: 8 }}>✦ {eyebrow}</p>

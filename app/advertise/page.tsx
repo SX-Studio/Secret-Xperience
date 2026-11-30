@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { ADVERTISING_PLANS } from '../data/advertisingPlans'
 import Link from 'next/link'
 import DestinationDeals from './DestinationDeals'
 
@@ -23,62 +24,7 @@ const benefits = [
   { icon: 'ti-devices', title: 'Mobile optimised', desc: 'Your profile looks perfect on every device your clients use.' },
 ]
 
-const plans = [
-  {
-    name: 'Basic',
-    price: '€0',
-    period: 'to get started',
-    desc: 'Create your profile and go live for free.',
-    cta: 'Create free profile',
-    ctaHref: '/login',
-    ctaStyle: 'ghost',
-    features: [
-      'Full profile with photos',
-      'Listed in search results',
-      'Booking requests',
-      'Encrypted messaging',
-      'Identity verification',
-      'Stays live for free — no expiry',
-    ],
-    missing: ['Priority placement', 'Homepage slider', 'Featured badge'],
-  },
-  {
-    name: 'Featured',
-    price: '€29',
-    period: 'for 7 days',
-    desc: 'Gold-bordered card, priority placement in every category and search page.',
-    cta: 'Contact us',
-    ctaHref: '/contact',
-    ctaStyle: 'gold',
-    highlight: true,
-    features: [
-      'Everything in Basic',
-      'Gold ✦ Featured badge',
-      'Priority in search & category pages',
-      'Booking calendar',
-      'Analytics dashboard',
-      'Client reviews',
-    ],
-    missing: ['Homepage slider placement'],
-  },
-  {
-    name: 'Slider',
-    price: '€79',
-    period: 'for 30 days',
-    desc: 'Appear in the homepage featured slider — maximum visibility to every visitor.',
-    cta: 'Contact us',
-    ctaHref: '/contact',
-    ctaStyle: 'gold',
-    features: [
-      'Everything in Featured',
-      'Homepage featured slider',
-      'Top of every category page',
-      'Featured city pages',
-      'Maximum exposure for 30 days',
-    ],
-    missing: [],
-  },
-]
+const plans = ADVERTISING_PLANS
 
 const faqs = [
   { q: 'How quickly can I get my profile live?', a: 'Profiles go live within minutes after identity verification is approved — usually within a few hours.' },
@@ -291,18 +237,6 @@ export default function AdvertisePage() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer style={{ borderTop: '0.5px solid var(--b)', padding: '2rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-        <Link href="/" style={{ fontFamily: 'var(--serif)', fontSize: '18px', color: 'var(--gold)', textDecoration: 'none' }}>Secret<em style={{ fontStyle: 'italic', fontWeight: 300 }}>Xperience</em></Link>
-        <div style={{ display: 'flex', gap: '1.5rem', fontSize: '13px', color: 'var(--t3)', flexWrap: 'wrap' }}>
-          <Link href="/regulations" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Regulations</Link>
-          <Link href="/medical" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Medical Info</Link>
-          <Link href="/terms" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Terms</Link>
-          <Link href="/privacy" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Privacy</Link>
-          <Link href="/" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Browse advertisements</Link>
-          <span>© 2026 SecretXperience.eu</span>
-        </div>
-      </footer>
 
     </div>
   )

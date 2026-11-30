@@ -45,7 +45,7 @@ export default async function RentalsPage() {
         ]},
         { '@context': 'https://schema.org', '@type': 'Service', name: 'Discreet Rentals', serviceType: 'Adult Space Rental', advertiser: { '@type': 'Organization', name: 'SecretXperience', url: 'https://www.secretxperience.eu' }, areaServed: ['BE','NL','DE','FR','LU','CH'], url: 'https://www.secretxperience.eu/rentals', description: 'Private, discreet rental spaces for intimate encounters — apartments, suites and studios across Europe.' },
       ]) }} />
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         .rental-card:hover { transform: translateY(-3px) !important; box-shadow: 0 14px 40px rgba(0,0,0,0.5) !important; border-color: var(--b3) !important; }
         .rental-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px,100%), 1fr)); gap: 18px; }
@@ -57,7 +57,7 @@ export default async function RentalsPage() {
         .type-pill.active { background: var(--gbg); color: var(--gold); border-color: var(--gbrd); font-weight: 600; }
         @media(max-width:640px) { .rental-grid { grid-template-columns: 1fr; gap: 12px; } }
         @media(max-width:480px) { .rental-grid { grid-template-columns: 1fr; } }
-      `}</style>
+      ` }} />
 
       <div style={{ background: 'var(--bg)', minHeight: '100vh', color: 'var(--t)', fontFamily: 'var(--sans)' }}>
 
@@ -173,22 +173,6 @@ export default async function RentalsPage() {
           )}
         </div>
 
-        {/* FOOTER */}
-        <footer style={{ borderTop: '0.5px solid var(--b)', background: 'var(--bg1)', padding: '2rem 1.5rem', textAlign: 'center' }}>
-          <Link href="/" style={{ fontFamily: 'var(--serif)', fontSize: '20px', color: 'var(--gold)', textDecoration: 'none', display: 'block', marginBottom: '0.5rem' }}>
-            Secret<em style={{ fontStyle: 'italic', fontWeight: 300 }}>Xperience</em>
-          </Link>
-          <p style={{ fontSize: '12px', color: 'var(--t3)' }}>
-            Adults only (18+) ·{' '}
-            <Link href="/regulations" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Regulations</Link>
-            {' '}·{' '}
-            <Link href="/medical" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Medical Info</Link>
-            {' '}·{' '}
-            <Link href="/terms" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Terms</Link>
-            {' '}·{' '}
-            <Link href="/privacy" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Privacy</Link>
-          </p>
-        </footer>
       </div>
     </>
   )

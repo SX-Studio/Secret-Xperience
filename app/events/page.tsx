@@ -3,9 +3,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '../lib/supabase'
 
-const COUNTRIES = ['All', 'Belgium', 'Germany', 'Netherlands', 'United Kingdom', 'Spain', 'Switzerland']
-const CATEGORIES = ['All', 'private-party', 'fetish', 'nightlife', 'lifestyle', 'wellness']
-const CATEGORY_LABELS: Record<string, string> = { 'private-party': 'Private Parties', fetish: 'Fetish', nightlife: 'Nightlife', lifestyle: 'Lifestyle', wellness: 'Wellness' }
+const CATEGORY_LABELS: Record<string, string> = { 'private-party': 'Private Parties', fetish: 'Fetish', nightlife: 'Nightlife', lifestyle: 'Lifestyle', wellness: 'Wellness', expo: 'Expos & Fairs' }
 const COUNTRY_FLAGS: Record<string, string> = { Belgium: '🇧🇪', Germany: '🇩🇪', Netherlands: '🇳🇱', 'United Kingdom': '🇬🇧', Spain: '🇪🇸', Switzerland: '🇨🇭', France: '🇫🇷', Austria: '🇦🇹', 'Czech Republic': '🇨🇿' }
 
 function formatDate(d: string) {
@@ -117,6 +115,16 @@ export default function EventsPage() {
     setFiltered(res)
   }, [country, category, search, events])
 
+  // Offer only the countries and categories that have an upcoming event (plus whatever is selected).
+  const present = (values: string[], selected: string) => Array.from(new Set(values.filter(Boolean)))
+    .map(v => ({ v, n: values.filter(x => x === v).length }))
+    .sort((a, b) => b.n - a.n || a.v.localeCompare(b.v)).map(o => o.v)
+    .concat(selected !== 'All' && !values.includes(selected) ? [selected] : [])
+  const countryOptions = ['All', ...present(events.map(e => e.country), country)]
+  const categoryOptions = ['All',
+    ...(events.some(e => Array.isArray(e.tags) && e.tags.includes('private-party')) || category === 'private-party' ? ['private-party'] : []),
+    ...present(events.map(e => e.category), category).filter(c => c !== 'private-party')]
+
   const featured = filtered.filter(e => e.featured)
   const rest = filtered.filter(e => !e.featured)
 
@@ -160,7 +168,7 @@ export default function EventsPage() {
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', gap: '0', overflowX: 'auto', scrollbarWidth: 'none' }}>
           {/* Country tabs */}
           <div style={{ display: 'flex', gap: '6px', padding: '.7rem 0', flexShrink: 0, borderRight: '0.5px solid var(--b)', paddingRight: '1rem', marginRight: '1rem', flexWrap: 'nowrap' }}>
-            {COUNTRIES.map(c => (
+            {countryOptions.map(c => (
               <button key={c} onClick={() => setCountry(c)} style={{ height: '30px', padding: '0 12px', borderRadius: '20px', border: `0.5px solid ${country === c ? 'var(--gbrd)' : 'var(--b)'}`, background: country === c ? 'var(--gbg)' : 'transparent', color: country === c ? 'var(--gold)' : 'var(--t2)', fontSize: '12px', fontWeight: country === c ? 600 : 400, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}>
                 {COUNTRY_FLAGS[c] && c !== 'All' ? `${COUNTRY_FLAGS[c]} ${c}` : c}
               </button>
@@ -168,7 +176,7 @@ export default function EventsPage() {
           </div>
           {/* Category pills */}
           <div style={{ display: 'flex', gap: '6px', padding: '.7rem 0', flexShrink: 0 }}>
-            {CATEGORIES.map(c => (
+            {categoryOptions.map(c => (
               <button key={c} onClick={() => setCategory(c)} style={{ height: '30px', padding: '0 12px', borderRadius: '20px', border: `0.5px solid ${category === c ? 'var(--gbrd)' : 'var(--b)'}`, background: category === c ? 'var(--gbg)' : 'transparent', color: category === c ? 'var(--gold)' : 'var(--t2)', fontSize: '12px', fontWeight: category === c ? 600 : 400, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0, textTransform: 'capitalize' }}>
                 {c === 'All' ? 'All categories' : CATEGORY_LABELS[c] || c}
               </button>
@@ -178,7 +186,7 @@ export default function EventsPage() {
       </div>
 
       {/* ══ ERO-EXPO SHOWCASE — Belgium's biggest erotica fair, tickets via fairtix ══ */}
-      {(country === 'All' || country === 'Belgium') && (category === 'All' || category === 'lifestyle') && (
+      {(country === 'All' || country === 'Belgium') && (category === 'All' || category === 'lifestyle' || category === 'expo') && (
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '3rem 1.5rem 0' }}>
           <section aria-label="ERO-EXPO tickets" style={{ position: 'relative', overflow: 'hidden', borderRadius: 20, border: '1px solid rgba(255,46,204,0.45)', background: '#0a0a0c', boxShadow: '0 14px 44px rgba(0,0,0,0.55)' }}>
             {/* background: model image right + dark fade */}
@@ -230,7 +238,7 @@ export default function EventsPage() {
       )}
 
       {/* ══ VENUS BERLIN — Germany's biggest erotic trade fair ══ */}
-      {(country === 'All' || country === 'Germany') && (category === 'All' || category === 'lifestyle') && (
+      {(country === 'All' || country === 'Germany') && (category === 'All' || category === 'lifestyle' || category === 'expo') && (
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '3rem 1.5rem 0' }}>
           <section aria-label="VENUS Berlin tickets" style={{ position: 'relative', overflow: 'hidden', borderRadius: 20, border: '1px solid rgba(230,0,126,0.5)', background: 'linear-gradient(120deg,#14060e 0%,#2a0a1c 60%,#3a0d26 100%)', boxShadow: '0 14px 44px rgba(0,0,0,0.55)', display: 'flex', flexWrap: 'wrap', alignItems: 'stretch' }}>
             <a href="https://shop.venus-berlin.com/6ef52a729ace4314908a6d08eea09fe3/tickets" target="_blank" rel="noopener noreferrer nofollow" style={{ flexShrink: 0, display: 'block' }}>
@@ -262,7 +270,7 @@ export default function EventsPage() {
       )}
 
       {/* ══ KAMASUTRA BEURS — Netherlands, October 2026 edition ══ */}
-      {(country === 'All' || country === 'Netherlands') && (category === 'All' || category === 'lifestyle') && (
+      {(country === 'All' || country === 'Netherlands') && (category === 'All' || category === 'lifestyle' || category === 'expo') && (
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '3rem 1.5rem 0' }}>
           <a href="https://presaleksa.blue.nl/" target="_blank" rel="noopener noreferrer nofollow" aria-label="Kamasutra beurs tickets" style={{ display: 'block', position: 'relative', overflow: 'hidden', borderRadius: 20, border: '1px solid rgba(220,30,40,0.55)', minHeight: 320, boxShadow: '0 14px 44px rgba(0,0,0,0.55)', textDecoration: 'none', transition: 'transform .15s, border-color .2s' }}
              onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.borderColor = 'rgba(255,60,70,0.9)' }}

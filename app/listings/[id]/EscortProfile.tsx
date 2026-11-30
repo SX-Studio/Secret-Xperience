@@ -220,7 +220,7 @@ export default function EscortProfile({
 
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
         *, *::before, *::after { box-sizing: border-box; }
 
@@ -298,7 +298,7 @@ export default function EscortProfile({
           .rl-possibilities { grid-template-columns:1fr; }
           .rl-video { border-radius:8px;max-height:70vh; }
         }
-      `}</style>
+      ` }} />
 
       {/* Lightbox */}
       {lightbox && images.length > 0 && (

@@ -79,7 +79,7 @@ export default function DealsSlider({ deals, basePath }: { deals: Deal[]; basePa
 
   return (
     <section aria-label="Best deals" className="dls">
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .dls { position:relative; overflow:hidden; border-bottom:0.5px solid rgba(233,30,140,0.35);
           background: radial-gradient(ellipse at 12% 0%, rgba(233,30,140,0.22) 0%, transparent 55%),
                       radial-gradient(ellipse at 90% 100%, rgba(255,90,40,0.16) 0%, transparent 55%),
@@ -122,7 +122,7 @@ export default function DealsSlider({ deals, basePath }: { deals: Deal[]; basePa
           .dls-pct { min-width:42px; height:42px; font-size:13px; }
           .dls-tag { max-width:calc(100% - 66px); font-size:8.5px; padding:4px 6px; }
         }
-      `}</style>
+      ` }} />
       <div className="dls-in">
         <div className="dls-head">
           <div className="dls-title">

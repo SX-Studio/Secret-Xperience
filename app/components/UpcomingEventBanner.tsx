@@ -120,7 +120,7 @@ export default function UpcomingEventBanner() {
 
   const band = (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .upev { transition: border-color .18s, box-shadow .18s, transform .18s; }
         .upev:hover { border-color: #e8c97a99 !important; box-shadow: 0 14px 44px rgba(0,0,0,0.5) !important; transform: translateY(-2px); }
         .upev-band { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 1100px; margin: 2rem auto 0.5rem; }
@@ -129,7 +129,7 @@ export default function UpcomingEventBanner() {
           .upev { grid-template-columns: 1fr !important; }
           .upev > .upev-img { min-height: 170px; }
         }
-      `}</style>
+      ` }} />
       <div className="upev-band" style={single ? { gridTemplateColumns: '1fr', maxWidth: 980 } : undefined}>
         {party && card(party, 'Upcoming event', 'ti-confetti')}
         {expo && card(expo, 'Fairs & expos', 'ti-building-store')}

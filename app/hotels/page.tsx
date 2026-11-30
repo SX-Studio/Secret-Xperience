@@ -48,7 +48,7 @@ export default async function HotelsPage() {
         ]},
         { '@context': 'https://schema.org', '@type': 'Service', name: 'Discreet Hotels & Suites', serviceType: 'Adult Hospitality', advertiser: { '@type': 'Organization', name: 'SecretXperience', url: 'https://www.secretxperience.eu' }, areaServed: ['BE','NL','DE','FR','LU','CH'], url: 'https://www.secretxperience.eu/hotels', description: 'Curated adult-friendly hotels and suites for discreet stays across Europe.' },
       ]) }} />
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         .hotel-card:hover { transform: translateY(-2px) !important; box-shadow: 0 12px 36px rgba(0,0,0,0.45) !important; border-color: var(--b3) !important; }
         .hotel-list { display: flex; flex-direction: column; gap: 16px; }
@@ -63,7 +63,7 @@ export default async function HotelsPage() {
           .hotel-card { flex-direction: column !important; }
           .hotel-card > div:first-child { width: 100% !important; min-width: unset !important; height: 160px; }
         }
-      `}</style>
+      ` }} />
 
       <div style={{ background: 'var(--bg)', minHeight: '100vh', color: 'var(--t)', fontFamily: 'var(--sans)' }}>
 
@@ -163,22 +163,6 @@ export default async function HotelsPage() {
           )}
         </div>
 
-        {/* FOOTER */}
-        <footer style={{ borderTop: '0.5px solid var(--b)', background: 'var(--bg1)', padding: '2rem 1.5rem', textAlign: 'center' }}>
-          <Link href="/" style={{ fontFamily: 'var(--serif)', fontSize: '20px', color: 'var(--gold)', textDecoration: 'none', display: 'block', marginBottom: '0.5rem' }}>
-            Secret<em style={{ fontStyle: 'italic', fontWeight: 300 }}>Xperience</em>
-          </Link>
-          <p style={{ fontSize: '12px', color: 'var(--t3)' }}>
-            Adults only (18+) ·{' '}
-            <Link href="/regulations" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Regulations</Link>
-            {' '}·{' '}
-            <Link href="/medical" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Medical Info</Link>
-            {' '}·{' '}
-            <Link href="/terms" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Terms</Link>
-            {' '}·{' '}
-            <Link href="/privacy" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Privacy</Link>
-          </p>
-        </footer>
       </div>
     </>
   )

@@ -29,7 +29,7 @@ const cookieTable = [
 export default function CookiesPage() {
   return (
     <div style={{ background: S.bg, minHeight: '100vh', color: S.t, fontFamily: S.sans }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
@@ -39,7 +39,7 @@ export default function CookiesPage() {
         ::-webkit-scrollbar-thumb:hover { background: #c5a05a88; }
         a { color: #c5a05a; text-decoration: none; }
         a:hover { text-decoration: underline; }
-      `}</style>
+      ` }} />
 
       <header style={{ position: 'sticky', top: 0, zIndex: 100, background: 'rgba(8,8,8,0.95)', backdropFilter: 'blur(12px)', borderBottom: `0.5px solid ${S.b}`, padding: '0 24px', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <a href="/" style={{ fontFamily: S.serif, fontSize: 18, fontWeight: 600, color: S.t, letterSpacing: '0.04em' }}>Secret<span style={{ color: S.gold }}>Xperience</span></a>
@@ -156,9 +156,6 @@ export default function CookiesPage() {
         </div>
       </main>
 
-      <footer style={{ borderTop: `0.5px solid ${S.b}`, padding: '2rem 24px', textAlign: 'center' }}>
-        <p style={{ fontSize: 12, color: S.t2 }}>© 2026 SecretXperience.eu · <a href="/terms">Terms of Use</a> · <a href="/privacy">Privacy Policy</a> · <a href="/cookies">Cookie Policy</a> · <a href="/dmca">DMCA</a> · <a href="/contact">Contact</a></p>
-      </footer>
     </div>
   )
 }

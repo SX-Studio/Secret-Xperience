@@ -116,7 +116,7 @@ export default function PartnersPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#080608', color: '#ece8e1' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         .cat-pill { height: 32px; padding: 0 13px; border-radius: 20px; border: 0.5px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.4); font: 500 11px 'Poppins', sans-serif; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: all .15s; flex-shrink: 0; }
@@ -133,7 +133,7 @@ export default function PartnersPage() {
         .sec-label::after { content:''; flex:1; height:.5px; background:rgba(255,255,255,0.05); }
         .group-head { padding: 2rem 0 1.5rem; border-top: 0.5px solid rgba(255,255,255,0.05); margin-top: 2rem; }
         @media(max-width:640px){ .p-grid{grid-template-columns:1fr} .p-main{padding:2rem 1rem 5rem!important} .p-nav{padding:0 1rem!important} }
-      `}</style>
+      ` }} />
 
       {/* Nav */}
       <nav className="p-nav sx-subnav" style={{ position:'sticky', top:0, zIndex:100, height:54, padding:'0 1.5rem', display:'flex', alignItems:'center', justifyContent:'space-between', background:'rgba(8,6,8,0.97)', borderBottom:'0.5px solid rgba(197,160,90,0.08)', backdropFilter:'blur(18px)' }}>

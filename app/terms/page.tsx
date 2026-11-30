@@ -26,15 +26,6 @@ const tokenPackages = [
   { price: '€75', tokens: '850', bonus: '+100 bonus' },
 ]
 
-const tokenUsage = [
-  { service: 'Basic listing (7 days)', tokens: '25' },
-  { service: 'Featured advertisement (7 days)', tokens: '50' },
-  { service: 'Top boost', tokens: '75' },
-  { service: 'Premium listing (30 days)', tokens: '150' },
-  { service: 'Verification badge', tokens: '25' },
-  { service: 'Photo gallery', tokens: '15' },
-]
-
 export default function TermsPage() {
   const [activeSection, setActiveSection] = useState<string | null>(null)
   const [showTop, setShowTop] = useState(false)
@@ -64,7 +55,7 @@ export default function TermsPage() {
 
   return (
     <div style={{ background: S.bg, minHeight: '100vh', color: S.t, fontFamily: S.sans }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
@@ -74,7 +65,7 @@ export default function TermsPage() {
         ::-webkit-scrollbar-thumb:hover { background: #c5a05a88; }
         a { color: #c5a05a; text-decoration: none; }
         a:hover { text-decoration: underline; }
-      `}</style>
+      ` }} />
 
       <header style={{ position: 'sticky', top: 0, zIndex: 100, background: 'rgba(8,8,8,0.95)', backdropFilter: 'blur(12px)', borderBottom: `0.5px solid ${S.b}`, padding: '0 24px', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
         <a href="/" style={{ fontFamily: S.serif, fontSize: 18, fontWeight: 600, color: S.t, letterSpacing: '0.04em', textDecoration: 'none', whiteSpace: 'nowrap' }}>
@@ -198,7 +189,7 @@ export default function TermsPage() {
           </div>
           <div style={{ height: '0.5px', background: 'linear-gradient(90deg, #c5a05a44 0%, transparent 70%)', marginBottom: 24 }} />
           <div style={{ fontSize: 15, lineHeight: 1.85, color: '#999' }}>
-            <p style={{ marginBottom: '1.5rem' }}>Platform services are purchased using tokens. Tokens are available in the following packages:</p>
+            <p style={{ marginBottom: '1.5rem' }}>Tokens are a prepaid balance used to tip performers during live shows. They are sold on our store, secretxperience.store, in the following packages:</p>
 
             <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14, background: '#0a0908', borderRadius: 4, overflow: 'hidden' }}>
@@ -221,29 +212,10 @@ export default function TermsPage() {
               </table>
             </div>
 
-            <p style={{ marginBottom: '1.5rem' }}>Tokens can be used for the following platform services:</p>
-
-            <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14, background: '#0a0908', borderRadius: 4, overflow: 'hidden' }}>
-                <thead>
-                  <tr style={{ borderBottom: `1px solid #c5a05a22` }}>
-                    <th style={{ textAlign: 'left', padding: '12px 16px', color: S.gold, fontWeight: 500, fontFamily: S.sans, letterSpacing: '0.08em', fontSize: 11, textTransform: 'uppercase' }}>Service</th>
-                    <th style={{ textAlign: 'left', padding: '12px 16px', color: S.gold, fontWeight: 500, fontFamily: S.sans, letterSpacing: '0.08em', fontSize: 11, textTransform: 'uppercase' }}>Cost</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {tokenUsage.map((item, i) => (
-                    <tr key={i} style={{ borderBottom: `0.5px solid #c5a05a11`, background: i % 2 === 0 ? '#0c0b09' : '#0a0908' }}>
-                      <td style={{ padding: '11px 16px', color: '#bbb' }}>{item.service}</td>
-                      <td style={{ padding: '11px 16px', color: S.t, fontWeight: 500 }}>{item.tokens} tokens</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <p style={{ marginBottom: '1.5rem' }}>Tokens can only be spent on tips during live shows. Publishing an advertisement does not cost tokens: a basic listing is free, and paid placements (Featured, Slider) are arranged with our team and are not bought with tokens.</p>
 
             <p style={{ marginBottom: '0.75rem' }}>Tokens are non-refundable once purchased, except as required by applicable law (see Section 07). Tokens have no cash value and cannot be transferred between accounts.</p>
-            <p>Accepted payment methods: credit/debit card (Visa, Mastercard), cryptocurrency, and bank transfer.</p>
+            <p>Tokens are currently paid for in cryptocurrency through our payment partner. Card payment will be added when it becomes available.</p>
           </div>
         </article>
 
@@ -261,7 +233,7 @@ export default function TermsPage() {
               <strong style={{ color: S.t }}>Email:</strong> <a href="mailto:support@secretxperience.eu">support@secretxperience.eu</a><br />
               <strong style={{ color: S.t }}>Subject line:</strong> Token Withdrawal Request — [your account email]
             </div>
-            <p>Refunds will be processed within 14 days of receiving your withdrawal request. Please note that once tokens have been used to purchase a service, they are non-refundable.</p>
+            <p>Refunds will be processed within 14 days of receiving your withdrawal request. Please note that tokens that have been spent on a tip are non-refundable.</p>
           </div>
         </article>
 
@@ -325,9 +297,6 @@ export default function TermsPage() {
         </div>
       </main>
 
-      <footer style={{ borderTop: `0.5px solid ${S.b}`, padding: '2rem 24px', textAlign: 'center' }}>
-        <p style={{ fontSize: 12, color: S.t2 }}>© 2026 SecretXperience.eu · <a href="/terms">Terms of Use</a> · <a href="/privacy">Privacy Policy</a> · <a href="/cookies">Cookie Policy</a> · <a href="/dmca">DMCA</a> · <a href="/contact">Contact</a></p>
-      </footer>
 
       {showTop && (
         <button

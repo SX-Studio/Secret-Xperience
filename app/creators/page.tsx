@@ -55,12 +55,16 @@ export default async function CreatorsPage() {
 
   const { data: postRows } = await supabase
     .from('creator_posts')
-    .select('id, caption, media_url, media_type, created_at, creator:profiles!creator_id(id, full_name, username, avatar_url, verified, external_links)')
+    .select('id, caption, media_url, media_type, created_at, creator:profiles!creator_id(id, full_name, username, avatar_url, verified, external_links, studio_config)')
     .eq('active', true)
     .order('created_at', { ascending: false })
     .limit(200)
 
-  const posts = (postRows || []) as any[]
+  // A creator's page (/c/<username>) only exists once they publish their studio, so a
+  // post is shown only when its card has somewhere to go. The config itself stays server-side.
+  const posts = ((postRows || []) as any[])
+    .filter(p => p.creator?.username && p.creator?.studio_config?.published === true)
+    .map(p => ({ ...p, creator: { ...p.creator, studio_config: undefined } }))
 
   // Full directory of published content-creator profiles (role = 'creator' and
   // they have clicked "Upload profile" → studio_config.published). Read with the
@@ -247,19 +251,6 @@ export default async function CreatorsPage() {
           )}
         </div>
 
-        {/* FOOTER */}
-        <footer style={{ borderTop: '0.5px solid var(--b)', padding: '2.2rem 1.5rem', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-          <Link href="/" style={{ fontFamily: 'var(--serif)', fontSize: '20px', color: 'var(--t)', textDecoration: 'none', display: 'block', marginBottom: '0.5rem' }}>
-            Secret<em style={{ fontStyle: 'italic', fontWeight: 400, color: 'var(--gold)' }}>Xperience</em>
-          </Link>
-          <p style={{ fontSize: '12px', color: 'var(--t3)' }}>
-            Adults only (18+) ·{' '}
-            <Link href="/regulations" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Regulations</Link>{' '}·{' '}
-            <Link href="/medical" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Medical Info</Link>{' '}·{' '}
-            <Link href="/terms" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Terms</Link>{' '}·{' '}
-            <Link href="/privacy" style={{ color: 'var(--t3)', textDecoration: 'none' }}>Privacy</Link>
-          </p>
-        </footer>
       </div>
     </>
   )

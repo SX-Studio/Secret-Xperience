@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SiteFooter from '../components/SiteFooter'
 
 export const metadata: Metadata = {
   title: 'Escort Girls Belgium — Verified, Real Photos & Prices | SecretXperience',
@@ -16,5 +17,5 @@ export const metadata: Metadata = {
 }
 
 export default function EscortsLayout({ children }: { children: React.ReactNode }) {
-  return children
+  return <>{children}<SiteFooter /></>
 }

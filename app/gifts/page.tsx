@@ -184,7 +184,7 @@ function GiftsInner() {
 
       {fly && <div aria-hidden style={{ position: 'fixed', left: '50%', bottom: 40, transform: 'translateX(-50%)', fontSize: 64, zIndex: 9999, pointerEvents: 'none', animation: 'giftFly 1.3s ease-out forwards' }}>{fly}</div>}
       {toast && <div style={{ position: 'fixed', left: '50%', bottom: 24, transform: 'translateX(-50%)', zIndex: 9999, background: 'rgba(12,10,20,0.95)', border: `0.5px solid ${GOLD}55`, color: '#ece8e1', padding: '12px 18px', borderRadius: 12, font: '500 13.5px Poppins, sans-serif', maxWidth: '90vw', textAlign: 'center', boxShadow: '0 12px 40px rgba(0,0,0,.5)' }}>{toast}</div>}
-      <style>{`@keyframes giftFly{0%{opacity:0;transform:translateX(-50%) translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-320px) scale(1.4)}}`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `@keyframes giftFly{0%{opacity:0;transform:translateX(-50%) translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-320px) scale(1.4)}}` }} />
     </div>
   )
 }

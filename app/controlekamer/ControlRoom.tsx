@@ -40,7 +40,7 @@ export default function ControlRoom({ via }: { via: 'grant' | 'admin' }) {
 
   return (
     <div className="ck ck-room">
-      <style>{CK_CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CK_CSS }} />
       <div className="ck-wrap">
         <div className="ck-top">
           <div>

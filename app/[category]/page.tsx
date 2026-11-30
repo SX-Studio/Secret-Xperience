@@ -142,7 +142,7 @@ export default async function CategoryPage({ params }: { params: { category: str
 
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { background: var(--bg); }
         .c-nav { display:flex; align-items:center; justify-content:space-between; padding:0 1.5rem; height:64px; position:sticky; top:0; z-index:200; background:rgba(8,6,18,0.92); backdrop-filter:blur(18px); border-bottom:0.5px solid var(--b); }
@@ -160,7 +160,7 @@ export default async function CategoryPage({ params }: { params: { category: str
         .c-badge-prem { background:rgba(139,92,246,0.12); color:#a78bfa; border:0.5px solid rgba(139,92,246,0.3); }
         .c-badge-trend { background:rgba(245,168,38,0.12); color:#f5a826; border:0.5px solid rgba(245,168,38,0.3); }
         @media(max-width:640px) { .c-grid { grid-template-columns:1fr 1fr; gap:10px; } .c-card-hero { height:140px; } }
-      `}</style>
+      ` }} />
 
       <div style={{ background: 'var(--bg)', minHeight: '100vh', color: 'var(--t)' }}>
 

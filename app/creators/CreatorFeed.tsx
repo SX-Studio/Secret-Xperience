@@ -48,7 +48,7 @@ const BROWSE = [
 function Card({ e, i, isNew }: { e: Entry; i: number; isNew: boolean }) {
   const c = e.c
   const name = c.full_name || c.username || 'Creator'
-  const href = c.username ? `/c/${c.username}` : `/profile/${c.id}`
+  const href = `/c/${c.username}`
   const sub = e.created_at ? `Posted ${timeAgo(e.created_at)}` : (e.headline ? String(e.headline).slice(0, 40) : 'View profile')
   return (
     <Link href={href} className="cf-card" style={{ animationDelay: `${Math.min(i, 16) * 45}ms` }}>

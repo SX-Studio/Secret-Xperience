@@ -68,7 +68,7 @@ export default function AdvertiseAgencyPage() {
 
   return (
     <div style={{ background: S.bg, minHeight: '100vh', color: S.t, fontFamily: S.sans }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *{box-sizing:border-box;margin:0;padding:0}
         a{color:inherit;text-decoration:none}
         .ag-input{width:100%;background:${S.bg2};border:0.5px solid ${S.b};border-radius:10px;padding:11px 14px;color:${S.t};font-size:13px;font-family:${S.sans};outline:none;transition:border-color .15s}
@@ -86,7 +86,7 @@ export default function AdvertiseAgencyPage() {
         @media(max-width:480px){.perk-grid{grid-template-columns:1fr}}
         .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
         @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
-      `}</style>
+      ` }} />
 
       {/* Header */}
       <header style={{ position:'sticky', top:0, zIndex:100, background:'rgba(5,5,5,0.96)', backdropFilter:'blur(12px)', borderBottom:`0.5px solid rgba(197,160,90,0.1)`, padding:'0 24px', height:56, display:'flex', alignItems:'center', justifyContent:'space-between' }}>

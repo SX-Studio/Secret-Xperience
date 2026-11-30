@@ -185,7 +185,7 @@ export default function PridePage() {
 
   return (
     <div onPointerDown={(e) => ripple(e.clientX, e.clientY)} style={{ background: backroom ? '#0a0308' : '#080612', minHeight: '100vh', color: '#ece8e1', transition: 'background 1.2s ease', position: 'relative' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes prideShift { 0%{background-position:0% 50%} 100%{background-position:200% 50%} }
         @keyframes prMarquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
         @keyframes prGlow { 0%,100%{filter:drop-shadow(0 0 4px rgba(185,107,216,.4))} 50%{filter:drop-shadow(0 0 12px rgba(185,107,216,.8))} }
@@ -193,7 +193,7 @@ export default function PridePage() {
         .pr-photo { transition: transform .8s cubic-bezier(.2,.8,.4,1); }
         .pr-marq:hover .pr-marq-track { animation-play-state: paused; }
         @media (prefers-reduced-motion: reduce) { .pr-rule,[data-anim]{ animation:none!important } }
-      `}</style>
+      ` }} />
 
       {/* Ambient layers */}
       <Spotlight on />

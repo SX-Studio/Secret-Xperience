@@ -79,7 +79,7 @@ export default async function ShopPage() {
         ]},
         { '@context': 'https://schema.org', '@type': 'Store', name: 'SecretXperience Boutique', url: `${SHOP_ORIGIN}/`, areaServed: ['BE','NL','DE','FR','LU','CH'], description: 'Premium adult products, accessories and lifestyle items delivered discreetly across Europe.' },
       ]) }} />
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         .shop-card:hover { transform: translateY(-3px) !important; box-shadow: 0 12px 36px rgba(0,0,0,0.5) !important; border-color: var(--b3) !important; }
         .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
@@ -90,7 +90,7 @@ export default async function ShopPage() {
         .sort-sel:focus { border-color: var(--gbrd); }
         @media(max-width:640px) { .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
         @media(max-width:380px) { .shop-grid { grid-template-columns: 1fr; } }
-      `}</style>
+      ` }} />
 
       <div style={{ background: 'var(--bg)', minHeight: '100vh', color: 'var(--t)', fontFamily: 'var(--sans)' }}>
 

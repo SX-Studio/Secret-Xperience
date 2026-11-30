@@ -235,7 +235,7 @@ export default function ListingDetailPage() {
   /* ─── Loading ─── */
   if (pageLoading) return (
     <>
-      <style>{`${fonts} body{background:#050505;margin:0;}`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `${fonts} body{background:#050505;margin:0;}` }} />
       <div style={{
         minHeight: '100vh', background: '#050505',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -247,7 +247,7 @@ export default function ListingDetailPage() {
           borderRadius: '50%',
           animation: 'spin 0.9s linear infinite',
         }} />
-        <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@keyframes spin{to{transform:rotate(360deg)}}` }} />
       </div>
     </>
   )
@@ -255,7 +255,7 @@ export default function ListingDetailPage() {
   /* ─── Not found ─── */
   if (notFound || !listing) return (
     <>
-      <style>{`${fonts} *, *::before, *::after{box-sizing:border-box;margin:0;padding:0;} body{background:#050505;}`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `${fonts} *, *::before, *::after{box-sizing:border-box;margin:0;padding:0;} body{background:#050505;}` }} />
       <div style={{
         minHeight: '100vh', background: '#050505', color: '#ece8e1',
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
@@ -307,13 +307,13 @@ export default function ListingDetailPage() {
   if (ESCORT_CATEGORIES.has(cat)) {
     return (
       <>
-        <style>{`
+        <style dangerouslySetInnerHTML={{ __html: `
           ${fonts}
           *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
           body { background: #050505; }
           @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
           @media (min-width: 900px) { .ep-mobile-cta { display: none !important; } }
-        `}</style>
+        ` }} />
         <div style={{ minHeight: '100vh', background: '#050505', color: '#ece8e1' }}>
           <nav style={{ background: 'rgba(5,5,5,0.95)', borderBottom: '0.5px solid rgba(255,255,255,0.06)', height: '60px', padding: '0 2rem', display: 'flex', alignItems: 'center', gap: '1rem', position: 'sticky', top: 0, zIndex: 100, backdropFilter: 'blur(16px)' }}>
             <button onClick={() => window.history.back()} style={{ background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer', padding: '4px 8px', fontSize: '18px', lineHeight: 1, borderRadius: '6px' }} aria-label="Go back">←</button>
@@ -340,7 +340,7 @@ export default function ListingDetailPage() {
 
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         ${fonts}
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { background: #050505; }
@@ -488,7 +488,7 @@ export default function ListingDetailPage() {
           transition: border-color 0.2s, background 0.2s;
         }
         .rv-leave-btn:hover { border-color: rgba(197,160,90,0.65); background: rgba(197,160,90,0.06); }
-      `}</style>
+      ` }} />
 
       <div style={{ minHeight: '100vh', background: '#050505', color: '#ece8e1' }}>
 

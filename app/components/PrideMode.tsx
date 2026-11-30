@@ -69,7 +69,7 @@ export default function PrideMode() {
               }} />
             )
           })}
-          <style>{`@keyframes prideFall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}`}</style>
+          <style dangerouslySetInnerHTML={{ __html: `@keyframes prideFall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}` }} />
         </div>
       )}
     </>

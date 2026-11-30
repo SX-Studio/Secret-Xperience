@@ -281,7 +281,7 @@ export default function WhySecretXperience() {
               ['layout-list', 'Advertisements & Premium Services', 'Independent escorts, companion agencies, erotic massage, tantra, domination and experiential services — every advertiser category covered with premium placement tools.'],
               ['calendar-event', 'Events, Venues & Clubs', 'From fetish parties in Antwerp to swingers nights in Berlin and lifestyle events across France — discover and book adult events and nightlife venues across Europe.'],
               ['star', 'Featured Advertisements', 'Gold-badged featured profiles appear at the top of every category and search result — maximum visibility for advertisers who want to stand out.'],
-              ['camera', 'Creators & Content', 'OnlyFans models, Fansly creators, cam performers — publish content, grow followers, receive token gifts and link all your external platforms from one creator profile.'],
+              ['camera', 'Creators & Content', 'OnlyFans models, Fansly creators, cam performers — publish content, grow followers, receive tips during live shows and link all your external platforms from one creator profile.'],
               ['building-store', 'Marketplace & Partners', 'A curated adult lifestyle webshop plus 50+ verified affiliate partners across wellness, toys, lingerie, and lifestyle brands — all in one ecosystem.'],
               ['link', 'Affiliate & Referral', 'Earn platform tokens by referring new advertisers. Creators and partners earn recurring credit through our affiliate programme with no cap on rewards.'],
               ['shopping-bag', 'Brands, Webshop & Live Chat', 'Premium brands reach our audience directly. Stripe-powered checkout for physical products, with live chat letting buyers speak to sellers in real time.'],
@@ -299,7 +299,7 @@ export default function WhySecretXperience() {
           ]} />
 
           <div style={{ padding: '2rem', background: `rgba(197,160,90,0.06)`, border: `0.5px solid rgba(197,160,90,0.2)`, borderRadius: '14px', fontSize: '14px', color: S.t2, lineHeight: 1.8 }}>
-            <strong style={{ color: S.t }}>Key platform features:</strong> Identity-verified profiles · Encrypted private messaging · Real-time booking requests · Token economy (gifts, boosts, tips) · Advertiser dashboard with analytics · GSAP-powered discover feed · Swipe-to-save private gallery · Multilingual (EN/FR/NL/DE/ES/IT/PT/PL/RO) · Mobile-first design · GDPR-compliant data handling · Automated event calendar with recurring event engine
+            <strong style={{ color: S.t }}>Key platform features:</strong> Identity-verified profiles · Encrypted private messaging · Real-time booking requests · Live shows with token tips · Advertiser dashboard with analytics · GSAP-powered discover feed · Swipe-to-save private gallery · Multilingual (EN/FR/NL/DE/ES/IT/PT/PL/RO) · Mobile-first design · GDPR-compliant data handling · Automated event calendar with recurring event engine
           </div>
         </Section>
 
@@ -322,7 +322,7 @@ export default function WhySecretXperience() {
               ['chart-bar', 'Real search volume, real cities', 'Our per-city pages — escorts Brussels, nightlife Amsterdam, rentals Berlin — are built to capture the exact long-tail searches EU clients actually type. Every page is server-rendered, crawlable, and indexed.'],
               ['clock', 'Always-on availability engine', 'Advertisers set real-time availability. The "Available Now" badge surfaces in-category listings in real time, helping clients find someone tonight — not tomorrow.'],
               ['refresh', 'Self-updating event calendar', 'A nightly pg_cron job automatically rolls recurring events forward, removes stale listings, and keeps the events calendar accurate without any manual intervention.'],
-              ['credit-card', 'Adult-friendly payments', 'Stripe powers all card transactions with a discreet billing descriptor. Token packages from €2.50 let clients boost, tip, and gift without a full card checkout every time.'],
+              ['credit-card', 'Adult-friendly payments', 'Payments are handled by partners that accept adult businesses, with a discreet descriptor. Tokens — from €2.50 — are bought on our store and used to tip performers during live shows.'],
               ['device-mobile', 'Mobile-first architecture', 'Over 70% of adult platform traffic is mobile. SecretXperience was designed mobile-first — 2-column listing grids, photo sliders, touch-optimised swipe UI, and a persistent mobile bottom nav.'],
             ].map(([ic, t, d]) => (
               <ProofCard key={t as string} icon={ic as string} title={t as string} body={d as string} />
@@ -360,7 +360,7 @@ export default function WhySecretXperience() {
               ['02', 'End-to-end encrypted messaging', 'All client-advertiser communication flows through SecretXperience\'s private messaging system. No personal phone numbers, no personal email addresses, no external contact information is required or displayed. Your privacy is protected by the architecture itself.'],
               ['03', 'Wallet security by design', 'Token wallet balances can only be modified by server-side admin routes — never by the browser client directly. Row-Level Security on our database enforces this at the database layer, meaning no client-side exploit can manipulate a balance.'],
               ['04', 'GDPR compliance built in', 'SecretXperience was built for the EU. Cookie consent, data minimisation, right-to-erasure flows, and privacy-by-design architecture are not afterthoughts — they are first-class requirements. We are transparent about what data we collect, why, and for how long.'],
-              ['05', 'Discreet billing everywhere', 'Every Stripe payment — whether for a featured boost, a rental booking, or a token package — uses a discreet billing descriptor. Clients can transact with confidence that their bank statement will not expose their browsing habits.'],
+              ['05', 'Discreet billing everywhere', 'Every payment — a rental booking, a shop order or a token package — uses a discreet billing descriptor. Clients can transact with confidence that their bank statement will not expose their browsing habits.'],
               ['06', 'Moderated content, not a free-for-all', 'Listings go through an AI-assisted moderation layer before approval. Listings that violate our terms are rejected or suspended. Advertisers who game the system are removed. The quality of the directory is actively maintained.'],
             ].map(([n, t, d]) => (
               <Pillar key={n as string} num={n as string} title={t as string} body={d as string} />
@@ -397,7 +397,7 @@ export default function WhySecretXperience() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap: '1.25rem', marginBottom: '2.5rem' }}>
             {[
-              ['heart', 'Commitment to advertisers', 'Advertisers are not an afterthought — they are the product. We invest in tools that help them grow: analytics dashboards, verification badges, booking calendars, creator content feeds, token gifting, and featured placement. A advertiser who succeeds on SecretXperience is our best marketing.'],
+              ['heart', 'Commitment to advertisers', 'Advertisers are not an afterthought — they are the product. We invest in tools that help them grow: analytics dashboards, verification badges, booking calendars, creator content feeds, live-show tips, and featured placement. A advertiser who succeeds on SecretXperience is our best marketing.'],
               ['users', 'Commitment to clients', 'Clients deserve to know they are browsing real, identity-verified people. Every verified badge represents a completed verification. Every review is from a real client interaction. The platform exists to make finding the right experience easier, safer, and more reliable.'],
               ['world', 'Commitment to community', 'SecretXperience hosts legal, medical, and harm reduction information alongside its listings — because a healthy community is a sustainable one. We partner with EU affiliate networks who share these values, from sexual health brands to legal consultancies.'],
               ['scale', 'Commitment to compliance', 'We follow EU advertising standards for adult content, comply with GDPR across all user data, and publish plain-language legal guides for every market we serve. We do not operate in jurisdictions where our services would be illegal.'],
@@ -422,7 +422,7 @@ export default function WhySecretXperience() {
                   ['Encrypted messaging', '✦ Built-in, always', '✗ External contact only'],
                   ['Mobile-first design', '✦ Full responsive + app-feel', '~ Partially responsive'],
                   ['Creator content feed', '✦ Photos, video, tips, gifts', '✗ Not available'],
-                  ['Token economy', '✦ Boosts, gifts, tips', '✗ Not available'],
+                  ['Live-show tips', '✦ Token tips for performers', '✗ Not available'],
                   ['Per-city SEO pages', '✦ 52 indexed city pages', '~ Limited or static'],
                   ['Real-time availability', '✦ Available Now badges', '✗ Manual update only'],
                   ['Webshop integration', '✦ Stripe + affiliate products', '✗ Not available'],
@@ -462,7 +462,7 @@ export default function WhySecretXperience() {
             {[
               ['01', 'The most complete adult marketplace in the EU', 'Eight service verticals in one platform. Escorts, nightlife, creators, rentals, hotels, events, webshop, and affiliate partners — no other EU adult platform covers this breadth while maintaining the verification and quality standards SecretXperience demands.'],
               ['02', 'SEO infrastructure that gets advertisers found', 'Every listing has its own unique, crawlable, Google-indexed page. Every city has its own landing page — /escorts/brussels, /nightlife/amsterdam, /rentals/berlin — structured with JSON-LD schema, canonical URLs, and keyword-optimised content. Advertisers on SecretXperience don\'t just get a listing — they get a searchable presence.'],
-              ['03', 'An economy that rewards loyalty', 'Tokens create a circular economy: clients buy tokens to gift creators, boost advertisers, and tip for great experiences. Advertisers earn tokens through referrals and gifts. Featured placement uses tokens. This keeps money flowing within the ecosystem and rewards the most active community members.'],
+              ['03', 'An economy that rewards loyalty', 'Tokens are how fans tip performers during live shows: clients buy them on our store and send them while a show is running. Advertising is separate and simple — a listing is free, and Featured or Slider placement is arranged with our team.'],
               ['04', 'Built for discretion at every touchpoint', 'Discreet billing. Encrypted messaging. No public display of personal data. The "Discreet Mode" on browse pages blurs all photos until the user opts in. Privacy is not a setting — it is a default.'],
               ['05', 'A platform that grows with its community', 'New features ship constantly: the swipe-to-save Discover feed, creator gifting, self-updating events, referral rewards, the partner directory. SecretXperience is actively developed — not a static directory left to decay.'],
             ].map(([n, t, d]) => (
@@ -505,9 +505,9 @@ export default function WhySecretXperience() {
             <Q q="Is SecretXperience safe and discreet?" a="Yes. Every advertiser undergoes identity verification before receiving a verified badge. All communication is end-to-end encrypted and flows through the platform — no personal numbers or email addresses are exchanged. Billing descriptors on all transactions are fully discreet. Personal data is protected under GDPR." />
             <Q q="Which countries does SecretXperience cover?" a="SecretXperience actively covers Belgium, the Netherlands, Germany, France, Luxembourg, Switzerland, Spain, Czech Republic, Hungary, Austria, and more EU countries. Per-city landing pages exist for Brussels, Antwerp, Ghent, Amsterdam, Rotterdam, Berlin, Hamburg, Paris, Lyon, Luxembourg, Liège, Bruges, and Cologne." />
             <Q q="How do I list my services on SecretXperience?" a="Creating a basic profile is completely free and takes under 10 minutes. Sign up, choose your category (escort, nightlife venue, creator, rental, hotel, or event), upload photos and a description, and go live immediately. Identity verification unlocks a verified badge and increases your search ranking." />
-            <Q q="Is SecretXperience free to use?" a="Browsing is free for all visitors. Advertisers create a basic listing at no cost — with no expiry date. Premium visibility options (Featured badge from €29/7 days, Homepage Slider from €79/30 days) are available when you're ready to grow. Token packages for boosts, tips and gifts start from €2.50." />
+            <Q q="Is SecretXperience free to use?" a="Browsing is free for all visitors. Advertisers create a basic listing at no cost — with no expiry date. Premium visibility options (Featured badge from €29/7 days, Homepage Slider from €79/30 days) are available when you're ready to grow. Token packages for live-show tips start from €2.50." />
             <Q q="How does SecretXperience compare to Vivastreet, AdultWork, or Escort Advisor?" a="Unlike legacy escort directories, SecretXperience offers mandatory identity verification, end-to-end encrypted messaging, a token gift economy, a built-in creator content feed, a webshop, real-time availability signalling, 52 per-city SEO-optimised landing pages, and full GDPR compliance. It is a full adult lifestyle ecosystem, not a classified ad board." />
-            <Q q="What is the token system and how does it work?" a="Tokens are SecretXperience's platform currency — 1 token = €0.10. They are used to boost advertisement visibility, send gifts to creators (25–200 tokens), and tip advertisers. Tokens can be purchased in packages from €2.50. Advertisers earn tokens through the referral programme (75 tokens per referred advertiser who lists) and by receiving fan gifts." />
+            <Q q="What is the token system and how does it work?" a="Tokens are a prepaid balance — 1 token = €0.10 — bought on our store, secretxperience.store, in packages from €2.50. They are used for one thing: tipping performers during live shows. Listing a service never costs tokens." />
           </div>
         </section>
 
@@ -540,20 +540,6 @@ export default function WhySecretXperience() {
           </div>
         </section>
 
-        {/* ── FOOTER ── */}
-        <footer style={{ borderTop: `0.5px solid ${S.b}`, padding: '2rem 1.5rem', background: S.bg1 }}>
-          <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-            <Link href="/" style={{ fontFamily: S.serif, fontSize: '18px', color: G, textDecoration: 'none' }}>Secret<em style={{ fontStyle: 'italic', fontWeight: 300 }}>Xperience</em></Link>
-            <div style={{ display: 'flex', gap: '1.5rem', fontSize: '13px', flexWrap: 'wrap' }}>
-              {[['/escorts','Escorts'],['/nightlife','Nightlife'],['/creators','Creators'],['/rentals','Rentals'],['/events','Events'],['/advertise','Advertise'],['/how-it-works','How it works'],['/terms','Terms'],['/privacy','Privacy']].map(([h,l]) => (
-                <Link key={h} href={h} style={{ color: S.t3, textDecoration: 'none' }}>{l}</Link>
-              ))}
-            </div>
-          </div>
-          <p style={{ maxWidth: '1100px', margin: '1.5rem auto 0', fontSize: '12px', color: S.t3, textAlign: 'center' }}>
-            © {new Date().getFullYear()} 3S.lifestyle bv · Tangendallaan 23, 1850 Grimbergen · BE 0749.661.728
-          </p>
-        </footer>
 
       </div>
     </>

@@ -183,7 +183,7 @@ export default function CreatorHub({ creatorCount = 0 }: { creatorCount?: number
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem', marginBottom: '3.25rem' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes hubFloat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
         @keyframes hubSpin { to { transform: rotate(360deg) } }
         @keyframes hubPulseRing { 0% { transform: scale(.9); opacity:.7 } 70% { transform: scale(1.7); opacity:0 } 100% { opacity:0 } }
@@ -199,7 +199,7 @@ export default function CreatorHub({ creatorCount = 0 }: { creatorCount?: number
         .hub-nav:hover { background: rgba(197,160,90,0.2) !important; color: var(--gold) !important; }
         @media (max-width: 860px) { .hub-feature { grid-template-columns: 1fr !important; } }
         @media (max-width: 720px) { .hub-stats { grid-template-columns: repeat(2,1fr) !important; } .hub-earn { grid-template-columns: 1fr !important; } }
-      `}</style>
+      ` }} />
 
       {/* ============ SLIDE BANNERS ============ */}
       <Reveal>

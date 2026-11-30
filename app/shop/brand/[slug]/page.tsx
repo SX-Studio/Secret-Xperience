@@ -49,14 +49,14 @@ export default async function BrandPage({ params }: { params: { slug: string } }
 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh', color: 'var(--t)', fontFamily: 'var(--sans)' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .shop-card:hover { transform: translateY(-3px) !important; box-shadow: 0 12px 36px rgba(0,0,0,0.5) !important; border-color: var(--b3) !important; }
         .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
         .filter-pill { height: 34px; padding: 0 16px; border-radius: 20px; border: 0.5px solid var(--b); background: transparent; color: var(--t2); font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; cursor: pointer; flex-shrink: 0; }
         .filter-pill.active { background: rgba(139,43,63,0.14); color: #d05b73; border-color: rgba(139,43,63,0.38); font-weight: 600; }
         .bp-hero { display:grid; grid-template-columns: 280px minmax(0,1fr); gap: 2rem; align-items: center; }
         @media(max-width:640px) { .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .bp-hero { grid-template-columns: 1fr; } .bp-cover { height: 220px !important; } }
-      `}</style>
+      ` }} />
 
       <ShopHeader standalone={standalone} back={{ href: shopHome, label: 'The Boutique' }} />
 

@@ -17,7 +17,7 @@ export const ETHNICITIES = [
  */
 const ETHNICITY_ALIASES: Record<string, string[]> = {
   black:            ['ebony'],
-  caucasian:        ['european'],
+  caucasian:        ['european', 'western european'],
   latina:           ['hispanic'],
   'middle eastern': ['arabic'],
 }
@@ -25,7 +25,7 @@ const ETHNICITY_ALIASES: Record<string, string[]> = {
 /** Every lowercase value the tag parser should recognise as an ethnicity (canonical + legacy). */
 export const ETHNIC_VALUES = new Set<string>([
   ...ETHNICITIES.map(e => e.toLowerCase()),
-  'european', 'ebony', 'arabic', 'hispanic',
+  'european', 'western european', 'ebony', 'arabic', 'hispanic',
 ])
 
 /** All acceptable lowercase tag values for a selected canonical ethnicity (incl. legacy aliases). */
@@ -104,6 +104,13 @@ export const ORIENTATIONS = [
   { value: 'for all',  label: 'For all' },
 ]
 
+/** Shorthand older listings carry. */
+const ORIENTATION_ALIASES: Record<string, string[]> = {
+  bisexual: ['bi'],
+  gay:      ['lesbian', 'homosexual'],
+  straight: ['hetero', 'heterosexual'],
+}
+
 /** Does a listing tag match a canonical orientation? Handles prefixed `orientation: x` and bare `x`. */
 export function tagMatchesOrientation(tag: string, canonical: string): boolean {
   const t = tag.toLowerCase().trim()
@@ -111,7 +118,8 @@ export function tagMatchesOrientation(tag: string, canonical: string): boolean {
   if (v === 'for all') {
     return t === 'for all' || t === 'for-all' || t === 'orientation:for all' || t === 'orientation: for all'
   }
-  return t === v || t === `orientation:${v}` || t === `orientation: ${v}`
+  const values = [v, ...(ORIENTATION_ALIASES[v] ?? [])]
+  return values.some(x => t === x || t === `orientation:${x}` || t === `orientation: ${x}`)
 }
 
 // ── Profile / escort type ───────────────────────────────────────────────────────
@@ -125,8 +133,9 @@ export function tagMatchesOrientation(tag: string, canonical: string): boolean {
 const TYPE_SYNONYMS: Record<string, string[]> = {
   'women':       ['women', 'woman', 'female'],
   'men':         ['men', 'man', 'male', 'gigolo'],
-  'trans-woman': ['trans woman', 'transwoman', 'transsexual', 'trans-woman', 'ts', 'shemale'],
-  'trans-man':   ['trans man', 'transman', 'trans-man'],
+  // A bare `trans` does not say which, so it is found under both trans filters.
+  'trans-woman': ['trans woman', 'transwoman', 'transsexual', 'trans-woman', 'ts', 'shemale', 'trans', 'transgender'],
+  'trans-man':   ['trans man', 'transman', 'trans-man', 'trans', 'transgender'],
   'non-binary':  ['non-binary', 'nonbinary', 'enby', 'non binary'],
   'couples':     ['couples', 'couple', 'duo'],
   'fetish':      ['fetish', 'bdsm', 'domination', 'mistress'],
@@ -139,4 +148,37 @@ export function tagMatchesType(tag: string, filterKey: string): boolean {
   const bare = raw.startsWith('type:') ? raw.slice(5).trim() : raw.startsWith('gender:') ? raw.slice(7).trim() : raw
   const syn = TYPE_SYNONYMS[filterKey] ?? [filterKey]
   return syn.includes(bare)
+}
+
+
+// ── Listing-level matching ────────────────────────────────────────────────────
+
+/**
+ * `Black` is both an ethnicity and a hair colour, and most listings carry it as
+ * a bare tag. Looking at one tag cannot tell which it is; the listing's other
+ * tags can: next to another ethnicity it is the hair, next to another hair
+ * colour it is the ethnicity. On its own it is read as hair — in the live data
+ * 131 of 151 bare `black` tags sit beside another ethnicity.
+ */
+function bareBlackMeans(tags: string[]): 'hair' | 'ethnicity' | null {
+  const low = tags.map(t => t.toLowerCase().trim())
+  if (!low.includes('black')) return null
+  const otherEthnicity = low.some(t => t !== 'black' && ETHNIC_VALUES.has(t))
+  const otherHair = low.some(t => t !== 'black' && HAIR_VALUES.has(t))
+  if (otherHair && !otherEthnicity) return 'ethnicity'
+  return 'hair'
+}
+
+/** Is this listing of the given ethnicity? Use this, not `tagMatchesEthnicity`, when filtering. */
+export function listingMatchesEthnicity(tags: string[] | null | undefined, canonical: string): boolean {
+  const list = tags ?? []
+  const skipBareBlack = canonical.toLowerCase() === 'black' && bareBlackMeans(list) === 'hair'
+  return list.some(t => (skipBareBlack && t.toLowerCase().trim() === 'black') ? false : tagMatchesEthnicity(t, canonical))
+}
+
+/** Does this listing have the given hair colour? Use this, not `tagMatchesHair`, when filtering. */
+export function listingMatchesHair(tags: string[] | null | undefined, canonical: string): boolean {
+  const list = tags ?? []
+  const skipBareBlack = canonical.toLowerCase() === 'black' && bareBlackMeans(list) === 'ethnicity'
+  return list.some(t => (skipBareBlack && t.toLowerCase().trim() === 'black') ? false : tagMatchesHair(t, canonical))
 }

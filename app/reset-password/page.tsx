@@ -125,7 +125,7 @@ export default function ResetPasswordPage() {
           </form>
         )}
       </div>
-      <style>{`@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css');`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css');` }} />
     </div>
   )
 }

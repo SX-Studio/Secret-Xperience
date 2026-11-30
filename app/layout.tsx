@@ -392,11 +392,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {themeBootstrap}
         </Script>
         {/* Hide Google Translate banner/toolbar so it doesn't push layout */}
-        <style>{`
+        <style dangerouslySetInnerHTML={{ __html: `
           .goog-te-banner-frame, .goog-te-ftab-float, #goog-gt-tt { display:none!important; }
           body { top:0!important; }
           .goog-te-combo { display:none!important; }
-        `}</style>
+        ` }} />
       </head>
       <body>
         {children}

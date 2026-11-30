@@ -1,9 +1,11 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
 import { createClient } from '@supabase/supabase-js'
-import { ETHNICITIES, tagMatchesEthnicity, HAIR_COLOURS, tagMatchesHair, BUILDS, tagMatchesBuild, ORIENTATIONS, tagMatchesOrientation, tagMatchesType } from '../lib/attributes'
+import { ORIENTATIONS } from '../lib/attributes'
+import { canonicalCity } from '../lib/cities'
+import { ALL_CITIES, PRICE_CAP, filterListings, sortListings, listingFacets } from '../lib/listingFilters'
 import { focusPosition } from '../lib/imageFocus'
 
 const supabase = createClient(
@@ -58,10 +60,7 @@ const SEXUAL_ORIENTATION = [
   { value: 'all', label: 'Any' },
 ]
 
-const ETHNICITY_FILTER = [...ETHNICITIES, 'Any']
-const HAIR_COLORS  = [...HAIR_COLOURS, 'Any']
-const BUILDS_FILTER = [...BUILDS, 'Any']
-const CITIES       = ['Brussels', 'Antwerp', 'Ghent', 'Grimbergen', 'Amsterdam', 'Berlin', 'Paris', 'Cologne', 'Rotterdam', 'All Cities']
+const PAGE_SIZE = 60
 
 const SERVICES_LIST = [
   'GFE', 'BDSM', 'Massage', 'Tantric', 'Roleplay', 'Dinner Date',
@@ -276,7 +275,8 @@ function HostCard({ l, discreet, isPremier }: { l: Listing; discreet: boolean; i
 }
 
 export default function PrivateReceptionPage() {
-  const [listings, setListings]         = useState<Listing[]>([])
+  const [all, setAll]                   = useState<Listing[]>([])
+  const [visible, setVisible]           = useState(PAGE_SIZE)
   const [loading, setLoading]           = useState(true)
   const [showFilters, setShowFilters]   = useState(false)
   const [discreetMode, setDiscreetMode] = useState(() => {
@@ -309,9 +309,9 @@ export default function PrivateReceptionPage() {
     }
     return 'all'
   })
-  const [city, setCity]                 = useState('All Cities')
+  const [city, setCity]                 = useState(ALL_CITIES)
   const [priceMin, setPriceMin]         = useState(0)
-  const [priceMax, setPriceMax]         = useState(1000)
+  const [priceMax, setPriceMax]         = useState(PRICE_CAP)
   const [verifiedOnly, setVerifiedOnly] = useState(false)
   const [ethnicity, setEthnicity]       = useState('Any')
   const [hairColor, setHairColor]       = useState('Any')
@@ -319,73 +319,39 @@ export default function PrivateReceptionPage() {
   const [selectedServices, setSelectedServices] = useState<string[]>([])
   const [sortBy, setSortBy]             = useState<'rating' | 'price_asc' | 'price_desc' | 'newest' | 'available' | 'city'>('rating')
 
-  const fetchListings = useCallback(async () => {
-    setLoading(true)
-    // "Private reception" is a venue type carried on the listing's subcategory, not a
-    // category of its own — 269 of the 281 tagged ads are escorts, so filter on the
-    // tag across every category instead of a category whitelist.
-    let q = supabase
-      .from('listings')
-      .select('id,title,description,category,subcategory,city,country,price_from,price_to,currency,meet_type,images,image_focus,verified,premium,rating,review_count,tags,created_at,featured_until,age')
-      .eq('active', true)
-      .ilike('subcategory', 'private reception%')
-    if (category !== 'all') q = q.eq('category', category)
+  // "Private reception" is a venue type carried on the listing's subcategory, not a
+  // category of its own, so it is read across every category. The whole set is
+  // loaded once; filtering and sorting then run on all of it.
+  useEffect(() => {
+    let cancelled = false
+    ;(async () => {
+      try {
+        const { data } = await supabase
+          .from('listings')
+          .select('id,title,category,subcategory,city,country,price_from,price_to,currency,meet_type,images,image_focus,verified,premium,rating,review_count,tags,created_at,featured_until,age')
+          .eq('active', true)
+          .ilike('subcategory', 'private reception%')
+          .order('created_at', { ascending: false })
+          .limit(2000)
+        if (!cancelled) setAll((data ?? []) as Listing[])
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    })()
+    return () => { cancelled = true }
+  }, [])
 
-    if (city !== 'All Cities') q = q.eq('city', city)
-    if (verifiedOnly) q = q.eq('verified', true)
-    if (priceMin > 0) q = q.gte('price_from', priceMin)
-    if (priceMax < 1000) q = q.lte('price_from', priceMax)
+  const filters = useMemo(() => ({
+    type: hostType, category, orientation, meetType: 'all', city, priceMin, priceMax, verifiedOnly,
+    ethnicity, hair: hairColor, build, services: selectedServices,
+  }), [hostType, category, orientation, city, priceMin, priceMax, verifiedOnly, ethnicity, hairColor, build, selectedServices])
 
-    if (sortBy === 'rating') q = q.order('rating', { ascending: false, nullsFirst: false })
-    else if (sortBy === 'price_asc') q = q.order('price_from', { ascending: true, nullsFirst: false })
-    else if (sortBy === 'price_desc') q = q.order('price_from', { ascending: false, nullsFirst: false })
-    else if (sortBy === 'city') q = q.order('city', { ascending: true, nullsFirst: false })
-    else q = q.order('created_at', { ascending: false })
+  const facets = useMemo(() => listingFacets(all, filters, SERVICES_LIST), [all, filters])
 
-    q = q.limit(sortBy === 'city' ? 1000 : 60) // load full set for the per-municipality directory
+  const listings = useMemo(() => sortListings(filterListings(all, filters), sortBy, isAvailableNow), [all, filters, sortBy])
 
-    const { data } = await q
-    let results = data ?? []
-
-    if (hostType !== 'all') {
-      results = results.filter(l => {
-        const rawTags = l.tags ?? []
-        const tags = rawTags.map((t: string) => t.toLowerCase())
-        const sub = (l.subcategory ?? '').toLowerCase()
-        if (rawTags.some((t: string) => tagMatchesType(t, hostType))) return true
-        if (hostType === 'women') return !tags.some((t: string) => tagMatchesType(t, 'men') || t.includes('trans') || tagMatchesType(t, 'couples') || tagMatchesType(t, 'non-binary'))
-        if (hostType === 'men') return sub.includes('male')
-        if (hostType === 'couples') return sub.includes('couple')
-        return false
-      })
-    }
-    if (orientation !== 'all') {
-      results = results.filter(l => (l.tags ?? []).some((t: string) => tagMatchesOrientation(t, orientation)))
-    }
-    if (ethnicity !== 'Any') {
-      results = results.filter(l => (l.tags ?? []).some((t: string) => tagMatchesEthnicity(t, ethnicity)))
-    }
-    if (hairColor !== 'Any') {
-      results = results.filter(l => (l.tags ?? []).some((t: string) => tagMatchesHair(t, hairColor)))
-    }
-    if (build !== 'Any') {
-      results = results.filter(l => (l.tags ?? []).some((t: string) => tagMatchesBuild(t, build)))
-    }
-    if (selectedServices.length > 0) {
-      results = results.filter(l => {
-        const tags = (l.tags ?? []).map((t: string) => t.toLowerCase())
-        return selectedServices.some(s => tags.includes(s.toLowerCase()))
-      })
-    }
-    if (sortBy === 'available') {
-      results = [...results].sort((a, b) => (isAvailableNow(b.tags) ? 1 : 0) - (isAvailableNow(a.tags) ? 1 : 0))
-    }
-
-    setListings(results)
-    setLoading(false)
-  }, [hostType, category, orientation, city, priceMin, priceMax, verifiedOnly, ethnicity, hairColor, build, selectedServices, sortBy])
-
-  useEffect(() => { fetchListings() }, [fetchListings])
+  // A new filter or sort starts again from the first page of results.
+  useEffect(() => { setVisible(PAGE_SIZE) }, [filters, sortBy])
 
   // Filter toast for arrivals from homepage pill dropdowns
   const [filterToast, setFilterToast] = useState<string | null>(null)
@@ -394,17 +360,17 @@ export default function PrivateReceptionPage() {
     const g = new URLSearchParams(window.location.search).get('gender')
     const c = new URLSearchParams(window.location.search).get('cat')
     let label = ''
-    if (g === 'female')      label = 'Vrouwen'
-    else if (g === 'male')   label = 'Mannen'
-    else if (g === 'trans')  label = 'Transgenders'
-    else if (g === 'couple') label = 'Koppels'
-    else if (g === 'gay')    label = "Homo's"
+    if (g === 'female')      label = 'Women'
+    else if (g === 'male')   label = 'Men'
+    else if (g === 'trans')  label = 'Trans'
+    else if (g === 'couple') label = 'Couples'
+    else if (g === 'gay')    label = 'Gay'
     else if (c === 'companionship') label = 'Companionship'
     else if (c === 'massage')       label = 'Massage'
-    else if (c === 'domination')    label = 'Dominantie'
+    else if (c === 'domination')    label = 'Domination'
     else if (c === 'experiences')   label = 'Experiences'
     if (!label) return
-    setFilterToast(`Gefilterd op: ${label}`)
+    setFilterToast(`Filtered by: ${label}`)
     const t = setTimeout(() => setFilterToast(null), 3500)
     return () => clearTimeout(t)
   }, [])
@@ -415,14 +381,14 @@ export default function PrivateReceptionPage() {
 
   function resetFilters() {
     setHostType('all'); setCategory('all'); setOrientation('all')
-    setCity('All Cities'); setPriceMin(0); setPriceMax(1000)
+    setCity(ALL_CITIES); setPriceMin(0); setPriceMax(PRICE_CAP)
     setVerifiedOnly(false); setEthnicity('Any'); setHairColor('Any')
     setBuild('Any'); setSelectedServices([])
   }
 
   const activeFilterCount = [
     hostType !== 'all', category !== 'all', orientation !== 'all',
-    city !== 'All Cities', priceMin > 0, priceMax < 1000, verifiedOnly,
+    city !== ALL_CITIES, priceMin > 0, priceMax < PRICE_CAP, verifiedOnly,
     ethnicity !== 'Any', hairColor !== 'Any', build !== 'Any',
     selectedServices.length > 0,
   ].filter(Boolean).length
@@ -456,9 +422,9 @@ export default function PrivateReceptionPage() {
           <span>🏠</span> {filterToast}
         </div>
       )}
-      <style>{`@keyframes sxFilterToastIn { from { opacity:0; transform:translate(-50%,-10px) } to { opacity:1; transform:translate(-50%,0) } }`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `@keyframes sxFilterToastIn { from { opacity:0; transform:translate(-50%,-10px) } to { opacity:1; transform:translate(-50%,0) } }` }} />
       <div style={{ minHeight: '100vh', background: 'var(--bg)', color: 'var(--t)', fontFamily: 'var(--sans)' }}>
-        <style>{`
+        <style dangerouslySetInnerHTML={{ __html: `
           *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
           .card-container:hover .card-hover-overlay { opacity: 1 !important; }
           .filter-select { background: var(--bg2); border: 0.5px solid var(--b2); border-radius: var(--r); color: var(--t); padding: 8px 12px; font-size: 13px; font-family: var(--sans); outline: none; width: 100%; cursor: pointer; }
@@ -483,7 +449,7 @@ export default function PrivateReceptionPage() {
           @media (max-width: 640px) { .pr-nav-links { display: none; } }
           .premier-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.1rem; }
           @media (max-width: 640px) { .premier-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; } }
-        `}</style>
+        ` }} />
 
         {/* Nav */}
         <nav style={{ position: 'sticky', top: 0, zIndex: 100, height: '60px', padding: '0 1.5rem', display: 'flex', alignItems: 'center', gap: '1.5rem', background: 'rgba(5,5,5,0.95)', borderBottom: '0.5px solid var(--b)', backdropFilter: 'blur(18px)' }}>
@@ -585,14 +551,15 @@ export default function PrivateReceptionPage() {
                 <div>
                   <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--t3)', marginBottom: '8px', fontWeight: 600 }}>City</div>
                   <select className="filter-select" value={city} onChange={e => setCity(e.target.value)}>
-                    {CITIES.map(c => <option key={c} value={c}>{c}</option>)}
+                    <option value={ALL_CITIES}>{ALL_CITIES}</option>
+                    {facets.cities.map(c => <option key={c.value} value={c.value}>{c.value} ({c.count})</option>)}
                   </select>
                 </div>
 
                 <div>
                   <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--t3)', marginBottom: '8px', fontWeight: 600 }}>Sexual Orientation</div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    {SEXUAL_ORIENTATION.map(o => (
+                    {SEXUAL_ORIENTATION.filter(o => o.value === 'all' || facets.orientations.some(f => f.value === o.value)).map(o => (
                       <button key={o.value} onClick={() => setOrientation(o.value)} style={{ display: 'flex', alignItems: 'center', gap: '8px', background: orientation === o.value ? 'var(--gbg)' : 'transparent', border: 'none', cursor: 'pointer', padding: '5px 8px', borderRadius: '8px', fontSize: '13px', color: orientation === o.value ? 'var(--gold)' : 'var(--t2)', fontFamily: 'var(--sans)', textAlign: 'left' } as any}>
                         <span style={{ width: '14px', height: '14px', borderRadius: '50%', border: '1.5px solid ' + (orientation === o.value ? 'var(--gold)' : 'var(--b2)'), display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                           {orientation === o.value && <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--gold)' }} />}
@@ -614,35 +581,46 @@ export default function PrivateReceptionPage() {
                   <input type="range" className="price-slider" min={0} max={1000} step={25} value={priceMax} onChange={e => setPriceMax(Number(e.target.value))} style={{ marginTop: '4px' }} />
                 </div>
 
+                {facets.ethnicities.length > 0 && (
                 <div>
                   <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--t3)', marginBottom: '8px', fontWeight: 600 }}>Ethnicity</div>
                   <select className="filter-select" value={ethnicity} onChange={e => setEthnicity(e.target.value)}>
-                    {ETHNICITY_FILTER.map(e => <option key={e}>{e}</option>)}
+                    <option value="Any">Any</option>
+                    {facets.ethnicities.map(o => <option key={o.value} value={o.value}>{o.value} ({o.count})</option>)}
                   </select>
                 </div>
+                )}
 
+                {facets.builds.length > 0 && (
                 <div>
                   <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--t3)', marginBottom: '8px', fontWeight: 600 }}>Build</div>
                   <select className="filter-select" value={build} onChange={e => setBuild(e.target.value)}>
-                    {BUILDS_FILTER.map(b => <option key={b}>{b}</option>)}
+                    <option value="Any">Any</option>
+                    {facets.builds.map(o => <option key={o.value} value={o.value}>{o.value} ({o.count})</option>)}
                   </select>
                 </div>
+                )}
 
+                {facets.hair.length > 0 && (
                 <div>
                   <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--t3)', marginBottom: '8px', fontWeight: 600 }}>Hair Color</div>
                   <select className="filter-select" value={hairColor} onChange={e => setHairColor(e.target.value)}>
-                    {HAIR_COLORS.map(h => <option key={h}>{h}</option>)}
+                    <option value="Any">Any</option>
+                    {facets.hair.map(o => <option key={o.value} value={o.value}>{o.value} ({o.count})</option>)}
                   </select>
                 </div>
+                )}
 
+                {facets.services.length > 0 && (
                 <div>
                   <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--t3)', marginBottom: '8px', fontWeight: 600 }}>Services / Possibilities</div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
-                    {SERVICES_LIST.map(s => (
+                    {facets.services.map(({ value: s }) => (
                       <button key={s} className={`service-chip${selectedServices.includes(s) ? ' active' : ''}`} onClick={() => toggleService(s)}>{s}</button>
                     ))}
                   </div>
                 </div>
+                )}
 
                 <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}>
                   <div onClick={() => setVerifiedOnly(v => !v)} style={{ width: '18px', height: '18px', borderRadius: '4px', border: '1.5px solid ' + (verifiedOnly ? 'var(--gold)' : 'var(--b2)'), background: verifiedOnly ? 'var(--gbg)' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0, transition: 'all 0.15s' }}>
@@ -678,7 +656,7 @@ export default function PrivateReceptionPage() {
                   <option value="price_asc">Price: Low → High</option>
                   <option value="price_desc">Price: High → Low</option>
                   <option value="newest">Newest</option>
-                  <option value="city">Per gemeente (A–Z)</option>
+                  <option value="city">By city (A–Z)</option>
                 </select>
               </div>
             </div>
@@ -687,7 +665,7 @@ export default function PrivateReceptionPage() {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '1rem' }}>
                 {hostType !== 'all' && <span style={{ padding: '3px 10px', borderRadius: '20px', background: 'var(--gbg)', border: '0.5px solid var(--gbrd)', color: 'var(--gold)', fontSize: '12px' }}>Type: {HOST_TYPES.find(t => t.value === hostType)?.label} <button onClick={() => setHostType('all')} style={{ background: 'none', border: 'none', color: 'var(--gold)', cursor: 'pointer', marginLeft: '4px' }}>×</button></span>}
                 {category !== 'all' && <span style={{ padding: '3px 10px', borderRadius: '20px', background: 'var(--gbg)', border: '0.5px solid var(--gbrd)', color: 'var(--gold)', fontSize: '12px' }}>{CATEGORIES.find(c => c.value === category)?.label} <button onClick={() => setCategory('all')} style={{ background: 'none', border: 'none', color: 'var(--gold)', cursor: 'pointer', marginLeft: '4px' }}>×</button></span>}
-                {city !== 'All Cities' && <span style={{ padding: '3px 10px', borderRadius: '20px', background: 'var(--gbg)', border: '0.5px solid var(--gbrd)', color: 'var(--gold)', fontSize: '12px' }}>📍 {city} <button onClick={() => setCity('All Cities')} style={{ background: 'none', border: 'none', color: 'var(--gold)', cursor: 'pointer', marginLeft: '4px' }}>×</button></span>}
+                {city !== ALL_CITIES && <span style={{ padding: '3px 10px', borderRadius: '20px', background: 'var(--gbg)', border: '0.5px solid var(--gbrd)', color: 'var(--gold)', fontSize: '12px' }}>📍 {city} <button onClick={() => setCity('All Cities')} style={{ background: 'none', border: 'none', color: 'var(--gold)', cursor: 'pointer', marginLeft: '4px' }}>×</button></span>}
                 {verifiedOnly && <span style={{ padding: '3px 10px', borderRadius: '20px', background: 'rgba(38,212,160,0.08)', border: '0.5px solid rgba(38,212,160,0.3)', color: '#26d4a0', fontSize: '12px' }}>✓ Verified <button onClick={() => setVerifiedOnly(false)} style={{ background: 'none', border: 'none', color: '#26d4a0', cursor: 'pointer', marginLeft: '4px' }}>×</button></span>}
                 {selectedServices.map(s => <span key={s} style={{ padding: '3px 10px', borderRadius: '20px', background: 'var(--gbg)', border: '0.5px solid var(--gbrd)', color: 'var(--gold)', fontSize: '12px' }}>{s} <button onClick={() => toggleService(s)} style={{ background: 'none', border: 'none', color: 'var(--gold)', cursor: 'pointer', marginLeft: '4px' }}>×</button></span>)}
               </div>
@@ -710,11 +688,11 @@ export default function PrivateReceptionPage() {
                 // Redlights-style: grouped per municipality, each header shows the city + ad count
                 const groups = Object.entries(
                   listings.reduce((acc: Record<string, Listing[]>, l) => {
-                    const c = (l.city || '').trim() || 'Overige'
+                    const c = canonicalCity(l.city) || 'Other'
                     ;(acc[c] ||= []).push(l)
                     return acc
                   }, {})
-                ).sort((a, b) => a[0].localeCompare(b[0], 'nl'))
+                ).sort((a, b) => a[0].localeCompare(b[0]))
                 return (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
                     {groups.map(([cityName, items]) => (
@@ -735,8 +713,9 @@ export default function PrivateReceptionPage() {
                 )
               })() : (() => {
                 const now = new Date().toISOString()
-                const premierList  = listings.filter(l => l.premium && !(l.featured_until && l.featured_until > now))
-                const standardList = listings.filter(l => !l.premium)
+                const shown        = listings.slice(0, visible)
+                const premierList  = shown.filter(l => l.premium && !(l.featured_until && l.featured_until > now))
+                const standardList = shown.filter(l => !l.premium)
                 const firstBatch   = standardList.slice(0, 8)
                 const restBatch    = standardList.slice(8)
                 return (
@@ -761,6 +740,13 @@ export default function PrivateReceptionPage() {
                     {restBatch.length > 0 && (
                       <div className="listing-grid" style={{ marginTop: '1.5rem' }}>
                         {restBatch.map(l => <HostCard key={l.id} l={l} discreet={discreetMode} />)}
+                      </div>
+                    )}
+                    {listings.length > visible && (
+                      <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+                        <button onClick={() => setVisible(v => v + PAGE_SIZE)} style={{ background: 'none', border: '0.5px solid var(--gbrd)', borderRadius: '999px', padding: '11px 28px', color: 'var(--gold)', fontSize: '13px', fontWeight: 600, cursor: 'pointer', fontFamily: 'var(--sans)' }}>
+                          Show more ({listings.length - visible} more)
+                        </button>
                       </div>
                     )}
                   </>
@@ -809,7 +795,7 @@ export default function PrivateReceptionPage() {
           </main>
         </div>
 
-        <style>{`@keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:0.7} }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:0.7} }` }} />
       </div>
     </>
   )

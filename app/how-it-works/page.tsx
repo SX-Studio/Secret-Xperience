@@ -73,8 +73,8 @@ const creatorSteps = [
   {
     num: '05',
     icon: '◆',
-    title: 'Receive Gifts & Tips',
-    body: 'Fans can send token gifts (25 – 200 tokens) directly from any post as a show of appreciation. Received tokens land instantly in your wallet — redeem them for boosts or withdraw as platform credit.',
+    title: 'Receive Tips',
+    body: 'When you go live, viewers can tip you in tokens during the show. Every tip is recorded against your account the moment it is sent.',
   },
 ]
 
@@ -174,7 +174,7 @@ function StepCard({ step, index }: { step: typeof clientSteps[0], index: number 
 export default function HowItWorksPage() {
   return (
     <div style={{ background: '#080808', minHeight: '100vh', color: '#e8e0d0', fontFamily: "'Poppins', sans-serif" }}>
-      <style>{STYLES}</style>
+      <style dangerouslySetInnerHTML={{ __html: STYLES }} />
 
       {/* Header */}
       <header style={{

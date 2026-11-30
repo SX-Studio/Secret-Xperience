@@ -22,7 +22,7 @@ export default function AIGirlfriendBanner() {
         minHeight: '190px',
       }}
     >
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes aigfWave { 0% { transform: translateX(-12%) rotate(-2deg) } 50% { transform: translateX(12%) rotate(2deg) } 100% { transform: translateX(-12%) rotate(-2deg) } }
         @keyframes aigfWave2 { 0% { transform: translateX(10%) } 50% { transform: translateX(-10%) } 100% { transform: translateX(10%) } }
         @keyframes aigfPortal { 0%,100% { transform: translate(-50%,-50%) scale(1); opacity: .9 } 50% { transform: translate(-50%,-50%) scale(1.06); opacity: 1 } }
@@ -39,7 +39,7 @@ export default function AIGirlfriendBanner() {
           .aigf-title { font-size: 1.7rem !important; }
           .aigf-portal-wrap { opacity: .5 !important; }
         }
-      `}</style>
+      ` }} />
 
       {/* --- neon energy art --- */}
       <div className="aigf-art">

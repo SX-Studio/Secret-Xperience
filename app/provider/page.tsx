@@ -122,7 +122,7 @@ export default function AdvertiserHubPage() {
     async function init() {
       const { data: { user }, error } = await supabase.auth.getUser()
       if (error || !user) {
-        window.location.href = '/login?next=/advertiser'
+        window.location.href = '/login?next=/provider'
         return
       }
       setUserId(user.id)
@@ -268,7 +268,7 @@ export default function AdvertiserHubPage() {
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       flexDirection: 'column', gap: '16px',
     }}>
-      <style>{` @keyframes spin{to{transform:rotate(360deg)}}`}</style>
+      <style dangerouslySetInnerHTML={{ __html: ` @keyframes spin{to{transform:rotate(360deg)}}` }} />
       <div style={{ width: '36px', height: '36px', borderRadius: '50%', border: '0.5px solid rgba(197,160,90,0.3)', borderTopColor: '#c5a05a', animation: 'spin 0.8s linear infinite' }} />
       <span style={{ color: 'rgba(255,255,255,0.2)', fontSize: '13px', fontFamily: 'var(--sans)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Loading</span>
     </div>
@@ -276,7 +276,7 @@ export default function AdvertiserHubPage() {
 
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { background: var(--bg, #050505); }
@@ -475,7 +475,7 @@ export default function AdvertiserHubPage() {
           .ph-cal-row { gap: 4px !important; }
           .ph-day-box { width: 30px !important; height: 30px !important; font-size: 11px !important; }
         }
-      `}</style>
+      ` }} />
 
       <div style={{ minHeight: '100vh', background: 'var(--bg, #050505)', color: 'var(--t, #ece8e1)' }}>
 

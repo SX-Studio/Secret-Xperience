@@ -64,7 +64,7 @@ export default function VideosPage() {
 
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *{box-sizing:border-box}
         .vp{min-height:100vh;background:var(--bg,#050505);color:var(--t,#ece8e1);font-family:var(--sans,'Poppins',sans-serif)}
         .vp-back{display:inline-flex;align-items:center;gap:6px;padding:14px 20px;color:var(--t2,#8c8880);font:400 13px var(--sans);text-decoration:none;transition:color .2s}
@@ -135,7 +135,7 @@ export default function VideosPage() {
           .vp-rails{padding:0 16px 24px}
           .vp-secttl{padding:6px 16px 12px}
         }
-      `}</style>
+      ` }} />
 
       <div className="vp">
         <a href="/" className="vp-back">

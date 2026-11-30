@@ -61,7 +61,7 @@ export default function LiveBanner() {
 
   const banner = (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .lvbar{display:flex;align-items:stretch;width:100%;border-radius:14px;overflow:hidden;
           background:linear-gradient(90deg,rgba(239,68,68,.16),rgba(239,68,68,.06) 60%,rgba(10,10,10,.4));
           border:0.5px solid rgba(239,68,68,.35);text-decoration:none;margin:6px 0 14px;
@@ -90,7 +90,7 @@ export default function LiveBanner() {
           .lvbar-cta{padding:0 14px}
           .lvbar-item{font-size:12.5px}
         }
-      `}</style>
+      ` }} />
       <a href={href} className="lvbar" aria-label="Watch live now">
         <div className="lvbar-tag"><span className="d" /><span className="txt">Live Now</span></div>
         <div className="lvbar-track">

@@ -662,7 +662,7 @@ export default function DashboardPage() {
 
   if (loading) return (
     <>
-      <style>{``}</style>
+      <style dangerouslySetInnerHTML={{ __html: `` }} />
       <div style={{
         minHeight: '100vh',
         background: 'var(--bg, #050505)',
@@ -680,7 +680,7 @@ export default function DashboardPage() {
           borderTopColor: 'var(--gold, #c5a05a)',
           animation: 'spin 0.8s linear infinite',
         }} />
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `@keyframes spin { to { transform: rotate(360deg); } }` }} />
         <span style={{
           color: 'var(--t3, rgba(255,255,255,0.2))',
           fontSize: '13px',
@@ -701,7 +701,7 @@ export default function DashboardPage() {
 
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
         @import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css');
 
@@ -1151,7 +1151,7 @@ export default function DashboardPage() {
           .db-form-row, .db-form-row-3 { grid-template-columns: 1fr; }
           .db-wh-grid { grid-template-columns: repeat(4, 1fr); }
         }
-      `}</style>
+      ` }} />
 
       <div style={{ minHeight: '100vh', background: 'var(--bg, #080808)', color: 'var(--t, #ece8e1)' }}>
 
@@ -1925,7 +1925,7 @@ export default function DashboardPage() {
               {(profile?.role === 'provider' || profile?.role === 'creator' || profile?.role === 'venue') && (
                 <button
                   className="db-quick-btn-gold"
-                  onClick={() => window.location.href = '/advertiser'}
+                  onClick={() => window.location.href = '/provider'}
                 >
                   Advertiser Hub →
                 </button>

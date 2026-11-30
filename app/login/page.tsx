@@ -149,7 +149,7 @@ export default function LoginPage() {
 
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -460,7 +460,7 @@ export default function LoginPage() {
             padding: 2.5rem 1.5rem 3rem;
           }
         }
-      `}</style>
+      ` }} />
 
       <div className="lx-page">
 

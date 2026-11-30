@@ -19,7 +19,7 @@ export default function NotFound() {
       position: 'relative',
       overflow: 'hidden',
     }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         
         * { box-sizing: border-box; margin: 0; padding: 0; }
         .nf-link {
@@ -45,7 +45,7 @@ export default function NotFound() {
           color: #c5a05a;
         }
         .nf-link-ghost:hover { border-color: #c5a05a; background: rgba(197,160,90,0.06); }
-      `}</style>
+      ` }} />
 
       {/* Radial gradient background */}
       <div style={{

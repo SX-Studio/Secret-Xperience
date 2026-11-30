@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr'
+import SiteFooter from '../../components/SiteFooter'
 import { cookies } from 'next/headers'
 import type { Metadata } from 'next'
 
@@ -43,5 +44,5 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 export default function ListingLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  return <>{children}<SiteFooter /></>
 }

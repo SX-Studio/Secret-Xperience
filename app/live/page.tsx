@@ -62,7 +62,7 @@ export default function LivePage() {
 
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *{box-sizing:border-box;margin:0;padding:0}
         .lp{min-height:100vh;background:var(--bg,#050505);color:var(--t,#ece8e1);font-family:var(--sans,'Poppins',sans-serif)}
 
@@ -184,7 +184,7 @@ export default function LivePage() {
         @media(min-width:1024px){
           .lp-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
         }
-      `}</style>
+      ` }} />
 
       <div className="lp">
         <a href="/" className="lp-back">

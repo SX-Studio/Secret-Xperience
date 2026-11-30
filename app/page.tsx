@@ -2182,25 +2182,25 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
         💋 Escort <i class="ti ti-chevron-down cg-chev" style="font-size:12px;"></i>
       </button>
       <div class="cat-group-menu" id="cgm-escort" role="menu">
-        <a class="cat-group-item" href="/escorts?gender=female" role="menuitem">Vrouwen</a>
-        <a class="cat-group-item" href="/escorts?gender=male" role="menuitem">Mannen</a>
-        <a class="cat-group-item" href="/escorts?gender=gay" role="menuitem">Homo's</a>
-        <a class="cat-group-item" href="/escorts?gender=trans" role="menuitem">Transgenders</a>
-        <a class="cat-group-item" href="/escorts?gender=couple" role="menuitem">Koppels</a>
+        <a class="cat-group-item" href="/escorts?gender=female" role="menuitem">Women</a>
+        <a class="cat-group-item" href="/escorts?gender=male" role="menuitem">Men</a>
+        <a class="cat-group-item" href="/escorts?gender=gay" role="menuitem">Gay</a>
+        <a class="cat-group-item" href="/escorts?gender=trans" role="menuitem">Trans</a>
+        <a class="cat-group-item" href="/escorts?gender=couple" role="menuitem">Couples</a>
       </div>
     </div>
 
     <!-- PRIVE group (🏠 incall) -->
     <div class="cat-group">
       <button class="cat-group-pill sx-pill" data-group="prive" aria-haspopup="true" aria-expanded="false" style="background:linear-gradient(90deg,#b45cff,#7a4dff);color:#fff;border:none;border-radius:999px;padding:9px 18px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
-        🏠 Privé <i class="ti ti-chevron-down cg-chev" style="font-size:12px;"></i>
+        🏠 Private <i class="ti ti-chevron-down cg-chev" style="font-size:12px;"></i>
       </button>
       <div class="cat-group-menu" id="cgm-prive" role="menu">
-        <a class="cat-group-item" href="/private-reception?gender=female" role="menuitem">Vrouwen</a>
-        <a class="cat-group-item" href="/private-reception?gender=male" role="menuitem">Mannen</a>
-        <a class="cat-group-item" href="/private-reception?gender=gay" role="menuitem">Homo's</a>
-        <a class="cat-group-item" href="/private-reception?gender=trans" role="menuitem">Transgenders</a>
-        <a class="cat-group-item" href="/private-reception?gender=couple" role="menuitem">Koppels</a>
+        <a class="cat-group-item" href="/private-reception?gender=female" role="menuitem">Women</a>
+        <a class="cat-group-item" href="/private-reception?gender=male" role="menuitem">Men</a>
+        <a class="cat-group-item" href="/private-reception?gender=gay" role="menuitem">Gay</a>
+        <a class="cat-group-item" href="/private-reception?gender=trans" role="menuitem">Trans</a>
+        <a class="cat-group-item" href="/private-reception?gender=couple" role="menuitem">Couples</a>
       </div>
     </div>
 
@@ -2210,13 +2210,13 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
         ✨ Xperience <i class="ti ti-chevron-down cg-chev" style="font-size:12px;"></i>
       </button>
       <div class="cat-group-menu" id="cgm-xperience" role="menu">
-        <a class="cat-group-item" href="/private-reception?cat=companionship" role="menuitem">Companionship</a>
-        <a class="cat-group-item" href="/private-reception?cat=massage" role="menuitem">Massage</a>
-        <a class="cat-group-item" href="/private-reception?cat=domination" role="menuitem">Dominantie</a>
+        <a class="cat-group-item" href="/companionship" role="menuitem">Companionship</a>
+        <a class="cat-group-item" href="/massage" role="menuitem">Massage</a>
+        <a class="cat-group-item" href="/domination" role="menuitem">Domination</a>
         <a class="cat-group-item" href="/discover" role="menuitem">Discover</a>
-        <a class="cat-group-item" href="/events" role="menuitem">Event</a>
+        <a class="cat-group-item" href="/events" role="menuitem">Events</a>
         <a class="cat-group-item" href="/jobs" role="menuitem">Jobs</a>
-        <a class="cat-group-item" href="/events?cat=swingers" role="menuitem">Swingers</a>
+        <a class="cat-group-item" href="/swingers" role="menuitem">Swingers</a>
       </div>
     </div>
 
@@ -2290,7 +2290,6 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       <a href="/private-reception" class="nd-sub-link" style="color:var(--gold)"><i class="ti ti-home"></i> Private Reception <span style="font-size:10px;color:var(--t3);margin-left:4px;">(incall)</span></a>
       <a href="/private-reception?cat=massage" class="nd-sub-link" style="padding-left:40px;font-size:12px"><i class="ti ti-hand-stop"></i> Massage</a>
       <a href="/private-reception?cat=domination" class="nd-sub-link" style="padding-left:40px;font-size:12px"><i class="ti ti-crown"></i> Domination</a>
-      <a href="/private-reception?cat=experiences" class="nd-sub-link" style="padding-left:40px;font-size:12px"><i class="ti ti-sparkles"></i> Experiences</a>
       <div class="nd-group-hd">Venues</div>
       <a href="/nightlife" class="nd-sub-link"><i class="ti ti-glass-cocktail"></i> Nightlife</a>
       <a href="/venues" class="nd-sub-link"><i class="ti ti-building-store"></i> All Venues</a>
@@ -3309,7 +3308,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
         <div class="footer-col">
           <div class="footer-col-title">Browse</div>
           <a href="/escorts">Escorts</a>
-          <a href="/private-reception?cat=companionship">Companionship</a>
+          <a href="/companionship">Companionship</a>
           <a href="/nightlife">Nightlife</a>
           <a href="/venues">Venues</a>
           <a href="/swingers">Swinger &amp; Parenclubs</a>

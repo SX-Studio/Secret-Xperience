@@ -284,31 +284,23 @@ export default function PrivateReceptionPage() {
     return false
   })
 
-  const [hostType, setHostType]         = useState(() => {
-    if (typeof window !== 'undefined') {
-      const g = new URLSearchParams(window.location.search).get('gender')
-      if (g === 'female') return 'women'
-      if (g === 'male')   return 'men'
-      if (g === 'trans')  return 'trans-woman'
-      if (g === 'couple') return 'couples'
-      if (g === 'gay')    return 'all'
-    }
-    return 'women'
-  })
-  const [category, setCategory]         = useState(() => {
-    if (typeof window !== 'undefined') {
-      const p = new URLSearchParams(window.location.search).get('cat')
-      if (p && ['companionship','massage','domination','experiences'].includes(p)) return p
-    }
-    return 'all'
-  })
-  const [orientation, setOrientation]   = useState(() => {
-    if (typeof window !== 'undefined') {
-      const g = new URLSearchParams(window.location.search).get('gender')
-      if (g === 'gay') return 'gay'
-    }
-    return 'all'
-  })
+  // The URL can preselect a type, category or orientation (?gender= / ?cat=). They are
+  // applied after mount: reading the URL while rendering made the first client render
+  // differ from the server's and broke hydration on every such link.
+  const [hostType, setHostType]         = useState('women')
+  const [category, setCategory]         = useState('all')
+  const [orientation, setOrientation]   = useState('all')
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    const g = q.get('gender'), c = q.get('cat')
+    if (g === 'male') setHostType('men')
+    else if (g === 'trans') setHostType('trans-woman')
+    else if (g === 'couple') setHostType('couples')
+    else if (g === 'gay') { setHostType('all'); setOrientation('gay') }
+    // Arriving through a category link shows that whole category, not only its women.
+    else if (!g && c) setHostType('all')
+    if (c && ['escorts', 'companionship', 'massage', 'domination', 'experiences'].includes(c)) setCategory(c)
+  }, [])
   const [city, setCity]                 = useState(ALL_CITIES)
   const [priceMin, setPriceMin]         = useState(0)
   const [priceMax, setPriceMax]         = useState(PRICE_CAP)
@@ -508,7 +500,7 @@ export default function PrivateReceptionPage() {
         {/* Category tabs */}
         <div style={{ background: 'rgba(10,10,14,0.9)', backdropFilter: 'blur(16px)', borderBottom: '0.5px solid var(--b)', overflowX: 'auto', scrollbarWidth: 'none' }}>
           <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0.75rem 1.5rem', display: 'flex', gap: '8px', alignItems: 'center' }}>
-            {CATEGORIES.map(c => (
+            {CATEGORIES.filter(c => c.value === 'all' || c.value === category || all.some(l => l.category === c.value)).map(c => (
               <button key={c.value} className={`type-btn${category === c.value ? ' active' : ''}`} onClick={() => setCategory(c.value)}>
                 {c.label}
               </button>

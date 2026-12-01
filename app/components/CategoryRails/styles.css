@@ -29,6 +29,7 @@
 .crl-rail::-webkit-scrollbar { display: none; }
 .crl-rows-1 { grid-template-rows: auto; }
 .crl-rows-2 { grid-template-rows: auto auto; }
+.crl-rows-5 { grid-template-rows: repeat(5, auto); }
 
 .crl-card {
   scroll-snap-align: start;

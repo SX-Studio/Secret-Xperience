@@ -9,7 +9,7 @@ import { matchesProfileType } from '../../lib/listingFilters'
 import './styles.css'
 
 // Homepage listing rails per category (owner 2026-12-01): Premium escorts and
-// Private Reception as two swipeable rows (5 visible on desktop, 3 on a
+// premium Private Reception as two swipeable rows (5 visible on desktop, 3 on a
 // phone), then one swipeable row each for the smaller categories.
 
 type L = {
@@ -18,10 +18,11 @@ type L = {
   tags: string[] | null; tier: string | null; verified: boolean | null; created_at: string
 }
 
-type Rail = { key: string; title: string; href: string; rows: 1 | 2; items: L[]; star?: boolean }
+type Rail = { key: string; title: string; href: string; rows: 1 | 2 | 5; items: L[]; star?: boolean }
 
 const PER_TWO_ROW = 20
 const PER_ONE_ROW = 10
+const PER_MIX = 35
 
 const isPrivate = (l: L) => (l.subcategory || '').toLowerCase().startsWith('private reception')
 const isPremium = (l: L) => l.tier === 'premium'
@@ -53,18 +54,20 @@ export default function CategoryRails({ portalTo = 'categoryRailsMount' }: { por
     }
     const escorts = rows.filter(l => l.category === 'escorts')
     const premium = take(escorts.filter(isPremium), PER_TWO_ROW)
-    const priv = take(rows.filter(isPrivate), PER_TWO_ROW)
+    const priv = take(rows.filter(l => isPrivate(l) && isPremium(l)), PER_TWO_ROW)
     // Smaller rails may repeat an ad from the two big rails: they are separate entry points.
     const pick = (list: L[]) => list.slice(0, PER_ONE_ROW)
     const all: Rail[] = [
       { key: 'premium', title: 'Premium escorts', href: '/escorts', rows: 2, items: premium, star: true },
-      { key: 'private', title: 'Private Reception', href: '/private-reception', rows: 2, items: priv },
+      { key: 'private', title: 'Premium Private Reception', href: '/private-reception', rows: 2, items: priv, star: true },
       { key: 'massage', title: 'Massage', href: '/massage', rows: 1, items: pick(rows.filter(l => l.category === 'massage')) },
       { key: 'domination', title: 'Domination', href: '/domination', rows: 1, items: pick(rows.filter(l => l.category === 'domination')) },
       { key: 'couples', title: 'Couples', href: '/escorts?gender=couple', rows: 1, items: pick(escorts.filter(l => matchesProfileType(l as any, 'couples'))) },
       { key: 'trans', title: 'Trans', href: '/escorts?gender=trans', rows: 1, items: pick(escorts.filter(l => matchesProfileType(l as any, 'trans-woman') || matchesProfileType(l as any, 'trans-man'))) },
       { key: 'men', title: 'Men', href: '/escorts?gender=male', rows: 1, items: pick(escorts.filter(l => matchesProfileType(l as any, 'men'))) },
       { key: 'companionship', title: 'Companionship', href: '/companionship', rows: 1, items: pick(rows.filter(l => l.category === 'companionship')) },
+      // Owner 2026-12-01 (sheet): a 5-row mix of escorts and Private Reception not shown above.
+      { key: 'mix', title: 'Escorts & Private Reception', href: '/escorts', rows: 5, items: take(rows.filter(l => l.category === 'escorts' || isPrivate(l)), PER_MIX) },
     ]
     return all.filter(r => r.items.length > 0)
   }, [rows])

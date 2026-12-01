@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
-import { focusPosition } from '../lib/imageFocus'
+import { focusPosition, focusZoom } from '../lib/imageFocus'
 
 interface Listing {
   id: string
@@ -134,7 +134,7 @@ function RentalCard({ l, idx, discreet }: { l: Listing; idx: number; discreet: b
             src={l.images[0]}
             alt=""
             style={{
-              width: '100%', height: '100%', objectFit: 'cover', objectPosition: focusPosition(l.image_focus, l.images[0]), position: 'absolute', inset: 0,
+              width: '100%', height: '100%', objectFit: 'cover', objectPosition: focusPosition(l.image_focus, l.images[0]), ...focusZoom(l.image_focus, l.images[0]), position: 'absolute', inset: 0,
               filter: discreet ? 'blur(24px) brightness(0.5)' : 'none',
               transition: 'filter 0.3s ease',
             }}

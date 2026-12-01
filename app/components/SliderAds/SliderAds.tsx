@@ -2,7 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { createClient } from '../../lib/supabase'
-import { focusPosition } from '../../lib/imageFocus'
+import { focusPosition, focusZoom } from '../../lib/imageFocus'
 import gsap from 'gsap'
 
 interface AdSlide {
@@ -260,7 +260,7 @@ export default function SliderAds() {
               >
                 {/* Photo */}
                 {s.images?.[0] ? (
-                  <img src={s.images[0]} alt={s.title} style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', objectPosition: focusPosition(s.image_focus, s.images[0]), pointerEvents:'none' }} />
+                  <img src={s.images[0]} alt={s.title} style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', objectPosition: focusPosition(s.image_focus, s.images[0]), ...focusZoom(s.image_focus, s.images[0]), pointerEvents:'none' }} />
                 ) : (
                   <div style={{ position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center', fontFamily:"'Cormorant Garamond',serif", fontSize:120, fontStyle:'italic', color:`${a}12`, pointerEvents:'none' }}>
                     {s.title.charAt(0)}

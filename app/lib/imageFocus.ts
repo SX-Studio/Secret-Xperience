@@ -9,6 +9,16 @@ export function focusPosition(focus: any, url: string | undefined | null): strin
   return 'center 30%'
 }
 
+// Optional zoom for a framed photo: image_focus entries may carry z (scale,
+// > 1) plus ox/oy (transform-origin in %). The card must clip (overflow:hidden).
+export function focusZoom(focus: any, url: string | undefined | null): { transform?: string; transformOrigin?: string } {
+  const f = focus && url ? focus[url] : null
+  if (f && typeof f.z === 'number' && f.z > 1) {
+    return { transform: `scale(${f.z})`, transformOrigin: `${f.ox ?? 50}% ${f.oy ?? 50}%` }
+  }
+  return {}
+}
+
 // Analyzes an image/canvas element and returns the most visually interesting
 // focal point as { x, y } percentages (0–100). Uses luminance variance per
 // 4×4 grid cell: high variance = lots of detail = likely the subject (face,

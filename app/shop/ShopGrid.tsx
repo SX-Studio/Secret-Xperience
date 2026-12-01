@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
-import { focusPosition } from '../lib/imageFocus'
+import { focusPosition, focusZoom } from '../lib/imageFocus'
 
 interface Listing {
   id: string
@@ -74,7 +74,7 @@ function ProductCard({ l, idx }: { l: Listing; idx: number }) {
           justifyContent: 'center',
         }}>
           {l.images?.[0] ? (
-            <img src={l.images[0]} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: focusPosition(l.image_focus, l.images[0]), position: 'absolute', inset: 0 }} />
+            <img src={l.images[0]} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: focusPosition(l.image_focus, l.images[0]), ...focusZoom(l.image_focus, l.images[0]), position: 'absolute', inset: 0 }} />
           ) : (
             <span style={{
               fontFamily: 'var(--serif)',

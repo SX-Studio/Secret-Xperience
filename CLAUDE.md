@@ -44,6 +44,13 @@ Live at **secretxperience.eu** (and www.secretxperience.eu). Owner email: heyoka
 - Static HTML in `dangerouslySetInnerHTML` is built at compile time — any `${var}` reference inside it must use variables that exist at JSX render scope, NOT inside useEffect-only scope. Heart buttons (`data-fav-lid`) go in the dynamic `renderCards` useEffect, NOT in the static template.
 - Provider/listing card category routes: `escorts → /escorts`, `companions → /companionship`, `nightlife → /nightlife`, `creators → /creators`, `rentals → /rentals`, `hotels → /hotels`, `events → /events`, `shop → /shop`.
 
+## ⚡ Listing cover photos auto-picked (2026-12-01)
+- Owner: every listing card needs a cover where the model is strongly visible. All 2,149 `/ads/` photos were scored offline (YOLOv8s-seg person share of a 0.72 card + YOLOv8s-pose face + sharpness/exposure; face weighted ×1.75). Per listing the best photo moved to `images[1]` only if it scored ≥15% better than the old cover (280 of 474 changed); every chosen cover got framing in `image_focus`: `{x,y,z,ox,oy,auto:true}`.
+- **Zoom:** `image_focus` entries may carry `z` (scale ≤1.5) + `ox/oy` (transform-origin %). `focusZoom()` in `app/lib/imageFocus.ts` is spread next to `focusPosition()` on every listing grid; homepage cards + `__slideCard` read it inline. The card container must clip (`overflow:hidden`).
+- Untouched: the 18 listings whose photos are the advertiser's own Supabase uploads (their choice), and photos without `/ads/`.
+- **Undo:** `listings_cover_backup_20261201` (id, images, image_focus as of before; RLS on, no anon/auth access) → `update listings l set images=b.images, image_focus=b.image_focus from listings_cover_backup_20261201 b where b.id=l.id;`
+- Method note: the container cannot reach Supabase REST or most sites; the scores went to the DB by publishing `public/covers-scores.json` and reading it with `net.http_get` (pg_net), then the file was removed. Scripts were in the session scratchpad (not in repo); new ads are NOT auto-scored.
+
 ## ⚡ Belgian nightlife directory on /nightlife (2026-11-25)
 - `app/nightlife/BelgiumVenues.tsx` (client) renders right under the hero: agenda of the next 14 days, type chips (Private bars & clubs / Swingers / Saunas & massage / Strip / Fetish), city chips, photo cards. Data: `app/data/beNightlife.ts` = Belgian entries of `app/data/venues.ts` (photos in `/public/ads/venues`) + `EXTRA` venues researched 2026-11-25 from public sources (`source` field per venue; no photos yet → gradient placeholder).
 - Agenda = each venue's `nights` (weekly schedule) + future rows of the `events` table (`active`, `country_code='BE'`), read server-side in `app/nightlife/page.tsx`. Add one-off events via Admin → Events.

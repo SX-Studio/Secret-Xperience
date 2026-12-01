@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { createClient } from './lib/supabase'
 import SliderAds from './components/SliderAds/SliderAds'
+import CategoryRails from './components/CategoryRails/CategoryRails'
 import PremiumBanner from './components/PremiumBanner/PremiumBanner'
 import JoyBanner from './components/JoyBanner/JoyBanner'
 import LiveBanner from './components/LiveBanner/LiveBanner'
@@ -2967,6 +2968,9 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       <!-- Slider Ads mount point -->
       <div id="sliderAdsMount"></div>
 
+      <!-- Category rails (premium, private reception, massage, …) mount point -->
+      <div id="categoryRailsMount"></div>
+
       <!-- Tabs -->
       <div class="tabs" role="tablist">
         <div class="tab active" role="tab" style="font-family:var(--serif);font-size:15px;">All listings</div>
@@ -3961,6 +3965,8 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       <JoyBanner portalTo="joyBannerMount" />
       {/* GSAP slider ads — rendered as React portal anchored after #featuredBanner */}
       <SliderAds />
+      {/* Listing rails per category — portal into #categoryRailsMount above the full listing grid */}
+      <CategoryRails />
       {/* OnlyFans creator directory — portal into #onlyfansShowcaseMount above the partners band */}
       <AIAngelsBanner portalTo="aiAngelsMount" />
       <OnlyFansShowcase portalTo="onlyfansShowcaseMount" />

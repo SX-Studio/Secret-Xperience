@@ -2324,23 +2324,133 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       <WorldsRail />
 
       <div dangerouslySetInnerHTML={{ __html: `
-  <!-- ══ MODEL OF THE MONTH (data: app/data/modelOfTheMonth.ts — update photo/name here too) ══ -->
+  <!-- ══ MODEL SPOTLIGHT — KimberlyX (data: app/data/modelOfTheMonth.ts) and LoveLillyy take turns every 5s ══ -->
   <style>
-    @media(max-width:640px){
-      .mom-home{background:linear-gradient(90deg,#0c070e 0%,#0c070e 30%,rgba(12,7,14,0.75) 55%,rgba(12,7,14,0.1) 100%),url('/creators/kimberlyx/pink.jpg') right 16%/auto 150% no-repeat #0c070e!important;padding:20px 18px!important;}
-      .mom-home .mom-home-av{display:none!important}
-      .mom-home .mom-home-tx{max-width:56%}
+    .mom-rot{display:grid;max-width:1200px;margin:0 auto;}
+    .mom-rot>.mom-slide{grid-area:1/1;animation:momTurn 10s infinite;}
+    .mom-rot>.mom-slide.mom-b{animation-delay:-5s;}
+    @keyframes momTurn{0%,46%{opacity:1;visibility:visible;z-index:2}50%,96%{opacity:0;visibility:hidden;z-index:1}100%{opacity:1;visibility:visible;z-index:2}}
+    .mom-rot:hover>.mom-slide,.mom-rot:focus-within>.mom-slide{animation-play-state:paused;}
+    .mom-dots{display:flex;justify-content:center;gap:6px;margin:10px 0 0;}
+    .mom-dots i{width:22px;height:3px;border-radius:2px;background:rgba(197,160,90,0.25);overflow:hidden;position:relative}
+    .mom-dots i::after{content:'';position:absolute;inset:0;background:#c5a05a;transform-origin:left;animation:momDot 10s linear infinite;}
+    .mom-dots i+i::after{animation-delay:-5s;}
+    .mom-rot:hover~.mom-dots i::after{animation-play-state:paused}
+    @keyframes momDot{0%{transform:scaleX(0)}50%{transform:scaleX(1);opacity:1}50.01%,100%{transform:scaleX(0);opacity:0}}
+    .ll-big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);min-height:330px;border-radius:18px;overflow:hidden;border:0.5px solid rgba(197,160,90,0.55);background:linear-gradient(120deg,#120a10,#0b0910 60%,#100912);box-shadow:0 12px 36px rgba(0,0,0,0.5);}
+    .ll-photo{position:relative;min-height:330px;background:#0c070e}
+    .ll-photo>img.ll-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+    .ll-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,9,16,0) 55%,rgba(11,9,16,0.95) 100%),linear-gradient(0deg,rgba(11,9,16,0.6),transparent 35%);pointer-events:none}
+    .ll-pill{position:absolute;top:14px;left:14px;z-index:2;padding:6px 14px;border-radius:999px;background:linear-gradient(90deg,#e8c97e,#c5a05a);color:#0a0a0a;font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+    .ll-thumbs{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;gap:8px}
+    .ll-thumbs button{width:46px;height:46px;padding:0;border-radius:9px;overflow:hidden;border:1.5px solid rgba(255,255,255,0.35);background:#000;cursor:pointer}
+    .ll-thumbs button.on,.ll-thumbs button:hover{border-color:#e8c97e}
+    .ll-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+    .ll-body{padding:26px 28px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+    .ll-eye{font:700 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#d8b46a}
+    .ll-name{font-family:var(--sans);font-size:clamp(30px,4vw,44px);font-weight:300;color:#fff;line-height:1}
+    .ll-name b{font-weight:700;color:#f0d79f}
+    .ll-tags{display:flex;flex-wrap:wrap;gap:7px}
+    .ll-tags span{font:500 11.5px var(--sans);color:#e8e0d0;border:0.5px solid rgba(232,201,126,0.4);border-radius:999px;padding:5px 12px}
+    .ll-txt{font:400 13.5px/1.6 var(--sans);color:rgba(236,232,225,0.72);margin:0;max-width:460px}
+    .ll-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .ll-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 10px;border-radius:12px;text-decoration:none;color:#fff;font:700 14px var(--sans);transition:transform .15s,filter .15s}
+    .ll-cta small{font:500 11px var(--sans);opacity:.85}
+    .ll-cta:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .ll-sc{background:#c1272d;box-shadow:0 8px 22px rgba(193,39,45,0.35)}
+    .ll-of{background:#00aff0;box-shadow:0 8px 22px rgba(0,175,240,0.35)}
+    .ll-gold{background:linear-gradient(90deg,#e8c97e,#c5a05a);color:#0a0a0a}
+    .ll-dark{background:rgba(255,255,255,0.06);border:0.5px solid rgba(232,201,126,0.45)}
+    .ll-foot{display:flex;justify-content:space-between;align-items:center;font:400 11px var(--sans);color:rgba(236,232,225,0.4)}
+    .ll-foot em{font-style:normal;border:0.5px solid rgba(255,255,255,0.25);border-radius:6px;padding:2px 6px}
+    .ll-small{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1200px;margin:12px auto 0}
+    .ll-sm{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:14px;text-decoration:none;color:#fff;min-width:0;transition:transform .15s,border-color .15s}
+    .ll-sm:hover{transform:translateY(-2px)}
+    .ll-sm img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0}
+    .ll-sm .t{min-width:0;flex:1}
+    .ll-sm .t b{display:block;font:600 14px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ll-sm .t span{display:block;font:400 11.5px var(--sans);color:rgba(255,255,255,0.7)}
+    .ll-sm .go{font:700 12px var(--sans);padding:8px 12px;border-radius:9px;white-space:nowrap;flex-shrink:0}
+    .ll-sm-sc{background:linear-gradient(110deg,#2a0b0e,#4a0f14);border:0.5px solid rgba(193,39,45,0.55)}
+    .ll-sm-sc .go{background:#c1272d}
+    .ll-sm-of{background:linear-gradient(110deg,#071a24,#0b2c3d);border:0.5px solid rgba(0,175,240,0.5)}
+    .ll-sm-of .go{background:#00aff0}
+    @media(max-width:760px){
+      .ll-big{grid-template-columns:1fr}
+      .ll-photo{min-height:300px}
+      .ll-photo::after{background:linear-gradient(0deg,rgba(11,9,16,0.95) 0%,rgba(11,9,16,0) 45%)}
+      .ll-body{padding:18px 18px 16px}
+      .ll-small{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .mom-rot>.mom-slide{grid-area:auto;animation:none}
+      .mom-rot{gap:12px}
+      .mom-dots{display:none}
     }
   </style>
   <div style="padding:1.25rem 1.5rem 0.5rem;">
-    <a href="/model-of-the-month" class="mom-home" style="display:flex;align-items:center;gap:18px;max-width:1200px;min-height:170px;margin:0 auto;padding:22px 24px;border-radius:18px;border:0.5px solid rgba(197,160,90,0.55);background:linear-gradient(270deg,rgba(12,7,14,0) 0,rgba(12,7,14,0.35) 190px,#0c070e 410px),url('/creators/kimberlyx/pink.jpg') right 18%/auto 230% no-repeat #0c070e;box-shadow:0 12px 36px rgba(0,0,0,0.5);text-decoration:none;overflow:hidden;transition:border-color .2s,transform .15s;" onmouseover="this.style.borderColor='rgba(197,160,90,0.95)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(197,160,90,0.55)';this.style.transform=''">
-      <img class="mom-home-av" src="/creators/kimberlyx/portrait.jpg" alt="" loading="lazy" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:1.5px solid #c5a05a;flex-shrink:0;" />
-      <span class="mom-home-tx" style="min-width:0;">
-        <span style="display:block;font:700 9.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#d8b46a;margin-bottom:6px;">✦ Belgian Model of the Month</span>
-        <span style="display:block;font-family:var(--serif);font-size:clamp(22px,3vw,30px);color:#fff;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,0.6);"><span translate="no" class="notranslate">KimberlyX</span></span>
-        <span style="display:inline-block;margin-top:10px;padding:7px 14px;border-radius:8px;background:#c5a05a;color:#0a0a0a;font:600 12px var(--sans);letter-spacing:.03em;">Read her story →</span>
-      </span>
-    </a>
+    <div class="mom-rot" aria-roledescription="carousel" aria-label="Model spotlight">
+      <div class="ll-big mom-slide mom-a">
+        <div class="ll-photo">
+          <img class="ll-main" src="/creators/kimberlyx/pink.jpg" alt="KimberlyX" loading="lazy" style="object-position:30% 20%" />
+          <span class="ll-pill">✦ Belgian Model of the Month</span>
+          <div class="ll-thumbs">
+            <button type="button" class="on" aria-label="Photo 1" onclick="var p=this.closest('.ll-photo');p.querySelector('img.ll-main').src='/creators/kimberlyx/pink.jpg';p.querySelectorAll('.ll-thumbs button').forEach(function(b){b.classList.remove('on')});this.classList.add('on')"><img src="/creators/kimberlyx/pink-t.jpg" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Photo 2" onclick="var p=this.closest('.ll-photo');p.querySelector('img.ll-main').src='/creators/kimberlyx/blue-lace.jpg';p.querySelectorAll('.ll-thumbs button').forEach(function(b){b.classList.remove('on')});this.classList.add('on')"><img src="/creators/kimberlyx/blue-lace-t.jpg" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Photo 3" onclick="var p=this.closest('.ll-photo');p.querySelector('img.ll-main').src='/creators/kimberlyx/stockings.jpg';p.querySelectorAll('.ll-thumbs button').forEach(function(b){b.classList.remove('on')});this.classList.add('on')"><img src="/creators/kimberlyx/stockings-t.jpg" alt="" loading="lazy" /></button>
+          </div>
+        </div>
+        <div class="ll-body">
+          <div class="ll-eye">🇧🇪 Belgian adult model · December 2026</div>
+          <div class="ll-name" translate="no">Kimberly<b>X</b></div>
+          <div class="ll-tags"><span>Tattooed</span><span>Glasses</span><span>Live the way you want</span></div>
+          <p class="ll-txt">Tattooed, bespectacled and completely herself — one of the most recognisable faces of the Belgian adult scene.</p>
+          <div class="ll-ctas">
+            <a class="ll-cta ll-gold" href="/model-of-the-month">Read her story →<small>Model of the Month</small></a>
+            <a class="ll-cta ll-dark" href="https://myslink.app/kimberlyx" target="_blank" rel="noopener noreferrer nofollow">All her links ↗<small>Instagram · X · OnlyFans</small></a>
+          </div>
+          <div class="ll-foot"><span>Featured by SecretXperience</span><em>18+</em></div>
+        </div>
+      </div>
+
+      <div class="ll-big mom-slide mom-b">
+        <div class="ll-photo">
+          <img class="ll-main" src="/creators/lovelillyy/white.jpg" alt="LoveLillyy" loading="lazy" />
+          <span class="ll-pill">★ Model of the Month</span>
+          <div class="ll-thumbs">
+            <button type="button" class="on" aria-label="Photo 1" onclick="var p=this.closest('.ll-photo');p.querySelector('img.ll-main').src='/creators/lovelillyy/white.jpg';p.querySelectorAll('.ll-thumbs button').forEach(function(b){b.classList.remove('on')});this.classList.add('on')"><img src="/creators/lovelillyy/white-t.jpg" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Photo 2" onclick="var p=this.closest('.ll-photo');p.querySelector('img.ll-main').src='/creators/lovelillyy/gingham.jpg';p.querySelectorAll('.ll-thumbs button').forEach(function(b){b.classList.remove('on')});this.classList.add('on')"><img src="/creators/lovelillyy/gingham-t.jpg" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Photo 3" onclick="var p=this.closest('.ll-photo');p.querySelector('img.ll-main').src='/creators/lovelillyy/bikini.jpg';p.querySelectorAll('.ll-thumbs button').forEach(function(b){b.classList.remove('on')});this.classList.add('on')"><img src="/creators/lovelillyy/bikini-t.jpg" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Photo 4" onclick="var p=this.closest('.ll-photo');p.querySelector('img.ll-main').src='/creators/lovelillyy/bodysuit.jpg';p.querySelectorAll('.ll-thumbs button').forEach(function(b){b.classList.remove('on')});this.classList.add('on')"><img src="/creators/lovelillyy/bodysuit-t.jpg" alt="" loading="lazy" /></button>
+          </div>
+        </div>
+        <div class="ll-body">
+          <div class="ll-eye">🇺🇸 American Stripchat &amp; OnlyFans</div>
+          <div class="ll-name" translate="no">Love<b>Lilly</b>y</div>
+          <div class="ll-tags"><span>West Coast girl</span><span>Live since 2021</span><span>Pilates · Vintage interior</span></div>
+          <p class="ll-txt">Funny, spontaneous and always up for a chat. Meet her live on Stripchat or follow her exclusive content on OnlyFans.</p>
+          <div class="ll-ctas">
+            <a class="ll-cta ll-sc" href="https://nl.stripchat.com/LoveLillyy" target="_blank" rel="noopener noreferrer nofollow sponsored">● Watch live<small>Stripchat</small></a>
+            <a class="ll-cta ll-of" href="https://onlyfans.com/lovelillyy1?rec=89521844" target="_blank" rel="noopener noreferrer nofollow sponsored">♥ Subscribe<small>OnlyFans</small></a>
+          </div>
+          <div class="ll-foot"><span>Featured by SecretXperience</span><em>18+</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="mom-dots" aria-hidden="true"><i></i><i></i></div>
+
+    <div class="ll-small">
+      <a class="ll-sm ll-sm-sc" href="https://nl.stripchat.com/LoveLillyy" target="_blank" rel="noopener noreferrer nofollow sponsored">
+        <img src="/creators/lovelillyy/bikini-t.jpg" alt="" loading="lazy" />
+        <span class="t"><b translate="no">LoveLillyy</b><span>Live on Stripchat</span></span>
+        <span class="go">● Watch live</span>
+      </a>
+      <a class="ll-sm ll-sm-of" href="https://onlyfans.com/lovelillyy1?rec=89521844" target="_blank" rel="noopener noreferrer nofollow sponsored">
+        <img src="/creators/lovelillyy/white-t.jpg" alt="" loading="lazy" />
+        <span class="t"><b translate="no">LoveLillyy</b><span>Exclusive on OnlyFans</span></span>
+        <span class="go">♥ Subscribe</span>
+      </a>
+    </div>
   </div>
 
   <!-- ══ EDITORIAL HERO ══ -->

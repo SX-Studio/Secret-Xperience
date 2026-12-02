@@ -2331,6 +2331,10 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
     .mom-rot>.mom-slide.mom-b{animation-delay:-5s;}
     @keyframes momTurn{0%,46%{opacity:1;visibility:visible;z-index:2}50%,96%{opacity:0;visibility:hidden;z-index:1}100%{opacity:1;visibility:visible;z-index:2}}
     .mom-rot:hover>.mom-slide,.mom-rot:focus-within>.mom-slide{animation-play-state:paused;}
+    #lovelillyy{scroll-margin-top:140px}
+    #lovelillyy:target>.mom-slide{animation:none}
+    #lovelillyy:target>.mom-a{opacity:0;visibility:hidden}
+    #lovelillyy:target~.mom-dots{display:none}
     .mom-dots{display:flex;justify-content:center;gap:6px;margin:10px 0 0;}
     .mom-dots i{width:22px;height:3px;border-radius:2px;background:rgba(197,160,90,0.25);overflow:hidden;position:relative}
     .mom-dots i::after{content:'';position:absolute;inset:0;background:#c5a05a;transform-origin:left;animation:momDot 10s linear infinite;}
@@ -2389,7 +2393,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
     }
   </style>
   <div style="padding:1.25rem 1.5rem 0.5rem;">
-    <div class="mom-rot" aria-roledescription="carousel" aria-label="Model spotlight">
+    <div class="mom-rot" id="lovelillyy" aria-roledescription="carousel" aria-label="Model spotlight">
       <div class="ll-big mom-slide mom-a">
         <div class="ll-photo">
           <img class="ll-main" src="/creators/kimberlyx/pink.jpg" alt="KimberlyX" loading="lazy" style="object-position:30% 20%" />

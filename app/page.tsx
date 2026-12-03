@@ -2524,6 +2524,56 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
   </section>
 ` }} />
 
+      {/* STOUTR — creator platform + De Stoutr Penthouse (owner 2026-12-03, photos and copy from Stoutr's own campaign) */}
+      <div style={{ maxWidth: 1400, margin: '2.75rem auto 0', padding: '0 1rem' }}>
+        <div className="stoutr-bn">
+          <div className="stoutr-txt">
+            <div className="stoutr-brand">
+              <img src="/promos/stoutr-logo.png" alt="" width={34} height={34} />
+              <span translate="no" className="notranslate">stoutr</span>
+            </div>
+            <h3>Hét nieuwe verdienmodel voor modellen<sup>(m/v)</sup> in Vlaanderen.</h3>
+            <p className="stoutr-lead">Stoutr is een nieuw platform waar creators de echte sterren zijn: géén commissie op je inkomsten en een marketingplan voor elke creator.</p>
+            <p className="stoutr-pent"><strong>De Stoute Zondagen</strong> · Tien stouteriken. Tien sleutels. <em>Eén penthouse.</em></p>
+            <div className="stoutr-btns">
+              <a href="https://www.stoutr.be" target="_blank" rel="noopener noreferrer nofollow sponsored" className="stoutr-b1">stoutr.be <span aria-hidden="true">→</span></a>
+              <a href="https://www.destoutrpenthouse.be" target="_blank" rel="noopener noreferrer nofollow sponsored" className="stoutr-b2">De Stoutr Penthouse <span aria-hidden="true">→</span></a>
+            </div>
+            <div className="stoutr-date">voor stouteriken · vanaf februari 2027</div>
+          </div>
+          <a href="https://www.stoutr.be" target="_blank" rel="noopener noreferrer nofollow sponsored" className="stoutr-photo" aria-label="Stoutr (opens in a new tab)">
+            <img src="/promos/stoutr-models.jpg" alt="Stoutr models" loading="lazy" />
+          </a>
+        </div>
+        <style dangerouslySetInnerHTML={{ __html: `
+          .stoutr-bn{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);border-radius:18px;overflow:hidden;background:linear-gradient(120deg,#f4f4f4,#dedede);border:0.5px solid rgba(197,160,90,0.35);box-shadow:0 14px 44px rgba(0,0,0,0.38);min-height:300px}
+          .stoutr-txt{padding:2rem 2.25rem;display:flex;flex-direction:column;justify-content:center;gap:.7rem;color:#1d1d1f;font-family:Montserrat,Poppins,var(--sans),sans-serif;min-width:0}
+          .stoutr-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:26px;letter-spacing:-.01em;color:#1d1d1f}
+          .stoutr-brand img{border-radius:50%;flex-shrink:0}
+          .stoutr-txt h3{margin:0;font-weight:700;font-size:clamp(22px,2.6vw,38px);line-height:1.05;letter-spacing:-.02em;color:#1d1d1f}
+          .stoutr-txt h3 sup{font-size:.45em;font-weight:600}
+          .stoutr-lead{margin:0;font-size:14px;line-height:1.5;color:#3a3a3c;max-width:520px}
+          .stoutr-pent{margin:0;font-size:13px;color:#3a3a3c}.stoutr-pent em{color:#c0262d;font-style:italic;font-weight:600}
+          .stoutr-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:.2rem}
+          .stoutr-btns a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:6px;font-weight:600;font-size:13px;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+          .stoutr-b1{background:#c0262d;color:#fff}.stoutr-b1:hover{background:#a51f25}
+          .stoutr-b2{border:1.5px solid #1d1d1f;color:#1d1d1f}.stoutr-b2:hover{background:#1d1d1f;color:#fff}
+          .stoutr-date{font-size:11px;color:#6e6e73;letter-spacing:.04em}
+          .stoutr-photo{position:relative;display:block;min-height:100%}
+          .stoutr-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+          @media(max-width:640px){
+            .stoutr-bn{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:0}
+            .stoutr-txt{padding:1rem .9rem;gap:.45rem}
+            .stoutr-brand{font-size:18px}.stoutr-brand img{width:24px;height:24px}
+            .stoutr-txt h3{font-size:17px}
+            .stoutr-lead,.stoutr-pent{display:none}
+            .stoutr-btns{flex-direction:column;gap:6px}
+            .stoutr-btns a{min-height:36px;padding:0 10px;font-size:11.5px;justify-content:center}
+            .stoutr-date{font-size:9.5px}
+          }
+        ` }} />
+      </div>
+
       {/* MOAN SPEAK — bondage-gear shop banner */}
       <div style={{ maxWidth: 1400, margin: '2.75rem auto 0', padding: '0 1rem' }}>
         <a

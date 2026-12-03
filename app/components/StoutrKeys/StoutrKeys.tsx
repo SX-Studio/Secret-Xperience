@@ -39,7 +39,8 @@ export default function StoutrKeys() {
         <img src="/promos/stoutr-penthouse-wordmark.jpg" alt="de stoutr penthouse" className="sk-wm" loading="lazy" />
         <button type="button" className="sk-keybtn" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="sk-dates" title="Buy your key: kies je zondag" aria-label="Buy your key: kies je zondag">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/promos/stoutr-key-buy.png" alt="Buy your key" className="sk-key" width={224} height={498} loading="lazy" />
+          <img src="/promos/stoutr-key-gold.png" alt="" className="sk-key" width={224} height={498} loading="lazy" />
+          <span className="sk-buy">Buy<small>your key</small></span>
         </button>
       </div>
       {open && (
@@ -61,11 +62,14 @@ export default function StoutrKeys() {
       )}
       <style dangerouslySetInnerHTML={{ __html: `
         .sk-box{margin-top:10px;border-radius:14px;background:#fff;border:0.5px solid rgba(192,38,45,0.25);padding:.5rem 1.5rem;font-family:Montserrat,Poppins,var(--sans),sans-serif;color:#1d1d1f}
-        .sk-bar{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
-        .sk-wm{width:min(420px,62%);height:auto;mix-blend-mode:multiply}
-        .sk-keybtn{flex-shrink:0;display:flex;align-items:center;padding:2px 6px;border:0;border-radius:8px;background:transparent;cursor:pointer;font:inherit;color:#1d1d1f}
+        .sk-bar{display:flex;align-items:center;justify-content:center;gap:clamp(1rem,3vw,2.5rem)}
+        .sk-wm{width:min(640px,68%);min-width:0;height:auto;mix-blend-mode:multiply}
+        .sk-keybtn{flex-shrink:0;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 12px;border:1px solid #c5a05a;border-radius:10px;background:linear-gradient(180deg,#fffdf7,#fbf3e2);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px rgba(197,160,90,0.45);cursor:pointer;font:inherit;color:#1d1d1f;transition:box-shadow .2s,transform .2s}
+        .sk-keybtn:hover{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #c5a05a,0 6px 18px rgba(197,160,90,0.35);transform:translateY(-1px)}
+        .sk-buy{display:flex;flex-direction:column;align-items:center;font-size:17px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#a07a32;line-height:1.1;padding-left:.22em}
+        .sk-buy small{font-size:9.5px;font-weight:600;letter-spacing:.18em;color:#6e6e73;margin-top:3px}
         .sk-keybtn:focus-visible{outline:2px solid #b3262b;outline-offset:3px}
-        .sk-key{height:86px;width:auto;transition:transform .3s}
+        .sk-key{height:74px;width:auto;transition:transform .3s}
         .sk-keybtn:hover .sk-key{transform:rotate(-12deg) scale(1.06)}
         @media (prefers-reduced-motion:reduce){.sk-key{transition:none}}
         .sk-drop{margin-top:1rem;border-top:0.5px solid rgba(192,38,45,0.25);padding-top:.9rem}
@@ -82,8 +86,8 @@ export default function StoutrKeys() {
         .sk-sp:hover{background:#2c2c2e}
         @media (max-width:640px){
           .sk-box{padding:.4rem .8rem}
-          .sk-bar{gap:.8rem}.sk-wm{width:55%}
-          .sk-key{height:68px}
+          .sk-bar{gap:.6rem}.sk-wm{width:auto;flex:1 1 0;max-width:64%}
+          .sk-keybtn{gap:6px;padding:6px 10px 6px 7px}.sk-key{height:52px}.sk-buy{font-size:12px;letter-spacing:.16em}.sk-buy small{font-size:7.5px;letter-spacing:.1em}
           .sk-list{grid-template-columns:repeat(2,minmax(0,1fr))}
           .sk-n{padding:7px 8px}.sk-d,.sk-p{font-size:11px}.sk-t{font-size:10.5px}.sk-go{font-size:12px}.sk-go-l{display:none}
         }

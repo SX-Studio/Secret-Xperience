@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { createClient } from './lib/supabase'
 import SliderAds from './components/SliderAds/SliderAds'
 import CategoryRails from './components/CategoryRails/CategoryRails'
+import StoutrKeys from './components/StoutrKeys/StoutrKeys'
 import PremiumBanner from './components/PremiumBanner/PremiumBanner'
 import JoyBanner from './components/JoyBanner/JoyBanner'
 import LiveBanner from './components/LiveBanner/LiveBanner'
@@ -2572,6 +2573,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
             .stoutr-date{font-size:9.5px}
           }
         ` }} />
+        <StoutrKeys />
       </div>
 
       {/* MOAN SPEAK — bondage-gear shop banner */}

@@ -2542,7 +2542,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
             <div className="stoutr-date">voor stouteriken · vanaf februari 2027</div>
           </div>
           <a href="https://www.stoutr.be" target="_blank" rel="noopener noreferrer nofollow sponsored" className="stoutr-photo" aria-label="Stoutr (opens in a new tab)">
-            <img src="/promos/stoutr-models.jpg" alt="Stoutr models" loading="lazy" />
+            <img src="/promos/stoutr-models.jpg" alt="Stoutr model" loading="lazy" />
           </a>
         </div>
         <style dangerouslySetInnerHTML={{ __html: `
@@ -2560,7 +2560,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
           .stoutr-b2{border:1.5px solid #1d1d1f;color:#1d1d1f}.stoutr-b2:hover{background:#1d1d1f;color:#fff}
           .stoutr-date{font-size:11px;color:#6e6e73;letter-spacing:.04em}
           .stoutr-photo{position:relative;display:block;min-height:100%}
-          .stoutr-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+          .stoutr-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%}
           @media(max-width:640px){
             .stoutr-bn{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:0}
             .stoutr-txt{padding:1rem .9rem;gap:.45rem}

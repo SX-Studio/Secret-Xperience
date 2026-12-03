@@ -37,10 +37,9 @@ export default function StoutrKeys() {
       <div className="sk-bar">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/promos/stoutr-penthouse-wordmark.jpg" alt="de stoutr penthouse" className="sk-wm" loading="lazy" />
-        <button type="button" className="sk-keybtn" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="sk-dates" title="Your key: kies je zondag">
+        <button type="button" className="sk-keybtn" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="sk-dates" title="Buy your key: kies je zondag" aria-label="Buy your key: kies je zondag">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/promos/stoutr-key.png" alt="Your key" className="sk-key" loading="lazy" />
-          <span className="sk-keylbl">Your key</span>
+          <img src="/promos/stoutr-key-buy.png" alt="Buy your key" className="sk-key" width={224} height={498} loading="lazy" />
         </button>
       </div>
       {open && (
@@ -61,14 +60,14 @@ export default function StoutrKeys() {
       </div>
       )}
       <style dangerouslySetInnerHTML={{ __html: `
-        .sk-box{margin-top:10px;border-radius:14px;background:#fff;border:0.5px solid rgba(192,38,45,0.25);padding:1rem 1.5rem;font-family:Montserrat,Poppins,var(--sans),sans-serif;color:#1d1d1f}
+        .sk-box{margin-top:10px;border-radius:14px;background:#fff;border:0.5px solid rgba(192,38,45,0.25);padding:.5rem 1.5rem;font-family:Montserrat,Poppins,var(--sans),sans-serif;color:#1d1d1f}
         .sk-bar{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
-        .sk-wm{width:min(560px,62%);height:auto;mix-blend-mode:multiply}
-        .sk-keybtn{flex-shrink:0;display:flex;align-items:center;gap:14px;padding:12px 28px;border:2px solid #b3262b;background:#fff;cursor:pointer;font:inherit;color:#1d1d1f;transition:background .15s}
-        .sk-keybtn:hover{background:#fff4f3}.sk-keybtn:focus-visible{outline:2px solid #b3262b;outline-offset:3px}
-        .sk-key{width:34px;height:auto;transition:transform .3s}
-        .sk-keybtn:hover .sk-key{transform:rotate(-12deg)}
-        .sk-keylbl{font-size:14px;letter-spacing:.3em;text-transform:uppercase;font-weight:500}
+        .sk-wm{width:min(420px,62%);height:auto;mix-blend-mode:multiply}
+        .sk-keybtn{flex-shrink:0;display:flex;align-items:center;padding:2px 6px;border:0;border-radius:8px;background:transparent;cursor:pointer;font:inherit;color:#1d1d1f}
+        .sk-keybtn:focus-visible{outline:2px solid #b3262b;outline-offset:3px}
+        .sk-key{height:86px;width:auto;transition:transform .3s}
+        .sk-keybtn:hover .sk-key{transform:rotate(-12deg) scale(1.06)}
+        @media (prefers-reduced-motion:reduce){.sk-key{transition:none}}
         .sk-drop{margin-top:1rem;border-top:0.5px solid rgba(192,38,45,0.25);padding-top:.9rem}
         .sk-droph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:.7rem;font-size:12px;color:#3a3a3c;letter-spacing:.04em}
         .sk-close{width:30px;height:30px;border:0.5px solid rgba(0,0,0,.2);border-radius:50%;background:#fff;font-size:18px;line-height:1;cursor:pointer;color:#1d1d1f}
@@ -82,9 +81,9 @@ export default function StoutrKeys() {
         .sk-sp{background:#1d1d1f;color:#fff;border-color:#1d1d1f}.sk-sp .sk-t{color:#d9d9dc}.sk-sp .sk-p,.sk-sp .sk-go{color:#ff6b70}
         .sk-sp:hover{background:#2c2c2e}
         @media (max-width:640px){
-          .sk-box{padding:.8rem}
+          .sk-box{padding:.4rem .8rem}
           .sk-bar{gap:.8rem}.sk-wm{width:55%}
-          .sk-keybtn{padding:8px 12px;gap:8px}.sk-key{width:26px}.sk-keylbl{font-size:10px;letter-spacing:.2em}
+          .sk-key{height:68px}
           .sk-list{grid-template-columns:repeat(2,minmax(0,1fr))}
           .sk-n{padding:7px 8px}.sk-d,.sk-p{font-size:11px}.sk-t{font-size:10.5px}.sk-go{font-size:12px}.sk-go-l{display:none}
         }

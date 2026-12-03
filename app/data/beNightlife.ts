@@ -83,7 +83,9 @@ const EXTRA: BeVenue[] = [
     name: 'Acanthus', type: 'Swingers clubs', city: 'Harelbeke', address: 'Brugsesteenweg 24b, 8531 Harelbeke',
     hours: 'Mon 19:00–01:00 · Fri 20:00–03:00 · Sat 20:00–05:00 · couple from €80',
     note: 'Calls itself the largest swingers club in Flanders: two dance floors, an erotic cinema, garden, saunas and jacuzzis, and a buffet.',
-    website: 'https://www.parenclubacanthus.be/',
+    website: 'https://www.acanthus.be/',
+    // Owner 2026-12-03: the club's own logo (from acanthus.be) as its card photo.
+    image: '/events/acanthus/logo.jpg',
     nights: [
       { day: 1, title: 'Monday night', from: '19:00', to: '01:00' },
       { day: 5, title: 'Friday night', from: '20:00', to: '03:00' },

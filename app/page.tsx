@@ -2324,6 +2324,127 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
 </div><!-- #app: closed here, where the browser closes it anyway. Leaving it open made the server HTML nest every later section inside it and broke hydration. -->` }} />
       <WorldsRail />
 
+      {/* STOUTR — creator platform + De Stoutr Penthouse (owner 2026-12-03, photos and copy from Stoutr's own campaign) */}
+      <div style={{ maxWidth: 1400, margin: '2.75rem auto 0', padding: '0 1rem' }}>
+        <div className="stoutr-bn">
+          <div className="stoutr-txt">
+            <div className="stoutr-brand">
+              <img src="/promos/stoutr-logo.png" alt="" width={34} height={34} />
+              <span translate="no" className="notranslate">stoutr</span>
+            </div>
+            <h3>Hét nieuwe verdienmodel voor modellen<sup>(m/v)</sup> in Vlaanderen.</h3>
+            <p className="stoutr-lead">Stoutr is een nieuw platform waar creators de echte sterren zijn: géén commissie op je inkomsten en een marketingplan voor elke creator.</p>
+            <p className="stoutr-pent"><strong>De Stoute Zondagen</strong> · Tien stouteriken. Tien sleutels. <em>Eén penthouse.</em></p>
+            <div className="stoutr-btns">
+              <a href="https://www.stoutr.be" target="_blank" rel="noopener noreferrer nofollow sponsored" className="stoutr-b1">stoutr.be <span aria-hidden="true">→</span></a>
+              <a href="https://www.destoutrpenthouse.be" target="_blank" rel="noopener noreferrer nofollow sponsored" className="stoutr-b2">De Stoutr Penthouse <span aria-hidden="true">→</span></a>
+            </div>
+            <div className="stoutr-date">voor stouteriken · vanaf februari 2027</div>
+          </div>
+          <a href="https://www.stoutr.be" target="_blank" rel="noopener noreferrer nofollow sponsored" className="stoutr-photo" aria-label="Stoutr (opens in a new tab)">
+            <img src="/promos/stoutr-models.jpg" alt="Stoutr model" loading="lazy" />
+          </a>
+        </div>
+        <style dangerouslySetInnerHTML={{ __html: `
+          .stoutr-bn{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);border-radius:18px;overflow:hidden;background:linear-gradient(120deg,#f4f4f4,#dedede);border:0.5px solid rgba(197,160,90,0.35);box-shadow:0 14px 44px rgba(0,0,0,0.38);min-height:300px}
+          .stoutr-txt{padding:2rem 2.25rem;display:flex;flex-direction:column;justify-content:center;gap:.7rem;color:#1d1d1f;font-family:Montserrat,Poppins,var(--sans),sans-serif;min-width:0}
+          .stoutr-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:26px;letter-spacing:-.01em;color:#1d1d1f}
+          .stoutr-brand img{border-radius:50%;flex-shrink:0}
+          .stoutr-txt h3{margin:0;font-weight:700;font-size:clamp(22px,2.6vw,38px);line-height:1.05;letter-spacing:-.02em;color:#1d1d1f}
+          .stoutr-txt h3 sup{font-size:.45em;font-weight:600}
+          .stoutr-lead{margin:0;font-size:14px;line-height:1.5;color:#3a3a3c;max-width:520px}
+          .stoutr-pent{margin:0;font-size:13px;color:#3a3a3c}.stoutr-pent em{color:#c0262d;font-style:italic;font-weight:600}
+          .stoutr-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:.2rem}
+          .stoutr-btns a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:6px;font-weight:600;font-size:13px;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+          .stoutr-b1{background:#c0262d;color:#fff}.stoutr-b1:hover{background:#a51f25}
+          .stoutr-b2{border:1.5px solid #1d1d1f;color:#1d1d1f}.stoutr-b2:hover{background:#1d1d1f;color:#fff}
+          .stoutr-date{font-size:11px;color:#6e6e73;letter-spacing:.04em}
+          .stoutr-photo{position:relative;display:block;min-height:100%}
+          .stoutr-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%}
+          @media(max-width:640px){
+            .stoutr-bn{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:0}
+            .stoutr-txt{padding:1rem .9rem;gap:.45rem}
+            .stoutr-brand{font-size:18px}.stoutr-brand img{width:24px;height:24px}
+            .stoutr-txt h3{font-size:17px}
+            .stoutr-lead,.stoutr-pent{display:none}
+            .stoutr-btns{flex-direction:column;gap:6px}
+            .stoutr-btns a{min-height:36px;padding:0 10px;font-size:11.5px;justify-content:center}
+            .stoutr-date{font-size:9.5px}
+          }
+        ` }} />
+        <StoutrKeys />
+      </div>
+
+      <div dangerouslySetInnerHTML={{ __html: `
+
+  <!-- ══ EDITORIAL HERO ══ -->
+  <!-- Visitor-selectable hero styles render here (HeroThemes) -->
+  <div id="heroThemesMount"></div>
+
+  <section id="editorialHero" style="width:100%;background:var(--grad-candle);border-top:0.5px solid var(--b);border-bottom:0.5px solid var(--b);padding:4rem 1.5rem;">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:center;">
+      <!-- LEFT: text -->
+      <div>
+        <p class="t-eyebrow-gold" style="margin-bottom:1rem;">EU · DISCREET · VERIFIED</p>
+        <h1 style="font-family:var(--serif);font-size:56px;font-weight:500;line-height:1.04;letter-spacing:-0.005em;margin:0 0 1.25rem;">
+          Where the night begins<br>
+          <em style="font-style:italic;background:var(--grad-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;">Europe's discreet adult lifestyle marketplace</em>
+        </h1>
+        <p class="t-body" style="color:var(--t2);max-width:480px;margin-bottom:1.5rem;">A members-only marketplace for escorts, companions, nightlife, creators, rentals, and the after-hours.</p>
+        <div style="position:relative;max-width:480px;margin-bottom:1.5rem;">
+          <i class="ti ti-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:16px;"></i>
+          <input type="text" id="heroSearch" placeholder="Search listings, companions, venues…" style="width:100%;height:52px;padding:0 90px 0 42px;background:var(--bg2);border:0.5px solid var(--gbrd);border-radius:20px;color:var(--t);font:400 14px var(--sans);outline:none;" onkeydown="if(event.key==='Enter'){var q=this.value.trim();if(q){window.location.href='/search?q='+encodeURIComponent(q)}else{window.location.href='/search'}}" />
+          <button id="heroSearchBtn" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);height:40px;padding:0 16px;background:var(--grad-gold);border:none;border-radius:16px;color:#000;font:600 13px var(--sans);cursor:pointer;letter-spacing:0.04em;">Search</button>
+        </div>
+        <div id="liveNowPill" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:1.25rem;padding:7px 14px;background:rgba(38,212,160,0.08);border:0.5px solid rgba(38,212,160,0.3);border-radius:999px;font:500 12.5px var(--sans);color:var(--t);">
+          <span style="position:relative;display:inline-flex;width:8px;height:8px;"><span style="position:absolute;inset:0;border-radius:50%;background:#26d4a0;animation:sxPulse 1.8s ease-out infinite;"></span><span style="position:relative;width:8px;height:8px;border-radius:50%;background:#26d4a0;"></span></span>
+          <span><strong id="statListingsPill" style="color:#26d4a0;">—</strong> listings live now across <strong id="statCitiesPill" style="color:#26d4a0;">—</strong> cities in Belgium, Netherlands &amp; Germany</span>
+        </div>
+        <div class="hero-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;">
+          <div><div id="statListings" style="font-family:var(--serif);font-size:28px;color:var(--gold);">40+</div><div class="t-meta" style="color:var(--t3);">LISTINGS</div></div>
+          <div><div id="statCitiesHero" style="font-family:var(--serif);font-size:28px;color:var(--gold);">—</div><div class="t-meta" style="color:var(--t3);">CITIES</div></div>
+          <div><div style="font-family:var(--serif);font-size:28px;color:var(--gold);">8</div><div class="t-meta" style="color:var(--t3);">CATEGORIES</div></div>
+          <div><div style="font-family:var(--serif);font-size:28px;color:var(--gold);">4.8 ★</div><div class="t-meta" style="color:var(--t3);">AVG RATING</div></div>
+        </div>
+      </div>
+      <!-- RIGHT: featured advertisement card -->
+      <div class="hero-hero-col" id="heroFeaturedCard" style="width:100%;max-width:320px;border-radius:var(--rl);border:0.5px solid var(--b2);box-shadow:var(--shadow-card-h);overflow:hidden;cursor:pointer;" onclick="document.getElementById('heroFeaturedCard').style.transform='translateY(-3px)'">
+        <div class="cat-escort" style="height:240px;position:relative;display:flex;align-items:flex-end;padding:1.25rem;">
+          <img id="heroCardImg" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;" />
+          <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(8,6,14,0.75) 0%, transparent 55%);pointer-events:none;" id="heroCardGradient" style="display:none;"></div>
+          <div style="position:absolute;top:0.75rem;right:0.75rem;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.30);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;"><i class="ti ti-heart-filled" style="color:var(--pink);font-size:15px;"></i></div>
+          <span style="font-family:var(--serif);font-size:96px;font-style:italic;font-weight:400;color:rgba(197,160,90,0.30);line-height:1;position:absolute;bottom:0.5rem;left:1.25rem;" id="heroMonogram">Sa</span>
+        </div>
+        <div style="background:var(--bg1);padding:1rem 1.25rem;">
+          <div class="t-card-title" id="heroCardName">Sophia A.</div>
+          <div class="t-body-sm" style="color:var(--t2);margin:0.25rem 0 0.75rem;" id="heroCardSub">Escort · Independent · Brussels</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:var(--serif);font-size:18px;color:var(--gold);" id="heroCardPrice">€280/hr</span>
+            <span class="t-body-sm" style="color:var(--t2);" id="heroCardRating">★ 4.9</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <style>
+    @media(max-width:960px){#editorialHero>div{grid-template-columns:1fr 1fr!important}}
+    @media(max-width:640px){
+      #editorialHero{padding:2.5rem 1rem!important}
+      #editorialHero>div{grid-template-columns:1fr!important;gap:1rem}
+      #editorialHero .hero-promo-col{display:none!important}
+      #editorialHero h1{font-size:clamp(28px,8vw,48px)!important}
+      #editorialHero .hero-stats{grid-template-columns:repeat(2,1fr)!important;gap:.75rem!important}
+      #editorialHero .hero-hero-col{display:none!important}
+      #editorialHero input[type=text]{font-size:16px!important}
+    }
+    @media(max-width:400px){
+      #editorialHero{padding:2rem .75rem!important}
+      #editorialHero h1{font-size:clamp(26px,7.5vw,36px)!important}
+    }
+    </style>
+  </section>
+` }} />
+
+      {/* MODEL SPOTLIGHT — moved below the main sections, swapped with the Stoutr banner (owner 2026-12-04) */}
       <div dangerouslySetInnerHTML={{ __html: `
   <!-- ══ MODEL SPOTLIGHT — KimberlyX (data: app/data/modelOfTheMonth.ts) and LoveLillyy take turns every 5s ══ -->
   <style>
@@ -2457,124 +2578,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       </a>
     </div>
   </div>
-
-  <!-- ══ EDITORIAL HERO ══ -->
-  <!-- Visitor-selectable hero styles render here (HeroThemes) -->
-  <div id="heroThemesMount"></div>
-
-  <section id="editorialHero" style="width:100%;background:var(--grad-candle);border-top:0.5px solid var(--b);border-bottom:0.5px solid var(--b);padding:4rem 1.5rem;">
-    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:center;">
-      <!-- LEFT: text -->
-      <div>
-        <p class="t-eyebrow-gold" style="margin-bottom:1rem;">EU · DISCREET · VERIFIED</p>
-        <h1 style="font-family:var(--serif);font-size:56px;font-weight:500;line-height:1.04;letter-spacing:-0.005em;margin:0 0 1.25rem;">
-          Where the night begins<br>
-          <em style="font-style:italic;background:var(--grad-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;">Europe's discreet adult lifestyle marketplace</em>
-        </h1>
-        <p class="t-body" style="color:var(--t2);max-width:480px;margin-bottom:1.5rem;">A members-only marketplace for escorts, companions, nightlife, creators, rentals, and the after-hours.</p>
-        <div style="position:relative;max-width:480px;margin-bottom:1.5rem;">
-          <i class="ti ti-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:16px;"></i>
-          <input type="text" id="heroSearch" placeholder="Search listings, companions, venues…" style="width:100%;height:52px;padding:0 90px 0 42px;background:var(--bg2);border:0.5px solid var(--gbrd);border-radius:20px;color:var(--t);font:400 14px var(--sans);outline:none;" onkeydown="if(event.key==='Enter'){var q=this.value.trim();if(q){window.location.href='/search?q='+encodeURIComponent(q)}else{window.location.href='/search'}}" />
-          <button id="heroSearchBtn" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);height:40px;padding:0 16px;background:var(--grad-gold);border:none;border-radius:16px;color:#000;font:600 13px var(--sans);cursor:pointer;letter-spacing:0.04em;">Search</button>
-        </div>
-        <div id="liveNowPill" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:1.25rem;padding:7px 14px;background:rgba(38,212,160,0.08);border:0.5px solid rgba(38,212,160,0.3);border-radius:999px;font:500 12.5px var(--sans);color:var(--t);">
-          <span style="position:relative;display:inline-flex;width:8px;height:8px;"><span style="position:absolute;inset:0;border-radius:50%;background:#26d4a0;animation:sxPulse 1.8s ease-out infinite;"></span><span style="position:relative;width:8px;height:8px;border-radius:50%;background:#26d4a0;"></span></span>
-          <span><strong id="statListingsPill" style="color:#26d4a0;">—</strong> listings live now across <strong id="statCitiesPill" style="color:#26d4a0;">—</strong> cities in Belgium, Netherlands &amp; Germany</span>
-        </div>
-        <div class="hero-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;">
-          <div><div id="statListings" style="font-family:var(--serif);font-size:28px;color:var(--gold);">40+</div><div class="t-meta" style="color:var(--t3);">LISTINGS</div></div>
-          <div><div id="statCitiesHero" style="font-family:var(--serif);font-size:28px;color:var(--gold);">—</div><div class="t-meta" style="color:var(--t3);">CITIES</div></div>
-          <div><div style="font-family:var(--serif);font-size:28px;color:var(--gold);">8</div><div class="t-meta" style="color:var(--t3);">CATEGORIES</div></div>
-          <div><div style="font-family:var(--serif);font-size:28px;color:var(--gold);">4.8 ★</div><div class="t-meta" style="color:var(--t3);">AVG RATING</div></div>
-        </div>
-      </div>
-      <!-- RIGHT: featured advertisement card -->
-      <div class="hero-hero-col" id="heroFeaturedCard" style="width:100%;max-width:320px;border-radius:var(--rl);border:0.5px solid var(--b2);box-shadow:var(--shadow-card-h);overflow:hidden;cursor:pointer;" onclick="document.getElementById('heroFeaturedCard').style.transform='translateY(-3px)'">
-        <div class="cat-escort" style="height:240px;position:relative;display:flex;align-items:flex-end;padding:1.25rem;">
-          <img id="heroCardImg" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;" />
-          <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(8,6,14,0.75) 0%, transparent 55%);pointer-events:none;" id="heroCardGradient" style="display:none;"></div>
-          <div style="position:absolute;top:0.75rem;right:0.75rem;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.30);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;"><i class="ti ti-heart-filled" style="color:var(--pink);font-size:15px;"></i></div>
-          <span style="font-family:var(--serif);font-size:96px;font-style:italic;font-weight:400;color:rgba(197,160,90,0.30);line-height:1;position:absolute;bottom:0.5rem;left:1.25rem;" id="heroMonogram">Sa</span>
-        </div>
-        <div style="background:var(--bg1);padding:1rem 1.25rem;">
-          <div class="t-card-title" id="heroCardName">Sophia A.</div>
-          <div class="t-body-sm" style="color:var(--t2);margin:0.25rem 0 0.75rem;" id="heroCardSub">Escort · Independent · Brussels</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-family:var(--serif);font-size:18px;color:var(--gold);" id="heroCardPrice">€280/hr</span>
-            <span class="t-body-sm" style="color:var(--t2);" id="heroCardRating">★ 4.9</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <style>
-    @media(max-width:960px){#editorialHero>div{grid-template-columns:1fr 1fr!important}}
-    @media(max-width:640px){
-      #editorialHero{padding:2.5rem 1rem!important}
-      #editorialHero>div{grid-template-columns:1fr!important;gap:1rem}
-      #editorialHero .hero-promo-col{display:none!important}
-      #editorialHero h1{font-size:clamp(28px,8vw,48px)!important}
-      #editorialHero .hero-stats{grid-template-columns:repeat(2,1fr)!important;gap:.75rem!important}
-      #editorialHero .hero-hero-col{display:none!important}
-      #editorialHero input[type=text]{font-size:16px!important}
-    }
-    @media(max-width:400px){
-      #editorialHero{padding:2rem .75rem!important}
-      #editorialHero h1{font-size:clamp(26px,7.5vw,36px)!important}
-    }
-    </style>
-  </section>
 ` }} />
-
-      {/* STOUTR — creator platform + De Stoutr Penthouse (owner 2026-12-03, photos and copy from Stoutr's own campaign) */}
-      <div style={{ maxWidth: 1400, margin: '2.75rem auto 0', padding: '0 1rem' }}>
-        <div className="stoutr-bn">
-          <div className="stoutr-txt">
-            <div className="stoutr-brand">
-              <img src="/promos/stoutr-logo.png" alt="" width={34} height={34} />
-              <span translate="no" className="notranslate">stoutr</span>
-            </div>
-            <h3>Hét nieuwe verdienmodel voor modellen<sup>(m/v)</sup> in Vlaanderen.</h3>
-            <p className="stoutr-lead">Stoutr is een nieuw platform waar creators de echte sterren zijn: géén commissie op je inkomsten en een marketingplan voor elke creator.</p>
-            <p className="stoutr-pent"><strong>De Stoute Zondagen</strong> · Tien stouteriken. Tien sleutels. <em>Eén penthouse.</em></p>
-            <div className="stoutr-btns">
-              <a href="https://www.stoutr.be" target="_blank" rel="noopener noreferrer nofollow sponsored" className="stoutr-b1">stoutr.be <span aria-hidden="true">→</span></a>
-              <a href="https://www.destoutrpenthouse.be" target="_blank" rel="noopener noreferrer nofollow sponsored" className="stoutr-b2">De Stoutr Penthouse <span aria-hidden="true">→</span></a>
-            </div>
-            <div className="stoutr-date">voor stouteriken · vanaf februari 2027</div>
-          </div>
-          <a href="https://www.stoutr.be" target="_blank" rel="noopener noreferrer nofollow sponsored" className="stoutr-photo" aria-label="Stoutr (opens in a new tab)">
-            <img src="/promos/stoutr-models.jpg" alt="Stoutr model" loading="lazy" />
-          </a>
-        </div>
-        <style dangerouslySetInnerHTML={{ __html: `
-          .stoutr-bn{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);border-radius:18px;overflow:hidden;background:linear-gradient(120deg,#f4f4f4,#dedede);border:0.5px solid rgba(197,160,90,0.35);box-shadow:0 14px 44px rgba(0,0,0,0.38);min-height:300px}
-          .stoutr-txt{padding:2rem 2.25rem;display:flex;flex-direction:column;justify-content:center;gap:.7rem;color:#1d1d1f;font-family:Montserrat,Poppins,var(--sans),sans-serif;min-width:0}
-          .stoutr-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:26px;letter-spacing:-.01em;color:#1d1d1f}
-          .stoutr-brand img{border-radius:50%;flex-shrink:0}
-          .stoutr-txt h3{margin:0;font-weight:700;font-size:clamp(22px,2.6vw,38px);line-height:1.05;letter-spacing:-.02em;color:#1d1d1f}
-          .stoutr-txt h3 sup{font-size:.45em;font-weight:600}
-          .stoutr-lead{margin:0;font-size:14px;line-height:1.5;color:#3a3a3c;max-width:520px}
-          .stoutr-pent{margin:0;font-size:13px;color:#3a3a3c}.stoutr-pent em{color:#c0262d;font-style:italic;font-weight:600}
-          .stoutr-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:.2rem}
-          .stoutr-btns a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:6px;font-weight:600;font-size:13px;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
-          .stoutr-b1{background:#c0262d;color:#fff}.stoutr-b1:hover{background:#a51f25}
-          .stoutr-b2{border:1.5px solid #1d1d1f;color:#1d1d1f}.stoutr-b2:hover{background:#1d1d1f;color:#fff}
-          .stoutr-date{font-size:11px;color:#6e6e73;letter-spacing:.04em}
-          .stoutr-photo{position:relative;display:block;min-height:100%}
-          .stoutr-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%}
-          @media(max-width:640px){
-            .stoutr-bn{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:0}
-            .stoutr-txt{padding:1rem .9rem;gap:.45rem}
-            .stoutr-brand{font-size:18px}.stoutr-brand img{width:24px;height:24px}
-            .stoutr-txt h3{font-size:17px}
-            .stoutr-lead,.stoutr-pent{display:none}
-            .stoutr-btns{flex-direction:column;gap:6px}
-            .stoutr-btns a{min-height:36px;padding:0 10px;font-size:11.5px;justify-content:center}
-            .stoutr-date{font-size:9.5px}
-          }
-        ` }} />
-        <StoutrKeys />
-      </div>
 
       {/* MOAN SPEAK — bondage-gear shop banner */}
       <div style={{ maxWidth: 1400, margin: '2.75rem auto 0', padding: '0 1rem' }}>

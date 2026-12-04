@@ -2489,24 +2489,11 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
     .ll-dark{background:rgba(255,255,255,0.06);border:0.5px solid rgba(232,201,126,0.45)}
     .ll-foot{display:flex;justify-content:space-between;align-items:center;font:400 11px var(--sans);color:rgba(236,232,225,0.4)}
     .ll-foot em{font-style:normal;border:0.5px solid rgba(255,255,255,0.25);border-radius:6px;padding:2px 6px}
-    .ll-small{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1200px;margin:12px auto 0}
-    .ll-sm{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:14px;text-decoration:none;color:#fff;min-width:0;transition:transform .15s,border-color .15s}
-    .ll-sm:hover{transform:translateY(-2px)}
-    .ll-sm img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0}
-    .ll-sm .t{min-width:0;flex:1}
-    .ll-sm .t b{display:block;font:600 14px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .ll-sm .t span{display:block;font:400 11.5px var(--sans);color:rgba(255,255,255,0.7)}
-    .ll-sm .go{font:700 12px var(--sans);padding:8px 12px;border-radius:9px;white-space:nowrap;flex-shrink:0}
-    .ll-sm-sc{background:linear-gradient(110deg,#2a0b0e,#4a0f14);border:0.5px solid rgba(193,39,45,0.55)}
-    .ll-sm-sc .go{background:#c1272d}
-    .ll-sm-of{background:linear-gradient(110deg,#071a24,#0b2c3d);border:0.5px solid rgba(0,175,240,0.5)}
-    .ll-sm-of .go{background:#00aff0}
     @media(max-width:760px){
       .ll-big{grid-template-columns:1fr}
       .ll-photo{min-height:300px}
       .ll-photo::after{background:linear-gradient(0deg,rgba(11,9,16,0.95) 0%,rgba(11,9,16,0) 45%)}
       .ll-body{padding:18px 18px 16px}
-      .ll-small{grid-template-columns:1fr}
     }
     @media(prefers-reduced-motion:reduce){
       .mom-rot>.mom-slide{grid-area:auto;animation:none}
@@ -2565,18 +2552,6 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
     </div>
     <div class="mom-dots" aria-hidden="true"><i></i><i></i></div>
 
-    <div class="ll-small">
-      <a class="ll-sm ll-sm-sc" href="https://nl.stripchat.com/LoveLillyy" target="_blank" rel="noopener noreferrer nofollow sponsored">
-        <img src="/creators/lovelillyy/bikini-t.jpg" alt="" loading="lazy" />
-        <span class="t"><b translate="no">LoveLillyy</b><span>Live on Stripchat</span></span>
-        <span class="go">● Watch live</span>
-      </a>
-      <a class="ll-sm ll-sm-of" href="https://onlyfans.com/lovelillyy1?rec=89521844" target="_blank" rel="noopener noreferrer nofollow sponsored">
-        <img src="/creators/lovelillyy/white-t.jpg" alt="" loading="lazy" />
-        <span class="t"><b translate="no">LoveLillyy</b><span>Exclusive on OnlyFans</span></span>
-        <span class="go">♥ Subscribe</span>
-      </a>
-    </div>
   </div>
 ` }} />
 
@@ -3379,6 +3354,12 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
         <div style="font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.5;margin-bottom:10px;">Watch models live, right now — free to enter.</div>
         <span style="display:inline-block;padding:8px 18px;background:#fff;border-radius:8px;color:#8b0f1e;font:700 12px var(--sans);letter-spacing:0.04em;">Watch live →</span>
       </div>
+    </a>
+    <!-- LoveLillyy on Stripchat (moved here from the Model of the Month spotlight, owner 2026-12-04) -->
+    <a class="ll-sm ll-sm-sc ll-sm-cams" href="https://nl.stripchat.com/LoveLillyy" target="_blank" rel="noopener noreferrer nofollow sponsored">
+      <img src="/creators/lovelillyy/bikini-t.jpg" alt="" loading="lazy" />
+      <span class="t"><b translate="no">LoveLillyy</b><span>Live on Stripchat</span></span>
+      <span class="go">● Watch live</span>
     </a>
   </div>
   <style>@keyframes livePulse{0%,100%{opacity:1}50%{opacity:0.35}}</style>

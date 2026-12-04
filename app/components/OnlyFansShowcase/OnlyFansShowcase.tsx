@@ -115,6 +115,15 @@ export default function OnlyFansShowcase({ portalTo }: { portalTo?: string }) {
                 </a>
               ))}
             </div>
+            {group.id === 'int' && (
+              // LoveLillyy on OnlyFans (moved here from the Model of the Month spotlight, owner 2026-12-04).
+              <a className="ll-sm ll-sm-of ll-sm-int" href="https://onlyfans.com/lovelillyy1?rec=89521844" target="_blank" rel="noopener noreferrer nofollow sponsored">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/creators/lovelillyy/white-t.jpg" alt="" loading="lazy" />
+                <span className="t"><b translate="no">LoveLillyy</b><span>Exclusive on OnlyFans</span></span>
+                <span className="go">♥ Subscribe</span>
+              </a>
+            )}
           </div>
         ))}
 

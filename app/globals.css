@@ -1829,3 +1829,9 @@ html.pride-mode ::selection { background: rgba(185,107,216,0.45); }
   .sx-partners span[style*="34px"]{font-size:19px!important}
   .sx-partners a[href*="thepornlinks"] div[style*="Cormorant"]{display:none}
 }
+
+/* Stripchat model cards on the homepage: two side by side on phones (owner 2026-12-04). */
+@media (max-width:640px){
+  .sx-cams{padding:2rem .9rem 0!important;gap:10px!important}
+  .sx-cams>a[data-sc]{width:calc(50% - 5px)!important;height:auto!important;aspect-ratio:1/1}
+}

@@ -73,20 +73,6 @@
 }
 .wr-card:hover .wr-photo { transform: scale(1.05); }
 
-.wr-headline {
-  position: absolute;
-  top: 8px; left: 9px; right: 9px;
-  z-index: 2;
-  pointer-events: none;
-  font-family: var(--serif, Georgia, serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 1.12;
-  opacity: 0.85;
-  text-shadow: 0 2px 10px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.5);
-  text-wrap: balance;
-}
 
 @media (min-width: 900px) {
   .wr-section { padding: 4rem 1.5rem 3.5rem; }
@@ -100,7 +86,6 @@
     margin: 0; padding: 0;
   }
   .wr-card { border-radius: 14px; }
-  .wr-headline { top: 12px; left: 13px; right: 13px; font-size: clamp(15px, 1.4vw, 20px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,7 +3,7 @@
    ≥900px: all twelve in a 6×2 grid. */
 
 .wr-section {
-  --wr-accent: #ff1f2e;
+  --wr-accent: var(--gold, #c5a05a); /* same gold as the SecretXperience logo */
   position: relative;
   z-index: 1;
   padding: 2.5rem 1rem 2rem;
@@ -27,7 +27,7 @@
 }
 .wr-title em {
   font-style: italic; color: var(--wr-accent);
-  text-shadow: 0 0 14px var(--wr-accent);
+  text-shadow: 0 0 14px rgba(197,160,90,0.35);
 }
 .wr-hint {
   padding-bottom: 4px; font-family: var(--sans, system-ui, sans-serif);

@@ -28,7 +28,7 @@ function VenueCard({ v }: { v: Venue }) {
         background: 'rgba(20,14,26,0.55)', boxShadow: '0 8px 26px rgba(0,0,0,0.32)',
       }}
     >
-      <div style={{ position: 'relative', height: 150, background: 'linear-gradient(135deg, rgba(197,160,90,0.18), rgba(20,14,26,0.6))' }}>
+      <div className="venue-photo" style={{ position: 'relative', height: 150, background: 'linear-gradient(135deg, rgba(197,160,90,0.18), rgba(20,14,26,0.6))' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={v.image}
@@ -38,7 +38,7 @@ function VenueCard({ v }: { v: Venue }) {
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
       </div>
-      <div style={{ padding: '12px 14px 14px' }}>
+      <div className="venue-body" style={{ padding: '12px 14px 14px' }}>
         <div style={{ font: '400 17px/1.2 "Cormorant Garamond", Georgia, serif', color: '#f2ede4' }}>{v.name}</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 5, font: '300 12px/1 Poppins, sans-serif', color: 'rgba(236,232,225,0.5)' }}>
           <i className="ti ti-map-pin" style={{ fontSize: 12, color: 'rgba(197,160,90,0.7)' }} />{v.city}
@@ -78,7 +78,7 @@ export default function VenuesShowcase({ variant = 'full', portalTo }: { variant
           </div>
           <a href="/venues" style={{ whiteSpace: 'nowrap', font: '600 12px/1 Poppins, sans-serif', color: '#c5a05a', textDecoration: 'none' }}>View all {venues.length} →</a>
         </div>
-        <div style={gridStyle}>
+        <div className="venue-grid" style={gridStyle}>
           {featured.map(v => <VenueCard key={v.name + v.city} v={v} />)}
         </div>
       </div>
@@ -116,7 +116,7 @@ export default function VenuesShowcase({ variant = 'full', portalTo }: { variant
                       <h3 style={{ font: '400 22px/1.1 "Cormorant Garamond", Georgia, serif', color: '#f2ede4', margin: 0 }}>{cat}</h3>
                       <span style={{ font: '400 12px/1 Poppins, sans-serif', color: 'rgba(236,232,225,0.4)' }}>({items.length})</span>
                     </div>
-                    <div style={gridStyle}>
+                    <div className="venue-grid" style={gridStyle}>
                       {items.map(v => <VenueCard key={v.name + v.city} v={v} />)}
                     </div>
                   </section>

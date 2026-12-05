@@ -1851,3 +1851,11 @@ html.pride-mode ::selection { background: rgba(185,107,216,0.45); }
 .ll-sm-of .go{background:#00aff0}
 .ll-sm-cams{order:7;width:100%;max-width:600px;box-sizing:border-box}
 .ll-sm-int{max-width:600px;margin-top:10px}
+
+/* Club cards (VenuesShowcase): two side by side on phones (owner 2026-12-05). */
+@media (max-width:640px){
+  .venue-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .venue-photo{height:118px!important}
+  .venue-body{padding:9px 10px 11px!important}
+  .venue-body>div:first-child{font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}

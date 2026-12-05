@@ -175,11 +175,20 @@ export default function LivePage() {
 
         /* mobile */
         @media(max-width:640px){
-          .lp-grid{grid-template-columns:repeat(2,1fr);gap:8px;padding:0 16px 48px}
+          /* Owner 2026-12-05: three models per row, and each row of choices on one line. */
+          .lp-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 12px 48px}
           .lp-hero{padding:8px 16px 20px}
-          .lp-tabs{padding:0 16px 16px}
+          .lp-umb{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;padding:0 12px 14px!important}
+          .lp-umb>*{justify-content:center;padding:9px 4px!important;font-size:12px!important;gap:5px!important;white-space:nowrap;min-width:0}
+          .lp-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 12px 16px}
+          .lp-tab{justify-content:center;padding:8px 4px;font-size:12px;gap:4px;white-space:nowrap;min-width:0}
+          .lp-tab i{font-size:13px}
           .lp-disc{padding:16px 16px 40px}
           .mc-name{font-size:11px}
+          .mc-top{top:5px;left:5px;right:5px}
+          .mc-live,.mc-hd,.mc-vr{font-size:8.5px!important;padding:2px 5px!important}
+          .mc-info{padding:6px 6px 7px}
+          .mc-viewers{font-size:10px}
         }
         @media(min-width:1024px){
           .lp-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
@@ -206,7 +215,7 @@ export default function LivePage() {
         </div>
 
         {/* Live umbrella — cams · shows · chat */}
-        <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 24px 22px', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        <div className="lp-umb" style={{ maxWidth: 1280, margin: '0 auto', padding: '0 24px 22px', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 16px', borderRadius: 999, fontSize: 13, fontWeight: 600, border: '0.5px solid #c5a05a', background: 'rgba(197,160,90,0.15)', color: '#e0c082' }}>
             <i className="ti ti-video" aria-hidden="true" /> Live Cams
           </span>

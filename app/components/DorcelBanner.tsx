@@ -21,7 +21,7 @@ export default function DorcelBanner({ variant = 'wide' }: { variant?: 'wide' | 
         style={tile ? {
           position: 'relative', overflow: 'hidden',
           display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14,
-          minHeight: 360, height: '100%', boxSizing: 'border-box',
+          minHeight: 220, height: '100%', boxSizing: 'border-box',
           background: 'radial-gradient(ellipse at 85% 10%, rgba(192,0,26,0.35) 0%, transparent 55%), linear-gradient(150deg, rgba(20,8,8,0.98) 0%, rgba(80,10,20,0.85) 100%)',
           border: '0.5px solid rgba(180,20,40,0.45)', borderRadius: 20,
           padding: 'clamp(1.5rem,4vw,2.75rem)', textDecoration: 'none',

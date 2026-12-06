@@ -84,7 +84,7 @@ export default function JoyBanner({ portalTo }: Props) {
         .jb-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.5rem 0;align-items:stretch}
         @media(max-width:900px){.jb-row{grid-template-columns:1fr}}
         @media(max-width:640px){
-          .jb-card{min-height:300px !important}
+          .jb-card{min-height:200px !important}
           .jb-name{font-size:44px !important}
           .jb-modal-grid{grid-template-columns:1fr !important}
         }
@@ -94,16 +94,16 @@ export default function JoyBanner({ portalTo }: Props) {
       <div className="jb-row">
       <div
         className="jb-card"
-        onDoubleClick={() => setOpen(true)}
+        onClick={() => setOpen(true)}
         role="button"
         tabIndex={0}
-        aria-label="Enjoy with Joy — double-click for full profile"
+        aria-label="Enjoy with Joy — open full profile"
         onKeyDown={(e) => { if (e.key === 'Enter') setOpen(true) }}
         style={{
           position: 'relative',
           borderRadius: 20,
           overflow: 'hidden',
-          minHeight: 360,
+          minHeight: 220,
           cursor: 'pointer',
           border: `0.5px solid ${GOLD}55`,
           boxShadow: '0 14px 44px rgba(0,0,0,.45)',
@@ -123,12 +123,7 @@ export default function JoyBanner({ portalTo }: Props) {
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(100deg, rgba(10,7,12,.88) 0%, rgba(10,7,12,.55) 42%, rgba(10,7,12,.15) 100%)' }} />
 
         {/* content */}
-        <div style={{ position: 'relative', zIndex: 2, padding: 'clamp(1.5rem,4vw,2.75rem)', maxWidth: 620 }}>
-          <img
-            src="/enjoywithjoy/logo.png"
-            alt="Enjoy with Joy"
-            style={{ width: 96, height: 96, borderRadius: '50%', background: 'rgba(255,255,255,.9)', padding: 4, boxShadow: `0 0 30px ${GOLD}55`, marginBottom: 16 }}
-          />
+        <div style={{ position: 'relative', zIndex: 2, padding: 'clamp(1.25rem,3.5vw,2.25rem)', maxWidth: 620 }}>
           <div style={{ fontSize: 10, letterSpacing: '0.28em', textTransform: 'uppercase', fontWeight: 700, color: GOLD, marginBottom: 8 }}>
             ✦ Featured Advertiser
           </div>
@@ -140,39 +135,9 @@ export default function JoyBanner({ portalTo }: Props) {
               <span key={t} style={{ fontSize: 12, color: '#f0e9e0', border: `0.5px solid ${GOLD}66`, borderRadius: 999, padding: '5px 12px', background: 'rgba(0,0,0,.25)' }}>{t}</span>
             ))}
           </div>
-          <p style={{ fontSize: 14.5, color: 'rgba(240,233,224,.82)', lineHeight: 1.6, margin: '0 0 20px', maxWidth: 480 }}>
+          <p style={{ fontSize: 14.5, color: 'rgba(240,233,224,.82)', lineHeight: 1.6, margin: 0, maxWidth: 480 }}>
             For an intimate moment of sensuality and sharing. From <strong style={{ color: GOLD }}>€150 / 30&nbsp;min</strong>.
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-            <button
-              onClick={(e) => { e.stopPropagation(); setOpen(true) }}
-              className="jb-cta"
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer',
-                fontSize: 14, fontWeight: 700, color: '#fff', border: 'none',
-                background: `linear-gradient(90deg, ${PINK}, #b8446c)`, borderRadius: 12, padding: '12px 22px',
-              }}
-            >
-              <i className="ti ti-user-heart" /> View full profile
-            </button>
-            <a
-              href={SITE}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="jb-cta"
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none',
-                fontSize: 14, fontWeight: 700, color: '#0a0a0a',
-                background: `linear-gradient(90deg, ${GOLD}, #c5a05a)`, borderRadius: 12, padding: '12px 22px',
-              }}
-            >
-              <i className="ti ti-external-link" /> Visit website
-            </a>
-          </div>
-          <div style={{ fontSize: 11.5, color: 'rgba(240,233,224,.5)', marginTop: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
-            <i className="ti ti-click" /> Double-click the banner for the full profile
-          </div>
         </div>
       </div>
       <DorcelBanner variant="tile" />

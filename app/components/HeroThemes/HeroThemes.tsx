@@ -16,6 +16,7 @@ const PROFILES = [
   { name: 'Rebe',    city: 'ANTWERPEN',  img: '/ads/rebe-4.jpg',       href: '/listings/1e7ad4eb-c09e-4eec-9969-898cd22af19a' },
   { name: 'Lorena',  city: 'WEMMEL',     img: '/ads/lorena-2.jpg',     href: '/listings/85897b78-4d2a-4f69-8022-e4dcecb6a9fc' },
   { name: 'Karolzinha', city: 'GRIMBERGEN', img: '/ads/karolzinha-2.jpg', href: '/listings/d107be49-4caa-4719-a680-1850f4d742c0' },
+  { name: 'Lola',    city: 'SINT-PIETERS-LEEUW', img: '/ads/lola-nouveau-4.jpg', href: '/listings/461ddd7b-aaf2-4ee8-b424-66f8d70618ab' },
 ]
 
 const serif = "var(--serif, 'Cormorant Garamond', serif)"
@@ -124,6 +125,68 @@ function SunsetVelvet() {
   )
 }
 
+// Owner 2026-12-06: the hero card becomes a swipe rotator of six profiles.
+// Scroll-snap does the swiping; it advances itself every 4.5s, pauses while
+// touched or hovered, and stays still for reduced-motion visitors.
+function CardRotator() {
+  const track = useRef<HTMLDivElement | null>(null)
+  const [idx, setIdx] = useState(0)
+  const pausedUntil = useRef(0)
+  const go = (i: number) => {
+    const el = track.current
+    const card = el?.children[i] as HTMLElement | undefined
+    if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: 'smooth' })
+  }
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => {
+      if (Date.now() < pausedUntil.current || document.hidden) return
+      const el = track.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      if (r.bottom < 0 || r.top > window.innerHeight) return
+      setIdx(i => { const n = (i + 1) % PROFILES.length; go(n); return n })
+    }, 4500)
+    return () => clearInterval(t)
+  }, [])
+  const onScroll = () => {
+    const el = track.current
+    if (!el) return
+    const step = (el.children[1] as HTMLElement | undefined)?.offsetLeft! - (el.children[0] as HTMLElement).offsetLeft || 1
+    setIdx(Math.max(0, Math.min(PROFILES.length - 1, Math.round(el.scrollLeft / step))))
+  }
+  const pause = () => { pausedUntil.current = Date.now() + 8000 }
+  return (
+    <div className="hr-rot" onPointerDown={pause} onTouchStart={pause} onMouseEnter={() => { pausedUntil.current = Date.now() + 60000 }} onMouseLeave={() => { pausedUntil.current = 0 }}>
+      <div ref={track} className="hr-track" onScroll={onScroll} aria-roledescription="carousel" aria-label="Available now">
+        {PROFILES.map((p, i) => (
+          <div key={p.href} className="hr-slide" aria-label={`${i + 1} of ${PROFILES.length}`}>
+            <div style={{ position: 'absolute', inset: -2, borderRadius: 22, background: 'linear-gradient(140deg,#ff5ccf,#8a5cff,#4ff0c8)' }} />
+            <div style={{ position: 'relative' }}>
+              <Card p={p} border="none" badge="linear-gradient(90deg,#ff5ccf,#8a5cff)" />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="hr-dots">
+        {PROFILES.map((p, i) => (
+          <button key={p.href} type="button" aria-label={`Show ${p.name}`} aria-current={i === idx} className={i === idx ? 'on' : ''} onClick={() => { pause(); setIdx(i); go(i) }} />
+        ))}
+      </div>
+      <style dangerouslySetInnerHTML={{ __html: `
+        .hr-rot{width:min(304px,100%);margin:0 auto}
+        .hr-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 6px}
+        .hr-track::-webkit-scrollbar{display:none}
+        .hr-slide{position:relative;flex:0 0 280px;scroll-snap-align:center;margin:2px 0}
+        .hr-dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+        .hr-dots button{width:7px;height:7px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.25);cursor:pointer;transition:width .25s,background .25s}
+        .hr-dots button.on{width:22px;background:linear-gradient(90deg,#ff5ccf,#8a5cff)}
+        @media (max-width:340px){.hr-slide{flex-basis:calc(100% - 8px)}}
+      ` }} />
+    </div>
+  )
+}
+
 function NeonNights() {
   return (
     <section style={{ position: 'relative', overflow: 'hidden', padding: 'clamp(2rem,5vw,4rem) clamp(1rem,4vw,3.5rem)', background: '#0f0817' }}>
@@ -137,12 +200,7 @@ function NeonNights() {
           <Stats color="#ff5ccf" />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div style={{ position: 'relative' }}>
-            <div style={{ position: 'absolute', inset: -2, borderRadius: 22, background: 'linear-gradient(140deg,#ff5ccf,#8a5cff,#4ff0c8)' }} />
-            <div style={{ position: 'relative' }}>
-              <Card p={PROFILES[1]} border="none" badge="linear-gradient(90deg,#ff5ccf,#8a5cff)" />
-            </div>
-          </div>
+          <CardRotator />
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
             <a href="/live" style={{ background: 'rgba(255,92,207,.15)', border: '1px solid rgba(255,92,207,.5)', color: '#ff9ce4', borderRadius: 12, padding: '9px 16px', fontSize: 11.5, fontWeight: 600, textDecoration: 'none' }}>🔥 nu online</a>
             <a href="/messages" style={{ background: 'rgba(79,240,200,.12)', border: '1px solid rgba(79,240,200,.45)', color: '#8ff5da', borderRadius: 12, padding: '9px 16px', fontSize: 11.5, fontWeight: 600, textDecoration: 'none' }}>⚡ direct chatten</a>

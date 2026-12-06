@@ -1499,6 +1499,26 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       return icons[cat] || 'ti-tag'
     }
 
+    const lcPager = () => {
+      const c = document.getElementById('listingCards')
+      const bar = document.getElementById('lcPager')
+      if (!c || !bar) return
+      if (!c.dataset.lcBound) {
+        c.dataset.lcBound = '1'
+        c.addEventListener('scroll', () => lcPager(), { passive: true })
+        document.getElementById('lcPrev')?.addEventListener('click', () => c.scrollBy({ left: -c.clientWidth, behavior: 'smooth' }))
+        document.getElementById('lcNext')?.addEventListener('click', () => c.scrollBy({ left: c.clientWidth, behavior: 'smooth' }))
+      }
+      const n = c.querySelectorAll(':scope > .lc-page').length
+      bar.style.display = n > 1 ? 'flex' : 'none'
+      const i = Math.min(n - 1, Math.round(c.scrollLeft / Math.max(1, c.clientWidth)))
+      const num = document.getElementById('lcPageNum')
+      if (num) num.textContent = (i + 1) + ' / ' + n
+      const prev = document.getElementById('lcPrev') as HTMLButtonElement | null
+      const next = document.getElementById('lcNext') as HTMLButtonElement | null
+      if (prev) prev.disabled = i <= 0
+      if (next) next.disabled = i >= n - 1
+    }
     const renderCards = (listings: any[]) => {
       const container = document.getElementById('listingCards')
       if (!container) return
@@ -1574,6 +1594,18 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
           </div>
         </div>`
       }).join('')
+      // Owner 2026-12-06: pages of 4x4 cards, swiped sideways (CSS in globals.css, "#listingCards").
+      const LC_PER_PAGE = 16
+      const drawn = Array.from(container.children)
+      container.innerHTML = ''
+      for (let i = 0; i < drawn.length; i += LC_PER_PAGE) {
+        const page = document.createElement('div')
+        page.className = 'lc-page'
+        drawn.slice(i, i + LC_PER_PAGE).forEach((c) => page.appendChild(c))
+        container.appendChild(page)
+      }
+      container.scrollLeft = 0
+      lcPager()
       // The total that matches, not the number of cards drawn so far.
       const total = Math.max(totalListings.length, listings.length)
       if (countEl) countEl.textContent = total + (total === 1 ? ' listing found' : ' listings found')
@@ -3274,6 +3306,13 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
           </div>
         </div>
 
+      </div>
+
+      <div class="lc-pager" id="lcPager" style="display:none">
+        <button type="button" id="lcPrev" aria-label="Previous listings">‹</button>
+        <span id="lcPageNum">1 / 1</span>
+        <span class="lc-hint">Swipe for more listings →</span>
+        <button type="button" id="lcNext" aria-label="Next listings">›</button>
       </div>
 
       <div style="text-align:center;padding:1.5rem 0">

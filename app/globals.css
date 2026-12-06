@@ -1859,3 +1859,30 @@ html.pride-mode ::selection { background: rgba(185,107,216,0.45); }
   .venue-body{padding:9px 10px 11px!important}
   .venue-body>div:first-child{font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* ══ Homepage listings: pages of 4x4 cards, swipe sideways for the next page (owner 2026-12-06).
+   Only #listingCards — the category rails and other grids keep their own layout. ══ */
+#listingCards{display:flex!important;gap:0!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#listingCards::-webkit-scrollbar{display:none}
+#listingCards>.lc-page{flex:0 0 100%;min-width:0;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-content:start;scroll-snap-align:start;scroll-snap-stop:always}
+#listingCards>.card{flex:0 0 calc(25% - 8px);margin-right:10px}
+.lc-pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:.25rem 0 0;font:500 12px var(--sans);color:var(--t2)}
+.lc-pager button{width:34px;height:34px;border-radius:50%;border:0.5px solid rgba(197,160,90,0.4);background:transparent;color:#c5a05a;font-size:18px;line-height:1;cursor:pointer}
+.lc-pager button:disabled{opacity:.3;cursor:default}
+.lc-pager .lc-hint{color:var(--t3)}
+@media(max-width:768px){
+  #listingCards>.lc-page{gap:5px}
+  #listingCards .card-hero{height:118px!important}
+  #listingCards .card-body{padding:4px 5px 6px}
+  #listingCards .card-name{font-size:10.5px}
+  #listingCards .card-age,#listingCards .card-name-row .card-price{font-size:10px}
+  #listingCards .card-loc{font-size:9.5px}
+  #listingCards .slide-ctr{display:none}
+  #listingCards [data-fav-lid]{width:20px!important;height:20px!important}
+  #listingCards [data-fav-lid] .ti{font-size:10px!important}
+  #listingCards .card-badges .badge{font-size:8px;padding:0 3px}
+  .lc-pager button{display:none}
+}
+@media(max-width:420px){
+  #listingCards .card-hero{height:106px!important}
+}

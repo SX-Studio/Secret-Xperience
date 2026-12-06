@@ -273,10 +273,10 @@ export default function EscortsPage() {
   const [liveSet, setLiveSet]           = useState<Set<string>>(new Set())
   const [loading, setLoading]           = useState(true)
   const [showFilters, setShowFilters]   = useState(false)
-  const [discreetMode, setDiscreetMode] = useState(() => {
-    if (typeof window !== 'undefined') return localStorage.getItem('sx_discreet') === '1'
-    return false
-  })
+  // Owner 2026-12-06: photos are always visible when the page opens. Discreet mode lasts
+  // for this visit only; it used to persist and left every photo blurred on later visits.
+  const [discreetMode, setDiscreetMode] = useState(false)
+  useEffect(() => { try { localStorage.removeItem('sx_discreet') } catch {} }, [])
 
   // Filter state
   const [escortType, setEscortType]     = useState('women')
@@ -452,9 +452,7 @@ export default function EscortsPage() {
         </div>
         <button
           onClick={() => {
-            const next = !discreetMode
-            setDiscreetMode(next)
-            localStorage.setItem('sx_discreet', next ? '1' : '0')
+            setDiscreetMode(d => !d)
           }}
           title={discreetMode ? 'Exit discreet mode' : 'Discreet mode — blur photos'}
           style={{ background: discreetMode ? 'rgba(197,160,90,0.15)' : 'transparent', border: `0.5px solid ${discreetMode ? 'var(--gbrd)' : 'var(--b2)'}`, borderRadius: 8, padding: '6px 12px', color: discreetMode ? 'var(--gold)' : 'var(--t3)', cursor: 'pointer', fontSize: 12, fontFamily: 'var(--sans)', display: 'flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap', transition: 'all .15s' }}

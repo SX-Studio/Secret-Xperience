@@ -2,6 +2,8 @@ import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import Link from 'next/link'
 import RentalsGrid from './RentalsGrid'
+import PrivateSpaces from './PrivateSpaces'
+import { PRIVATE_SPACES } from '../data/privateSpaces'
 import PremiumBanner from '../components/PremiumBanner/PremiumBanner'
 
 export async function generateMetadata() {
@@ -107,7 +109,7 @@ export default async function RentalsPage() {
             </p>
             <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '13px', color: 'var(--t3)' }}>
-                <span style={{ color: 'var(--gold)', fontWeight: 600 }}>{allListings.length}</span> spaces available
+                <span style={{ color: 'var(--gold)', fontWeight: 600 }}>{allListings.length + PRIVATE_SPACES.length}</span> spaces available
               </span>
               <span style={{ width: '1px', height: '14px', background: 'var(--b3)', display: 'inline-block' }} />
               <span style={{ fontSize: '13px', color: 'var(--t3)' }}>🔑 Private entry · Verified</span>
@@ -140,10 +142,11 @@ export default async function RentalsPage() {
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '2.5rem 1.5rem 6rem' }}>
 
           <PremiumBanner placement="section" category="rentals" />
-          <RentalsGrid listings={allListings} />
+          <PrivateSpaces />
+          {allListings.length > 0 && <RentalsGrid listings={allListings} />}
 
           {/* HOST CTA */}
-          {allListings.length > 0 && (
+          {(
             <div style={{
               marginTop: '4rem',
               padding: '2.5rem',

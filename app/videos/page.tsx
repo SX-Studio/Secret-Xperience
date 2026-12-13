@@ -25,6 +25,15 @@ function poster(l: Listing) {
   return (l.images ?? []).find(Boolean) || ''
 }
 
+const PASCAL_WHITE_EMBEDS = [
+  { id: 'xhrbdUg', costar: 'Carol' },
+  { id: 'xh8tV0f', costar: 'Tia Layne' },
+  { id: 'xhIO60B', costar: 'Camilla Nissa' },
+  { id: '10646548', costar: 'Mea Melone' },
+  { id: '10676243', costar: 'Shannon Boobs' },
+  { id: 'xhNskiq', costar: 'Cherry English' },
+]
+
 export default function VideosPage() {
   const supabase = useMemo(() => createClient(), [])
   const [rows, setRows] = useState<Listing[]>([])
@@ -86,6 +95,25 @@ export default function VideosPage() {
         .vp-rail-l{font:600 14px var(--sans);color:var(--t,#ece8e1);margin-bottom:2px}
         .vp-rail-s{font:400 12px var(--sans);color:var(--t2,#8c8880)}
 
+        .vp-feat{max-width:1232px;margin:0 auto 30px;display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:16px;border:0.5px solid rgba(197,160,90,.4);background:linear-gradient(110deg,rgba(197,160,90,.10),rgba(255,255,255,.02) 60%);text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+        .vp-feat:hover{transform:translateY(-2px);border-color:rgba(197,160,90,.75)}
+        .vp-feat img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:1.5px solid #c5a05a;flex-shrink:0}
+        .vp-feat-e{font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#d8b46a;margin-bottom:4px}
+        .vp-feat-n{font-family:var(--serif,'Cormorant Garamond',serif);font-size:26px;line-height:1.1}
+        .vp-feat-d{font-size:12.5px;color:var(--t2,#8c8880);line-height:1.55;margin-top:4px;max-width:560px}
+        .vp-feat-go{margin-left:auto;flex-shrink:0;padding:10px 18px;border-radius:10px;background:linear-gradient(135deg,#c5a05a,#a0803d);color:#0a0a0a;font:700 12.5px var(--sans);white-space:nowrap}
+        @media(max-width:1280px){.vp-feat{margin-left:24px;margin-right:24px}}
+        .vp-emb{max-width:1232px;margin:-12px auto 34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+        .vp-emb-i{border-radius:12px;overflow:hidden;border:0.5px solid rgba(255,255,255,.1);background:#000}
+        .vp-emb-f{position:relative;aspect-ratio:16/9}
+        .vp-emb-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+        .vp-emb-c{padding:8px 12px;font-size:12px;color:var(--t2,#8c8880);background:rgba(255,255,255,.03)}
+        .vp-emb-c b{color:#e8e4dc;font-weight:600}
+        .vp-emb-n{max-width:1232px;margin:-22px auto 34px;font-size:11px;color:var(--t2,#8c8880)}
+        @media(max-width:1280px){.vp-emb,.vp-emb-n{margin-left:24px;margin-right:24px}}
+        @media(max-width:900px){.vp-emb{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:640px){.vp-emb{grid-template-columns:1fr;margin-left:16px;margin-right:16px}.vp-emb-n{margin-left:16px;margin-right:16px}}
+        @media(max-width:640px){.vp-feat{flex-wrap:wrap;margin-left:16px;margin-right:16px;gap:12px}.vp-feat img{width:64px;height:64px}.vp-feat-go{margin-left:0;width:100%;text-align:center}.vp-feat-tx{flex:1;min-width:0}}
         .vp-secttl{max-width:1280px;margin:0 auto;padding:6px 24px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
         .vp-secttl h2{font:400 22px/1.2 var(--serif,'Cormorant Garamond',serif);margin:0}
         .vp-secttl span{font:400 12px var(--sans);color:var(--t3,#4c4a47)}
@@ -167,6 +195,30 @@ export default function VideosPage() {
             </a>
           ))}
         </div>
+
+        {/* Featured performer — links out to his videos; we do not host them (studio-owned). */}
+        <a className="vp-feat" href="https://xhamster.com/pornstars/pascal-white" target="_blank" rel="noopener noreferrer nofollow">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/creators/pascalwhite/avatar.jpg" alt="Pascal White" loading="lazy" />
+          <span className="vp-feat-tx">
+            <span className="vp-feat-e" style={{ display: 'block' }}>🇧🇪 Featured Belgian performer</span>
+            <span className="vp-feat-n notranslate" translate="no" style={{ display: 'block' }}>Pascal White</span>
+            <span className="vp-feat-d" style={{ display: 'block' }}>Belgian adult actor and producer — Best Male Actor at the UK Adult Film Awards 2006. Watch his videos on xHamster.</span>
+          </span>
+          <span className="vp-feat-go">Watch his videos ↗</span>
+        </a>
+        {/* Official xHamster embed player of his own studio channel — the videos stay on xHamster. */}
+        <div className="vp-emb">
+          {PASCAL_WHITE_EMBEDS.map(v => (
+            <div className="vp-emb-i" key={v.id}>
+              <div className="vp-emb-f">
+                <iframe src={`https://xhamster.com/embed/${v.id}`} title={`Pascal White with ${v.costar}`} loading="lazy" allowFullScreen scrolling="no" referrerPolicy="no-referrer" />
+              </div>
+              <div className="vp-emb-c notranslate" translate="no"><b>Pascal White</b> · with {v.costar}</div>
+            </div>
+          ))}
+        </div>
+        <p className="vp-emb-n">Videos are played from the Pascals Sub Sluts channel on xHamster. We do not host them.</p>
 
         <div className="vp-secttl">
           <h2>Advertiser reels</h2>

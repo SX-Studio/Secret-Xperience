@@ -86,6 +86,15 @@ export default function VideosPage() {
         .vp-rail-l{font:600 14px var(--sans);color:var(--t,#ece8e1);margin-bottom:2px}
         .vp-rail-s{font:400 12px var(--sans);color:var(--t2,#8c8880)}
 
+        .vp-feat{max-width:1232px;margin:0 auto 30px;display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:16px;border:0.5px solid rgba(197,160,90,.4);background:linear-gradient(110deg,rgba(197,160,90,.10),rgba(255,255,255,.02) 60%);text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+        .vp-feat:hover{transform:translateY(-2px);border-color:rgba(197,160,90,.75)}
+        .vp-feat img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:1.5px solid #c5a05a;flex-shrink:0}
+        .vp-feat-e{font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#d8b46a;margin-bottom:4px}
+        .vp-feat-n{font-family:var(--serif,'Cormorant Garamond',serif);font-size:26px;line-height:1.1}
+        .vp-feat-d{font-size:12.5px;color:var(--t2,#8c8880);line-height:1.55;margin-top:4px;max-width:560px}
+        .vp-feat-go{margin-left:auto;flex-shrink:0;padding:10px 18px;border-radius:10px;background:linear-gradient(135deg,#c5a05a,#a0803d);color:#0a0a0a;font:700 12.5px var(--sans);white-space:nowrap}
+        @media(max-width:1280px){.vp-feat{margin-left:24px;margin-right:24px}}
+        @media(max-width:640px){.vp-feat{flex-wrap:wrap;margin-left:16px;margin-right:16px;gap:12px}.vp-feat img{width:64px;height:64px}.vp-feat-go{margin-left:0;width:100%;text-align:center}.vp-feat-tx{flex:1;min-width:0}}
         .vp-secttl{max-width:1280px;margin:0 auto;padding:6px 24px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
         .vp-secttl h2{font:400 22px/1.2 var(--serif,'Cormorant Garamond',serif);margin:0}
         .vp-secttl span{font:400 12px var(--sans);color:var(--t3,#4c4a47)}
@@ -167,6 +176,18 @@ export default function VideosPage() {
             </a>
           ))}
         </div>
+
+        {/* Featured performer — links out to his videos; we do not host them (studio-owned). */}
+        <a className="vp-feat" href="https://xhamster.com/pornstars/pascal-white" target="_blank" rel="noopener noreferrer nofollow">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/creators/pascalwhite/avatar.jpg" alt="Pascal White" loading="lazy" />
+          <span className="vp-feat-tx">
+            <span className="vp-feat-e" style={{ display: 'block' }}>🇧🇪 Featured Belgian performer</span>
+            <span className="vp-feat-n notranslate" translate="no" style={{ display: 'block' }}>Pascal White</span>
+            <span className="vp-feat-d" style={{ display: 'block' }}>Belgian adult actor and producer — Best Male Actor at the UK Adult Film Awards 2006. Watch his videos on xHamster.</span>
+          </span>
+          <span className="vp-feat-go">Watch his videos ↗</span>
+        </a>
 
         <div className="vp-secttl">
           <h2>Advertiser reels</h2>

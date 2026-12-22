@@ -4,7 +4,7 @@
 paths so the owner can choose. **The choice is a business call, not a technical one** —
 this doc lays out the trade-offs and the concrete next action for each.
 
-Related files: `docs/processor-outreach.md` (live broker threads + email template),
+Related files: the broker threads and email template (kept privately by the owner, no longer in the repo),
 `Verotel_Questionnaire_SecretXperience.docx` (escorts-only path paperwork),
 `CLAUDE.md` → "Payment processor compliance — VERIFIED FACTS".
 

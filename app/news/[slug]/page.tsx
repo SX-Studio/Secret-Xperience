@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import NewsNav from '../NewsNav'
+import NewsImage from '../NewsImage'
 import { NEWS_COLUMNS, NEWS_CSS, newsClient, newsDate, newsExcerpt, type NewsArticle } from '../../lib/news'
 
 export const dynamic = 'force-dynamic'
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     title: `${a.title} | SecretXperience News`,
     description,
     alternates: { canonical: url },
-    openGraph: { title: a.title, description, url, type: 'article', publishedTime: a.published_at ?? undefined },
+    openGraph: { title: a.title, description, url, type: 'article', publishedTime: a.published_at ?? undefined, ...(a.image_url && a.image_kind === 'photo' ? { images: [a.image_url] } : {}) },
   }
 }
 
@@ -38,6 +39,7 @@ export default async function NewsArticlePage({ params }: { params: { slug: stri
     articleSection: a.category,
     mainEntityOfPage: `https://www.secretxperience.eu/news/${a.slug}`,
     isBasedOn: a.source_url,
+    ...(a.image_url && a.image_kind === 'photo' ? { image: a.image_url } : {}),
     publisher: { '@type': 'Organization', name: 'SecretXperience', url: 'https://www.secretxperience.eu' },
   }
   const paragraphs = a.body.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
@@ -52,7 +54,9 @@ export default async function NewsArticlePage({ params }: { params: { slug: stri
         <article>
           <p className="nws-eyebrow" style={{ margin: '0 0 14px' }}>{a.category}{a.region ? ` · ${a.region}` : ''}</p>
           <h1 style={{ margin: '0 0 14px', font: "600 clamp(32px,5.4vw,50px)/1.1 'Cormorant Garamond',serif" }}>{a.title}</h1>
-          <p style={{ margin: '0 0 2.2rem', fontSize: 12.5, color: 'rgba(236,232,225,0.4)' }}>Published {newsDate(a.published_at)}</p>
+          <p style={{ margin: '0 0 1.6rem', fontSize: 12.5, color: 'rgba(236,232,225,0.4)' }}>Published {newsDate(a.published_at)}</p>
+          <NewsImage src={a.image_url} kind={a.image_kind} source={a.source_name} hero />
+          <p className="nws-credit">{a.image_url ? `${a.image_kind === 'logo' ? 'Logo' : 'Image'}: ${a.source_name || 'the source'}` : ''}</p>
           <div className="nws-body">
             {paragraphs.map((p, i) => (
               <p key={i}>{p.split('\n').map((line, j) => <span key={j}>{j > 0 && <br />}{line}</span>)}</p>

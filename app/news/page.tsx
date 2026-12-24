@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import NewsNav from './NewsNav'
+import NewsImage from './NewsImage'
 import { NEWS_COLUMNS, NEWS_CSS, newsClient, newsDate, newsExcerpt, type NewsArticle } from '../lib/news'
 
 export const dynamic = 'force-dynamic'
@@ -40,6 +41,7 @@ export default async function NewsPage({ searchParams }: { searchParams: { cat?:
           <div className="nws-grid">
             {shown.map(a => (
               <Link key={a.id} href={`/news/${a.slug}`} className="nws-card">
+                <NewsImage src={a.image_url} kind={a.image_kind} source={a.source_name} />
                 <span className="nws-eyebrow">{a.category}{a.region ? ` · ${a.region}` : ''}</span>
                 <h2>{a.title}</h2>
                 <p>{newsExcerpt(a.body)}</p>

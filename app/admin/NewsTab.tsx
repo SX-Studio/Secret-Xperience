@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from 'react'
 type Article = {
   id: string; slug: string; title: string; body: string; category: string; region: string | null
   source_name: string | null; source_url: string; source_date: string | null
+  image_url: string | null; image_kind: 'photo' | 'logo' | null
   status: 'draft' | 'published' | 'archived'; published_at: string | null; created_at: string; updated_at: string
 }
 
@@ -31,7 +32,7 @@ export default function NewsTab() {
   const [articles, setArticles] = useState<Article[] | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null)
-  const [edit, setEdit] = useState<{ id: string; title: string; body: string; category: string; region: string } | null>(null)
+  const [edit, setEdit] = useState<{ id: string; title: string; body: string; category: string; region: string; image_url: string; image_kind: string } | null>(null)
 
   const load = useCallback(async () => {
     try {
@@ -79,6 +80,7 @@ export default function NewsTab() {
                     <input style={input} value={edit.category} maxLength={40} onChange={e => setEdit({ ...edit, category: e.target.value })} placeholder="Category" aria-label="Category" />
                     <input style={input} value={edit.region} maxLength={55} onChange={e => setEdit({ ...edit, region: e.target.value })} placeholder="Country / region" aria-label="Region" />
                   </div>
+                  <input style={input} value={edit.image_url} maxLength={2000} onChange={e => setEdit({ ...edit, image_url: e.target.value, image_kind: 'photo' })} placeholder="Image address (https://…) — photo or logo of the source" aria-label="Image address" />
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     <button disabled={busy === a.id} style={btn('primary')} onClick={async () => { if (await send('PATCH', edit, 'Changes saved.')) setEdit(null) }}>Save changes</button>
                     <button style={btn()} onClick={() => setEdit(null)}>Cancel</button>
@@ -86,6 +88,10 @@ export default function NewsTab() {
                 </div>
               ) : (
                 <div key={a.id} style={{ ...card, display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+                  {a.image_url
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    ? <img src={a.image_url} alt="" referrerPolicy="no-referrer" loading="lazy" style={{ width: 120, height: 76, borderRadius: 8, flexShrink: 0, objectFit: a.image_kind === 'logo' ? 'contain' : 'cover', background: a.image_kind === 'logo' ? '#f4f1ec' : '#141014', padding: a.image_kind === 'logo' ? 10 : 0, boxSizing: 'border-box' }} />
+                    : <div style={{ width: 120, height: 76, borderRadius: 8, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', border: '0.5px dashed rgba(226,83,107,0.45)', color: '#e2536b', font: '500 11px/1.3 var(--sans)' }}>No image</div>}
                   <div style={{ flex: '1 1 320px', minWidth: 0 }}>
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 6 }}>
                       <span style={{ font: '600 16px/1.3 var(--serif)', color: 'var(--t)' }}>{a.title}</span>
@@ -104,7 +110,7 @@ export default function NewsTab() {
                     {a.status === 'draft' && <button disabled={busy === a.id} style={btn('primary')} onClick={() => send('PATCH', { id: a.id, action: 'publish' }, `“${a.title}” is now live on /news.`)}><i className="ti ti-check" /> Publish</button>}
                     {a.status === 'published' && <button disabled={busy === a.id} style={btn()} onClick={() => send('PATCH', { id: a.id, action: 'unpublish' }, 'Taken off /news; it is a draft again.')}>Unpublish</button>}
                     {a.status === 'archived' && <button disabled={busy === a.id} style={btn()} onClick={() => send('PATCH', { id: a.id, action: 'restore' }, 'Moved back to drafts.')}>Back to drafts</button>}
-                    {a.status !== 'archived' && <button style={btn()} onClick={() => setEdit({ id: a.id, title: a.title, body: a.body, category: a.category, region: a.region || '' })}>Edit</button>}
+                    {a.status !== 'archived' && <button style={btn()} onClick={() => setEdit({ id: a.id, title: a.title, body: a.body, category: a.category, region: a.region || '', image_url: a.image_url || '', image_kind: a.image_kind || 'photo' })}>Edit</button>}
                     {a.status === 'draft' && <button disabled={busy === a.id} style={btn()} onClick={() => send('PATCH', { id: a.id, action: 'archive' }, 'Archived.')}>Archive</button>}
                     {a.status !== 'published' && <button disabled={busy === a.id} style={btn('danger')} onClick={() => { if (confirm(`Delete “${a.title}” for good?`)) send('DELETE', { id: a.id }, 'Deleted.') }}>Delete</button>}
                   </div>

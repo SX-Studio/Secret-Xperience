@@ -3,7 +3,7 @@
  *
  * GET                              → every article (drafts first), newest first
  * PATCH { id, action }             → publish | unpublish (back to draft) | archive | restore
- * PATCH { id, title, body, … }     → edit the text, category or region
+ * PATCH { id, title, body, … }     → edit the text, category, region or image
  * DELETE { id }                    → delete an article for good
  *
  * Drafts arrive from the owner's news finder through submit_news_draft();
@@ -52,6 +52,13 @@ export async function PATCH(request: Request) {
     if (body !== undefined) { if (!body) return bad('The text cannot be empty'); upd.body = body }
     if (category !== undefined) { if (!category) return bad('The category cannot be empty'); upd.category = category }
     if (region !== undefined) upd.region = region || null
+    const image = text(b.image_url, 2000)
+    if (image !== undefined) {
+      if (image && !/^https:\/\/[^\s]+$/i.test(image)) return bad('The image address must start with https://')
+      upd.image_url = image || null
+      // A hand-picked image is shown as a photo; the news finder sets 'logo' itself.
+      upd.image_kind = image ? (b.image_kind === 'logo' ? 'logo' : 'photo') : null
+    }
     if (Object.keys(upd).length === 1) return bad('nothing to change')
   }
 

@@ -11,6 +11,8 @@ create table if not exists public.news_articles (
   source_name text check (char_length(source_name) <= 120),
   source_url text not null unique check (source_url ~* '^https?://' and char_length(source_url) <= 2000),
   source_date date,
+  image_url text check (image_url ~* '^https://' and char_length(image_url) <= 2000),  -- the source's own photo or logo, hotlinked
+  image_kind text check (image_kind in ('photo','logo')),
   status text not null default 'draft' check (status in ('draft','published','archived')),
   published_at timestamptz,
   created_at timestamptz not null default now(),
@@ -42,7 +44,8 @@ revoke all on public.news_ingest_tokens from anon, authenticated;
 -- It can only add a draft or update one that is still a draft.
 create or replace function public.submit_news_draft(
   p_token text, p_title text, p_body text, p_category text, p_region text,
-  p_source_name text, p_source_url text, p_source_date date default null
+  p_source_name text, p_source_url text, p_source_date date default null,
+  p_image_url text default null, p_image_kind text default null
 ) returns jsonb
 language plpgsql security definer set search_path = ''
 as $$
@@ -50,6 +53,8 @@ declare
   v_id uuid := gen_random_uuid();
   v_slug text;
   v_row public.news_articles;
+  v_image text := case when p_image_url ~* '^https://' and char_length(p_image_url) <= 2000 then p_image_url end;
+  v_kind text := case when v_image is null then null when p_image_kind = 'logo' then 'logo' else 'photo' end;
 begin
   if p_token is null or not exists (
     select 1 from public.news_ingest_tokens
@@ -66,7 +71,9 @@ begin
   if found then
     update public.news_articles
        set title = btrim(p_title), body = btrim(p_body), category = p_category, region = nullif(btrim(p_region), ''),
-           source_name = nullif(btrim(p_source_name), ''), source_date = p_source_date, updated_at = now()
+           source_name = nullif(btrim(p_source_name), ''), source_date = p_source_date,
+           image_url = coalesce(v_image, image_url), image_kind = case when v_image is null then image_kind else v_kind end,
+           updated_at = now()
      where id = v_row.id;
     return jsonb_build_object('ok', true, 'id', v_row.id, 'updated', true);
   end if;
@@ -76,11 +83,11 @@ begin
               'aaaaaaceeeeiiiinooooouuuuyyaaaaaaceeeeiiiinooooouuuuy')), '[^a-z0-9]+', '-', 'g'), '-');
   v_slug := left(coalesce(nullif(v_slug, ''), 'nieuws'), 80) || '-' || left(v_id::text, 8);
 
-  insert into public.news_articles (id, slug, title, body, category, region, source_name, source_url, source_date)
+  insert into public.news_articles (id, slug, title, body, category, region, source_name, source_url, source_date, image_url, image_kind)
   values (v_id, v_slug, btrim(p_title), btrim(p_body), p_category, nullif(btrim(p_region), ''),
-          nullif(btrim(p_source_name), ''), p_source_url, p_source_date);
+          nullif(btrim(p_source_name), ''), p_source_url, p_source_date, v_image, v_kind);
   return jsonb_build_object('ok', true, 'id', v_id, 'updated', false);
 end;
 $$;
-revoke all on function public.submit_news_draft(text,text,text,text,text,text,text,date) from public;
-grant execute on function public.submit_news_draft(text,text,text,text,text,text,text,date) to anon, authenticated;
+revoke all on function public.submit_news_draft(text,text,text,text,text,text,text,date,text,text) from public;
+grant execute on function public.submit_news_draft(text,text,text,text,text,text,text,date,text,text) to anon, authenticated;

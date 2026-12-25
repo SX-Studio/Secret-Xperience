@@ -2,6 +2,8 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { CANONICAL_ORIGIN, SHOP_ORIGIN, isLegacyShopHost, isMirrorHost, isShopHost } from './app/lib/domains'
 
+// ⚠️ Every route here must also appear in `config.matcher` at the foot of this
+// file, or middleware never runs for it and the gate below is skipped.
 const PROTECTED_ROUTES = ['/dashboard', '/bookings', '/messages', '/profile', '/listings/create', '/verify', '/go-live']
 
 /** Storefront paths that map onto an existing marketplace route. */
@@ -173,10 +175,40 @@ export async function middleware(request: NextRequest) {
   return response
 }
 
-// Runs on every page request so the storefront can be routed and canonical
-// headers attached. Skips API routes, Next internals and any path with a file
-// extension (static assets) — none of those are indexable pages. The auth gate
-// inside the handler still narrows itself to PROTECTED_ROUTES.
+// This middleware bundles @supabase/ssr, which is ~174 kB of its ~205 kB — and an
+// Edge bundle cannot lazy-load, so every matched request pays for it on a cold
+// start whether or not it reads a session. The matcher therefore does the work
+// the handler cannot: it keeps middleware off requests that never needed it.
+//
+// Entry 1 covers EVERY page on the domains whose routing happens in here — the
+// .store storefront, the .shop legacy redirect, and the .nl mirror's canonical
+// headers. It is written as "not .eu" rather than by naming those three so that
+// it FAILS OPEN: if the host test ever stops matching, middleware still runs.
+// Failing open costs CPU. Failing closed would serve marketplace content on
+// secretxperience.store, which is the one thing that domain exists to prevent.
+//
+// Entries 2+ are the only paths on the canonical .eu marketplace that need it:
+// the ones redirected to the storefront, and the signed-in area. Home, search,
+// listings and public profiles — the bulk of traffic — now skip the bundle.
+//
+// ⚠️ The path entries below mirror PROTECTED_ROUTES and storeDestination(). Add a
+// route to either and you MUST add it here, or that page silently loses its
+// auth gate. Next requires a static literal here, so this cannot be derived.
+// `:path*` with no leading slash mirrors the handler's startsWith() exactly.
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|.*\\.).*)'],
+  matcher: [
+    {
+      source: '/((?!api|_next/static|_next/image|favicon.ico|.*\\.).*)',
+      missing: [{ type: 'host', value: '(www\\.)?secretxperience\\.eu' }],
+    },
+    '/shop:path*',
+    '/tokens',
+    '/dashboard:path*',
+    '/bookings:path*',
+    '/messages:path*',
+    '/profile:path*',
+    '/listings/create:path*',
+    '/verify:path*',
+    '/go-live:path*',
+  ],
 }

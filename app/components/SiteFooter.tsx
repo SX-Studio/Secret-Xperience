@@ -7,7 +7,7 @@ const COLS: { title: string; links: [string, string][] }[] = [
   { title: 'About', links: [['/about', 'Our story'], ['/how-it-works', 'How it works'], ['/trust-safety', 'Trust & safety'], ['/faq', 'FAQ'], ['/press', 'Press']] },
   { title: 'Browse', links: [
     ['/escorts', 'Escorts'], ['/private-reception', 'Private Reception'], ['/nightlife', 'Nightlife'], ['/venues', 'Venues'],
-    ['/swingers', 'Swinger & Parenclubs'], ['/fetish', 'Fetish & Domina'], ['/pride', 'Pride · LGBTQ+'], ['/events', 'Events'],
+    ['/swingers', 'Swinger & Parenclubs'], ['/fetish', 'Fetish & Domina'], ['/pride', 'Pride · LGBTQ+'], ['/events', 'Events'], ['/news', 'News'],
     ['/jobs', 'Jobs & Vacancies'], ['/creators', 'Creators'], ['/rentals', 'Rentals'], ['/livestreams', 'Live Shows'], ['/live', 'Live Cams'],
   ] },
   { title: 'Resources', links: [['/regulations', 'Regulation & Rights'], ['/medical', 'Medical Information'], ['/partners', 'Partners & Links'], ['/advertise', 'List a service'], ['/contact', 'Contact support'], ['/report', 'Report a listing']] },

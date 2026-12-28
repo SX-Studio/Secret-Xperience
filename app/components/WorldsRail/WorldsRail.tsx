@@ -2,8 +2,8 @@
 
 import './styles.css'
 
-// The twelve worlds as a compact rail: two rows that swipe sideways on a phone,
-// a 6×2 grid on wider screens. Uses the same branded photos as before
+// The thirteen worlds as a compact rail: two rows that swipe sideways on a phone,
+// a 7-column grid on wider screens. Uses the same branded photos as before
 // (/categories/<slug>.jpg — label and icon are baked into the image), shown
 // uncropped at their own 300:486 ratio.
 
@@ -20,21 +20,22 @@ const WORLDS: { label: string; slug: string; route: string; }[] = [
   { label: 'Live',              slug: 'live',       route: '/live' },
   { label: 'Jobs',              slug: 'jobs',       route: '/jobs' },
   { label: 'Videos',            slug: 'videos',     route: '/videos' },
+  { label: 'News',              slug: 'news',       route: '/news' },
 ]
 
 export default function WorldsRail() {
   return (
-    <section className="wr-section" data-screen-label="Twelve worlds">
+    <section className="wr-section" data-screen-label="Thirteen worlds">
       <div className="wr-inner">
         <header className="wr-head">
           <div>
-            <span className="wr-eyebrow">TWELVE WORLDS · ONE MEMBERSHIP</span>
+            <span className="wr-eyebrow">THIRTEEN WORLDS · ONE MEMBERSHIP</span>
             <h2 className="wr-title">Choose your <em>world</em></h2>
           </div>
           <span className="wr-hint" aria-hidden="true">SWIPE →</span>
         </header>
 
-        <nav className="wr-rail" aria-label="Twelve worlds">
+        <nav className="wr-rail" aria-label="Thirteen worlds">
           {WORLDS.map((w) => (
             <a key={w.route} href={w.route} className="wr-card" aria-label={w.label}>
               {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -1,0 +1,23 @@
+{
+  "id": "/controlekamer/scan",
+  "name": "SX Scan",
+  "short_name": "SX Scan",
+  "description": "Contact archive that reads screenshots on this device.",
+  "start_url": "/controlekamer/scan",
+  "scope": "/controlekamer/scan",
+  "display": "standalone",
+  "background_color": "#191930",
+  "theme_color": "#191930",
+  "lang": "nl",
+  "icons": [
+    { "src": "/sx-scan/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/sx-scan/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/sx-scan/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "/controlekamer/scan/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": { "files": [{ "name": "images", "accept": ["image/png", "image/jpeg", "image/webp"] }] }
+  }
+}

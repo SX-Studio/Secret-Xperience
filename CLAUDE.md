@@ -92,6 +92,12 @@ Crawled all 63 public routes at 1366px and 390px (script pattern: session scratc
 - ⚠️ Ingest tokens: only the SHA-256 hash is in `news_ingest_tokens`. Never put a token in this (public) repo. To rotate: delete the row, insert a new hash, give the owner the new token for the news finder's settings.
 - **Verified locally** (`next build` + `next start` against the live DB with a temporary published test row, removed afterwards; Playwright 1366px + 390px): list, article, 404 for an unknown slug, no overflow, no hydration errors, admin API 401 signed out. **Not verified:** the Admin → News tab in a signed-in admin session.
 
+## ⚡ 18+ Nieuwszoeker (demo) in the Controlekamer (2026-12-28)
+- `GET /controlekamer/nieuws` (`app/controlekamer/nieuws/route.ts`) serves the owner's news-finder page as raw HTML behind `controlRoomAccess()` (signed out → 401 notice), same pattern as SX Scan. Linked from the hub as "18+ Nieuwszoeker" in SX.eu — Admin. Dutch UI on purpose (owner supplied it in Dutch).
+- **Always the demo edition there** (archive samples, changes last one session, JSON export): the page forces demo when its path starts with `/controlekamer`, because the live finder is the owner's local program (see News section) and nothing here may call `/data`, `/edit` or `/scan` on this site. CSP: inline script/style only, no network.
+- Source is `nieuwszoeker/app.html`; `scripts/build-nieuwszoeker.mjs` (in npm `prebuild`) writes `app/controlekamer/nieuws/appHtml.ts`. ⚠️ Edit `app.html`, never `appHtml.ts`.
+- Fixes in this copy (2026-12-25): only http(s) source links are clickable, demo/live is decided by trying the API instead of the port, export includes checked items hidden by a filter.
+
 ## ⚡ SX Scan in the Controlekamer (2026-12-23)
 Owner's own tool: reads screenshots with on-device OCR (Tesseract, nl/fr/en) and files them as contact cards in an archive that is **encrypted with a passphrase and stored only in that browser (IndexedDB)**. Nothing about a contact is sent to the server or the database. Its UI is Dutch on purpose (the owner supplied it in Dutch) — the one exception to the English control-room rule.
 - **Route:** `GET /controlekamer/scan` (`app/controlekamer/scan/route.ts`) returns the whole page as raw HTML behind `controlRoomAccess()`; signed out → 401 notice with a sign-in link (`/login?next=/controlekamer/scan`). No layout, so no site overlays. On the `.nl` mirror it 307s to `.eu` — the archive is per origin, a second domain would start an empty one. Linked from the hub as "SX Scan" (`app/data/controlekamer.ts`).

@@ -1,0 +1,69 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>18+ Nieuwszoeker · Control Room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#102637;font:15px/1.5 system-ui,sans-serif}main,header>div{max-width:1020px;margin:auto;padding:24px}header{background:radial-gradient(ellipse at 98% 0,#14566a,transparent 65%),#0a1c2a;color:white}header>div{padding-block:26px 36px}b.logo{font:bold italic 25px Arial;color:#ff6699;letter-spacing:-2px;margin-right:10px}small,.tag{font-size:12px;letter-spacing:.5px;font-weight:650}header small{color:#8de1d4}h1{font:bold clamp(34px,6vw,60px) Georgia;letter-spacing:-1.6px;margin:17px 0 6px}h2{font: bold 22px/1.22 Georgia;margin:9px 0 14px}button,input,textarea,select{font:inherit;border:1px solid #d6dfe4;background:white;border-radius:9px;padding:10px 13px;color:inherit;max-width:100%}button,summary,a{cursor:pointer;font-weight:650}button:hover{border-color:#bf2364}button:disabled{opacity:.6;cursor:wait}.pink{background:#ff75a7;color:#151c30;border:none;padding:14px 21px}.on{background:#123a49;color:white;border-color:#123a49}.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spread{justify-content:space-between}article,details,dialog{background:white;padding:21px;border:1px solid #dfe6e9;border-radius:14px;margin:13px 0}article{border-left:4px solid #1e928d}a,.tag{color:#006960}a{text-underline-offset:3px}nav{margin:20px 0 12px}#q{flex:1;min-width:170px}.muted{color:#576c79;font-size:13px}.warn{color:#943353;background:#ffedf3;padding:10px 14px;border-radius:10px}dialog{margin:auto;width:min(550px,94vw);color:inherit}dialog::backdrop{background:#041824ad}label{display:block;margin:10px 0}label input:not([type=checkbox]),textarea{width:100%;margin-top:4px}p{margin:8px 0 14px}#status{color:#b9d1da;font-size:14px}#report{white-space:pre-line}#ready{margin:12px 0}#error{color:#b32650}textarea{min-height:110px}
+</style>
+<header><div><div class="row spread"><strong><b class="logo">SX</b> SecretXperience.eu</strong><small>ADULT LIFESTYLE NEWS</small></div>
+<div class="row spread"><h1>18+ Nieuwszoeker</h1><button id="refresh" class="pink">↻ Nu verversen</button></div><div id="status"></div></div></header>
+<main><div id="error" role="alert"></div><div id="notice"></div>
+<details><summary id="sources">Bronnen</summary><p id="report"></p><p>Zoek ook zelf in de nieuwsindex en controleer het originele bericht.</p><div class="row" id="links"></div></details>
+<nav id="tabs"></nav><div class="row"><input id="q" placeholder="Zoek titel, bron of land…" aria-label="Zoek"><select id="category" aria-label="Rubriek"></select><select id="country" aria-label="Zoekregio"></select></div>
+<div id="ready"></div><section id="items"></section></main>
+<dialog id="edit"><form id="form"><small id="original"></small><p><a id="url" target="_blank" rel="noopener noreferrer">Lees de bron ↗</a></p>
+<label>Eigen kop<input id="headline" maxlength="240"></label><label>Eigen nieuwsbericht<textarea id="note" maxlength="4000"></textarea></label>
+<div class="row"><select id="cat" aria-label="Rubriek"></select><input id="area" maxlength="55" placeholder="Land / regio" required></div>
+<p class="warn" id="guide"></p><label><input id="checked" type="checkbox"> Ik heb de bron, feiten, datum en context gecontroleerd.</label>
+<div class="row"><button class="on">Bewaar in selectie</button><button type="button" id="cancel">Annuleer</button></div></form></dialog>
+<script>
+const $=s=>document.getElementById(s), params=new URLSearchParams(location.search);
+// In de Control Room draait geen zoekprogramma: daar is dit altijd de voorbeeldeditie.
+let demo=location.protocol==='file:'||params.has('demo')||location.pathname.startsWith('/controlekamer');
+const sample={"items": [{"id": "4c3a415252b2292f0b2f5720", "title": "ECDC belicht verschillen in de hiv-epidemie binnen Europa", "url": "https://www.ecdc.europa.eu/en/news-events/one-region-three-hiv-epidemics-why-european-region-needs-more-one-response", "source": "www.ecdc.europa.eu", "date": "2026-11-30", "area": "Europa", "cat": "Gezondheid", "status": "Inbox", "note": "", "headline": "", "checked": false}, {"id": "6910224ff161c3d5be6aec9a", "title": "Europese Commissie deelt voorlopige bevindingen over leeftijdscontrole bij vier platforms", "url": "https://digital-strategy.ec.europa.eu/nl/news/commission-preliminarily-finds-pornhub-stripchat-xnxx-and-xvideos-breach-digital-services-act", "source": "Europese Commissie", "date": "2026-03-26", "area": "EU", "cat": "Wetgeving", "status": "Inbox", "note": "", "headline": "", "checked": false}, {"id": "d175e262e0ea86575d889e1e", "title": "ORION meldt onderscheiding op eroFame in Hannover", "url": "https://www.ean-online.com/company-news/orion-wholesale-receives-an-award-at-the-erofame-2024/", "source": "EAN Online", "date": "2024-10-07", "area": "Duitsland", "cat": "Awards", "status": "Inbox", "note": "", "headline": "", "checked": false}], "extra": {"id": "7fce93befe17eccd5755b1bf", "title": "Wereldaidsdag 2026", "url": "https://www.ecdc.europa.eu/en/news-events/world-aids-day-2026", "source": "www.ecdc.europa.eu", "date": "2026-11-30", "area": "Europa", "cat": "Gezondheid", "status": "Inbox", "note": "", "headline": "", "checked": false}};
+const categories=['Wetgeving','Documenten','Gezondheid','Bedrijven','Awards','Producten','Lifestyle'];
+let data=sample,tab='Inbox',current;
+const safeUrl=u=>{try{let p=new URL(u);return p.protocol==='http:'||p.protocol==='https:'?p.href:'#'}catch{return '#'}};
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function opts(id,list){let old=$(id).value;$(id).replaceChildren(...list.map(x=>new Option(x,x)));if(list.includes(old))$(id).value=old}
+opts('category',['Alle rubrieken',...categories]);opts('cat',categories);
+$('links').innerHTML=['sekswerk wetgeving België','site:eur-lex.europa.eu age verification','Europe adult industry awards','Europe sextech launch','OnlyFans acquisition partnership','site:ema.europa.eu sexual health'].map(x=>'<a target="_blank" rel="noreferrer" href="https://www.google.com/search?tbm=nws&amp;q='+encodeURIComponent(x)+'">'+x+' ↗</a>').join(' · ');
+function btn(title,fn,cl=''){let b=document.createElement('button');b.textContent=title;b.onclick=fn;b.className=cl;return b}
+function draw(){
+ const all=data.items;
+ $('status').textContent=demo?'Voorbeeldeditie met archiefberichten · wijzigingen gelden voor deze sessie':(data.busy?'Bezig met ophalen…':'Laatste zoekronde '+(data.last||'nog niet uitgevoerd'))+' · Dagelijks 07.00 uur ('+data.zone+')';
+ $('refresh').disabled=data.busy||false;
+ $('refresh').textContent=demo?'↻ Oefen met verversen':data.busy?'Zoeken…':'↻ Nu verversen';
+ $('notice').textContent=demo?'Demo · Voor live nieuws start je het programma uit het zipbestand.':'';
+ $('sources').textContent=demo?'Bekijk bronnen en zoeklinks':'Bronnen en zoeklinks · '+(data.web?'Webzoeken ingesteld':'Alleen feeds')+' · '+data.report.filter(x=>x.includes('fout')).length+' fouten';
+ $('report').textContent=demo?'Archiefvoorbeelden uit openbare bronnen.':data.report.join('\n')+'\nFeeds doorzoeken de laatste 30 dagen. '+(data.web?'Webresultaten beslaan ongeveer een week.':'Voor automatische webzoekopdrachten is een Brave API-sleutel nodig.');
+ opts('country',['Alle regio’s',...new Set(all.map(x=>x.area))]);
+ $('tabs').replaceChildren(...['Inbox','Selectie','Archief'].map(t=>btn(t+'  '+all.filter(x=>x.status===t).length,()=>{tab=t;$('q').value='';$('country').selectedIndex=$('category').selectedIndex=0;draw()},tab===t?'on':'')));
+ let rows=all.filter(x=>x.status===tab&&(!$('category').selectedIndex||x.cat===$('category').value)&&(!$('country').selectedIndex||x.area===$('country').value)&&[x.title,x.headline,x.area,x.source,x.note].join(' ').toLowerCase().includes($('q').value.toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date));
+ let ready=all.filter(x=>x.status==='Selectie'&&x.checked&&x.note.trim()&&x.headline.trim()),hidden=ready.filter(x=>!rows.includes(x)).length;
+ $('ready').replaceChildren();
+ if(tab==='Selectie'){$('ready').textContent='De export bevat alle gecontroleerde stukken met eigen kop en tekst'+(hidden?', ook '+hidden+' die je filter nu verbergt. ':'. ');if(ready.length)$('ready').append(btn('Exporteer '+ready.length+' als JSON',()=>download(ready)))}
+ $('items').replaceChildren();
+ if(!rows.length)$('items').textContent='Geen berichten in deze weergave.';
+ for(let x of rows){
+ let a=document.createElement('article');
+ a.innerHTML='<div class="row spread"><span class="tag">'+esc(x.cat.toUpperCase())+'  /  '+esc(x.area)+'</span><span class="muted">'+esc(x.source)+' · '+esc(x.date||'Datum onbekend')+'</span></div><h2>'+esc(x.headline||x.title)+'</h2>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'<div class="row spread"><a target="_blank" rel="noreferrer" href="'+esc(safeUrl(x.url))+'">Bron bekijken ↗</a><div class="row"></div></div>';
+ let actions=a.lastChild.lastChild;
+ if(tab==='Selectie')actions.append(ready.includes(x)?'✓ Gereed':'Concept');
+ actions.append(btn(tab==='Archief'?'Herstel':'Archiveer',()=>save({...x,status:tab==='Archief'?'Inbox':'Archief'})));
+ if(tab!=='Archief')actions.append(btn(tab==='Inbox'?'Selecteer':'Bewerk',()=>openEdit(x),'on'));
+ $('items').append(a)
+ }}
+function openEdit(x){current=x;$('original').textContent=x.title;$('url').href=safeUrl(x.url);for(let k of ['headline','note','area','cat'])$(k).value=x[k];$('checked').checked=x.checked;guide();$('edit').showModal()}
+function guide(){$('guide').textContent=({Wetgeving:'Controleer het land, het wetsstadium en de ingangsdatum bij de overheid.',Gezondheid:'Controleer studie, toelating en risico’s. Vermijd beloften over een wondermiddel.',Producten:'Controleer veiligheidsclaims en benoem commerciële belangen.',Documenten:'Controleer de uitgever, versie en geldigheid.'})[$('cat').value]||'Controleer de originele aankondiging, betrokken partijen en datum.'}
+$('cat').onchange=guide;$('cancel').onclick=()=>$('edit').close();
+$('form').oninput=e=>{if(e.target.id!=='checked')$('checked').checked=false};
+$('form').onsubmit=async e=>{e.preventDefault();let x={...current,status:'Selectie',checked:$('checked').checked};for(let k of ['headline','note','area','cat'])x[k]=$(k).value.trim();if(await save(x))$('edit').close()};
+function download(rows){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rows.map(x=>({title:x.headline,body:x.note,category:x.cat,region:x.area,source:x.source,url:x.url,sourceDate:x.date,status:'draft',demo})),null,2)],{type:'application/json'}));a.download='sx-concepten.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function api(path,x){let r=await fetch('/'+path,x?{method:'POST',headers:{'X-SX':'1'},body:JSON.stringify(x)}:{});if(!r.ok)throw Error();return r.json()}
+async function save(x){try{if(!demo)await api('edit',x);Object.assign(data.items.find(y=>y.id===x.id),x);draw();return true}catch{alert('Opslaan mislukt. Controleer of het programma draait.')}}
+let timer;
+let connected=false;
+async function load(){clearTimeout(timer);try{data=await api('data');connected=true;draw();$('error').textContent=''}catch{if(!connected){demo=true;data=sample;draw();return}$('error').textContent='Geen verbinding met de lokale nieuwszoeker.'}timer=setTimeout(load,data.busy?2000:45000)}
+$('refresh').onclick=async()=>{if(demo){if(sample.extra){data.items.unshift(sample.extra);sample.extra=null;tab='Inbox';draw();$('notice').textContent='Demo · Eén archiefbericht toegevoegd.'}else $('notice').textContent='Demo · Geen nieuwe berichten. Dubbele berichten worden overgeslagen.';return}
+try{$('refresh').disabled=true;await api('scan',{});load()}catch{$('error').textContent='Verversen mislukt.';$('refresh').disabled=false}};
+for(let id of ['q','country','category'])$(id).oninput=draw;
+demo?draw():load()
+</script></html>

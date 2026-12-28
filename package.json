@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/build-sx-scan.mjs",
+    "prebuild": "node scripts/build-sx-scan.mjs && node scripts/build-nieuwszoeker.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

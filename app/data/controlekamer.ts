@@ -36,6 +36,7 @@ export const CK_GROUPS: CkGroup[] = [
     links: [
       { name: 'Admin dashboard', href: '/admin', desc: 'Listings · Users · Bookings · Payouts' },
       { name: 'SX Scan', href: '/controlekamer/scan', desc: 'Screenshots → contact archive, kept on this device' },
+      { name: '18+ Nieuwszoeker', href: '/controlekamer/nieuws', desc: 'Adult-lifestyle news: select, check and export drafts (demo)' },
       { name: 'Verification', href: '/admin?tab=Verification', desc: 'ID checks & advertiser approval' },
       { name: 'Reports', href: '/admin?tab=Reports', desc: 'Abuse reports to triage' },
       { name: 'Shop & brands', href: '/admin?tab=Shop', desc: 'Storefront items, brands, affiliate clicks' },

@@ -1,0 +1,74 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import Link from 'next/link'
+import { FEATURED_VENUES } from '../data/featuredVenues'
+
+// Premium banner for a featured venue (app/data/featuredVenues.ts). Opens the
+// venue's own page at /venues/<slug>. Typographic on purpose: it needs no photo,
+// and shows the venue's first photo only once one has been supplied.
+export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?: string; portalTo?: string; compact?: boolean }) {
+  const v = slug ? FEATURED_VENUES.find(x => x.slug === slug) : FEATURED_VENUES[0]
+  const [mountEl, setMountEl] = useState<HTMLElement | null>(null)
+
+  useEffect(() => {
+    if (portalTo) setMountEl(document.getElementById(portalTo))
+  }, [portalTo])
+
+  if (!v) return null
+  const [first, ...tail] = v.name.split(' ')
+  const photo = v.photos[0]?.src
+  const today = v.themeDays.find(t => t.day === ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date().getDay()])
+
+  const banner = (
+    <>
+      <style dangerouslySetInnerHTML={{ __html: `
+        .fvb{position:relative;display:grid;grid-template-columns:minmax(150px,30%) 1fr;overflow:hidden;border-radius:18px;text-decoration:none;color:#f4ecdc;
+          background:#0b0906;border:1px solid rgba(214,168,78,.55);box-shadow:0 14px 44px rgba(0,0,0,.5),inset 0 0 0 1px rgba(214,168,78,.12);
+          margin:${compact ? '0 0 1.25rem' : '1.25rem 0 1.5rem'};min-height:${compact ? 150 : 190}px;transition:border-color .2s,transform .2s,box-shadow .2s}
+        .fvb:hover{border-color:#e8c97a;transform:translateY(-2px);box-shadow:0 20px 54px rgba(0,0,0,.6),0 0 0 1px rgba(232,201,122,.25)}
+        .fvb:focus-visible{outline:2px solid #e8c97a;outline-offset:3px}
+        .fvb-art{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+          background:radial-gradient(circle at 30% 25%,rgba(214,168,78,.34),transparent 60%),radial-gradient(circle at 80% 90%,rgba(120,40,90,.45),transparent 62%),#120d08}
+        .fvb-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+        .fvb-mono{position:relative;font:italic 500 clamp(40px,7vw,70px)/1 'Cormorant Garamond',serif;color:#e0b25a;text-shadow:0 4px 26px rgba(214,168,78,.45);letter-spacing:.01em;white-space:nowrap}
+        .fvb-mono small{display:block;font:600 10px/1 Poppins,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#f4ecdc;opacity:.85;margin-bottom:8px;font-style:normal;text-align:center}
+        .fvb-shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,236,190,.16) 50%,transparent 65%);transform:translateX(-120%);animation:fvbShine 5.5s ease-in-out infinite}
+        @keyframes fvbShine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+        .fvb-body{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:${compact ? '1.1rem 1.4rem' : '1.5rem 1.8rem'};min-width:0}
+        .fvb-eyebrow{font:700 10px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e0b25a}
+        .fvb-name{font:400 ${compact ? 'clamp(22px,3vw,28px)' : 'clamp(26px,3.6vw,36px)'}/1.08 'Cormorant Garamond',serif;color:#fff}
+        .fvb-tag{font:italic 400 15px/1.35 'Cormorant Garamond',serif;color:rgba(244,236,220,.78)}
+        .fvb-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font:400 12.5px/1.4 Poppins,sans-serif;color:rgba(244,236,220,.72)}
+        .fvb-meta i{color:#e0b25a;margin-right:4px}
+        .fvb-cta{align-self:flex-start;margin-top:4px;padding:9px 18px;border-radius:999px;background:linear-gradient(90deg,#c99a3f,#e8c97a);color:#1a1206;font:700 12.5px/1 Poppins,sans-serif;letter-spacing:.03em}
+        @media(max-width:560px){.fvb{grid-template-columns:1fr}.fvb-art{min-height:120px}.fvb-body{padding:1.1rem 1.2rem 1.3rem}}
+        @media(prefers-reduced-motion:reduce){.fvb,.fvb-shine{animation:none;transition:none}.fvb:hover{transform:none}}
+      ` }} />
+      <Link href={`/venues/${v.slug}`} className="fvb" aria-label={`${v.name} — featured venue in ${v.city}`}>
+        <div className="fvb-art">
+          {photo
+            // eslint-disable-next-line @next/next/no-img-element
+            ? <img src={photo} alt="" loading="lazy" />
+            : <span className="fvb-mono" translate="no">{tail.length > 0 && <small>{first}</small>}{tail.length ? tail.join(' ') : first}</span>}
+          <span className="fvb-shine" aria-hidden="true" />
+        </div>
+        <div className="fvb-body">
+          <span className="fvb-eyebrow">✦ Featured venue · 18+</span>
+          <span className="fvb-name" translate="no">{v.name}</span>
+          <span className="fvb-tag">{v.tagline}</span>
+          <span className="fvb-meta">
+            <span><i className="ti ti-map-pin" aria-hidden="true" />{v.city}, {v.country}</span>
+            <span><i className="ti ti-clock" aria-hidden="true" />Daily from 11:00</span>
+            {today && <span><i className="ti ti-sparkles" aria-hidden="true" />Today: {today.title}</span>}
+          </span>
+          <span className="fvb-cta">Discover the club →</span>
+        </div>
+      </Link>
+    </>
+  )
+
+  if (portalTo) return mountEl ? createPortal(banner, mountEl) : null
+  return banner
+}

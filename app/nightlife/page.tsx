@@ -4,6 +4,7 @@ import NightlifeGrid from './NightlifeGrid'
 import BelgiumVenues, { type AgendaEvent } from './BelgiumVenues'
 import BelgiumGuide from './BelgiumGuide'
 import PremiumBanner from '../components/PremiumBanner/PremiumBanner'
+import FeaturedVenueBanner from '../components/FeaturedVenueBanner'
 
 /* ─── Types ─────────────────────────────────────────────── */
 
@@ -642,6 +643,7 @@ export default async function NightlifePage() {
 
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '2.5rem 1.5rem 0' }}>
         <PremiumBanner placement="section" category="nightlife" />
+        <FeaturedVenueBanner compact />
       </div>
       <BelgiumVenues events={events} />
       <BelgiumGuide />

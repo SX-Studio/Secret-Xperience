@@ -52,6 +52,12 @@ Live at **secretxperience.eu** (and www.secretxperience.eu). Owner email: heyoka
 - **Undo:** `listings_cover_backup_20261201` (id, images, image_focus as of before; RLS on, no anon/auth access) → `update listings l set images=b.images, image_focus=b.image_focus from listings_cover_backup_20261201 b where b.id=l.id;`
 - Method note: the container cannot reach Supabase REST or most sites; the scores went to the DB by publishing `public/covers-scores.json` and reading it with `net.http_get` (pg_net), then the file was removed. Scripts were in the session scratchpad (not in repo); new ads are NOT auto-scored.
 
+## ⚡ Featured venues: banner + own page (2027-01-01)
+- `app/data/featuredVenues.ts` holds featured venues (first: **Saunaclub Le Grand**, Zundert NL). Each gets a gold banner (`app/components/FeaturedVenueBanner.tsx`) on the homepage (`#featuredVenueMount`, right under the homepage premium mount), on `/nightlife` and on `/venues`, and a page at `/venues/<slug>` (`app/venues/[slug]/page.tsx`: about, address, hours, theme days, social links, official website, LocalBusiness JSON-LD; in the sitemap).
+- Details are the venue's own published business details (its website + social bios, read 2027-01-01). Business details only — no person's name, also not when the press names one.
+- ⚠️ **No photos, logo or videos of the venue are in the repo.** The banner is typographic and the page links to the venue's channels. Add media only once the venue supplied the files or agreed: photos in `/public/ads/featured/<slug>/` + `photos[]`, public post URLs in `videos[]`; both sections render by themselves.
+- The Prime Video link points at primevideo.com, not the series page (exact URL not known). Friday/Saturday theme days have a title only: their text was cut off in the owner's screenshots.
+
 ## ⚡ Belgian nightlife directory on /nightlife (2026-11-25)
 - `app/nightlife/BelgiumVenues.tsx` (client) renders right under the hero: agenda of the next 14 days, type chips (Private bars & clubs / Swingers / Saunas & massage / Strip / Fetish), city chips, photo cards. Data: `app/data/beNightlife.ts` = Belgian entries of `app/data/venues.ts` (photos in `/public/ads/venues`) + `EXTRA` venues researched 2026-11-25 from public sources (`source` field per venue; no photos yet → gradient placeholder).
 - Agenda = each venue's `nights` (weekly schedule) + future rows of the `events` table (`active`, `country_code='BE'`), read server-side in `app/nightlife/page.tsx`. Add one-off events via Admin → Events.

@@ -5,6 +5,7 @@ import SliderAds from './components/SliderAds/SliderAds'
 import CategoryRails from './components/CategoryRails/CategoryRails'
 import StoutrKeys from './components/StoutrKeys/StoutrKeys'
 import PremiumBanner from './components/PremiumBanner/PremiumBanner'
+import FeaturedVenueBanner from './components/FeaturedVenueBanner'
 import JoyBanner from './components/JoyBanner/JoyBanner'
 import LiveBanner from './components/LiveBanner/LiveBanner'
 import WorldsRail from './components/WorldsRail/WorldsRail'
@@ -3134,6 +3135,9 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       <!-- Homepage Premium banner mount point -->
       <div id="homepagePremiumMount"></div>
 
+      <!-- Featured venue banner mount point (FeaturedVenueBanner) -->
+      <div id="featuredVenueMount"></div>
+
       <!-- Enjoy with Joy featured-advertiser banner mount point -->
       <div id="joyBannerMount"></div>
 
@@ -4147,6 +4151,8 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       <UpcomingEventBanner />
       {/* Homepage Premium banner — portal into #homepagePremiumMount, renders only when sold */}
       <PremiumBanner placement="homepage" portalTo="homepagePremiumMount" />
+      {/* Featured venue (app/data/featuredVenues.ts) — portal into #featuredVenueMount, opens /venues/<slug> */}
+      <FeaturedVenueBanner portalTo="featuredVenueMount" />
       {/* Enjoy with Joy featured-advertiser banner — portal into #joyBannerMount; double-click opens full profile, links to enjoywithjoy.be */}
       <JoyBanner portalTo="joyBannerMount" />
       {/* GSAP slider ads — rendered as React portal anchored after #featuredBanner */}

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import VenuesShowcase from '../components/VenuesShowcase'
+import FeaturedVenueBanner from '../components/FeaturedVenueBanner'
 import { venues } from '../data/venues'
 
 export default function VenuesPage() {
@@ -38,6 +39,7 @@ export default function VenuesPage() {
 
       {/* DIRECTORY */}
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '2.5rem 1.5rem 5rem' }}>
+        <FeaturedVenueBanner compact />
         <VenuesShowcase variant="full" />
         <p style={{ marginTop: '3rem', fontSize: '11.5px', color: 'rgba(236,232,225,0.35)', textAlign: 'center', lineHeight: 1.6 }}>
           Listings are provided for information. SecretXperience is not affiliated with these venues; visit each website for current details, hours and pricing.

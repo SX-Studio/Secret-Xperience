@@ -82,9 +82,16 @@ export const FEATURED_VENUES: FeaturedVenue[] = [
     ],
     media: [
       { label: 'Prime Video', text: '“Seks, Zweet en Tranen” — documentary series about entrepreneurs in the Dutch adult industry (2026, 16+).', href: 'https://www.primevideo.com/', icon: 'ti-device-tv' },
+      { label: 'Promo video', text: 'Watch the club’s own promo video on its website.', href: 'https://saunaclublegrand.nl', icon: 'ti-movie' },
       { label: 'Webshop', text: 'Gift vouchers and bathrobes for your visit.', href: 'https://saunaclublegrand.nl', icon: 'ti-shopping-bag' },
     ],
-    photos: [],
+    photos: [
+      { src: '/ads/featured/saunaclub-le-grand/bar.webp', alt: 'The bar at Saunaclub Le Grand' },
+      { src: '/ads/featured/saunaclub-le-grand/pool.webp', alt: 'Outdoor swimming pool' },
+      { src: '/ads/featured/saunaclub-le-grand/jacuzzi.webp', alt: 'Outdoor jacuzzis' },
+      { src: '/ads/featured/saunaclub-le-grand/sauna.webp', alt: 'Sauna' },
+      { src: '/ads/featured/saunaclub-le-grand/room.webp', alt: 'Private room' },
+    ],
     videos: [],
     reel: 'https://www.instagram.com/reel/DhVebADzIig/',
     source: "Venue's own website and social channels, read 2027-01-01",

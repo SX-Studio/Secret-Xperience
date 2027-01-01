@@ -23,8 +23,8 @@ export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?
 
   const reel = v.reel
   const renderArt = (children: React.ReactNode) => reel
-    ? <a href={reel} target="_blank" rel="noopener noreferrer nofollow sponsored" className="fvb-art fvb-reel" aria-label={`Watch the ${v.name} reel on Instagram (opens in a new tab)`}>{children}</a>
-    : <Link href={`/venues/${v.slug}`} className="fvb-art" tabIndex={-1} aria-hidden="true">{children}</Link>
+    ? <a href={reel} target="_blank" rel="noopener noreferrer nofollow sponsored" className={`fvb-art fvb-reel${photo ? ' has-photo' : ''}`} aria-label={`Watch the ${v.name} reel on Instagram (opens in a new tab)`}>{children}</a>
+    : <Link href={`/venues/${v.slug}`} className={`fvb-art${photo ? ' has-photo' : ''}`} tabIndex={-1} aria-hidden="true">{children}</Link>
 
   const banner = (
     <>
@@ -41,6 +41,9 @@ export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?
         .fvb-art{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
           background:radial-gradient(circle at 30% 25%,rgba(214,168,78,.34),transparent 60%),radial-gradient(circle at 80% 90%,rgba(120,40,90,.45),transparent 62%),#120d08}
         .fvb-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+        .fvb-art.has-photo{justify-content:flex-end;padding-bottom:14px}
+        .fvb-art.has-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(8,6,4,.7))}
+        .fvb-art.has-photo .fvb-play{z-index:1}
         .fvb-mono{position:relative;font:italic 500 clamp(40px,7vw,70px)/1 'Cormorant Garamond',serif;color:#e0b25a;text-shadow:0 4px 26px rgba(214,168,78,.45);letter-spacing:.01em;white-space:nowrap}
         .fvb-mono small{display:block;font:600 10px/1 Poppins,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#f4ecdc;opacity:.85;margin-bottom:8px;font-style:normal;text-align:center}
         .fvb-shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,236,190,.16) 50%,transparent 65%);transform:translateX(-120%);animation:fvbShine 5.5s ease-in-out infinite}
@@ -52,7 +55,7 @@ export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?
         .fvb-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font:400 12.5px/1.4 Poppins,sans-serif;color:rgba(244,236,220,.72)}
         .fvb-meta i{color:#e0b25a;margin-right:4px}
         .fvb-cta{align-self:flex-start;margin-top:4px;padding:9px 18px;border-radius:999px;background:linear-gradient(90deg,#c99a3f,#e8c97a);color:#1a1206;font:700 12.5px/1 Poppins,sans-serif;letter-spacing:.03em}
-        @media(max-width:560px){.fvb{grid-template-columns:1fr}.fvb-art{min-height:150px;padding:18px 0}.fvb-body{padding:1.1rem 1.2rem 1.3rem}}
+        @media(max-width:560px){.fvb{grid-template-columns:1fr}.fvb-art{min-height:190px;padding:18px 0}.fvb-body{padding:1.1rem 1.2rem 1.3rem}}
         @media(prefers-reduced-motion:reduce){.fvb,.fvb-shine{animation:none;transition:none}.fvb:hover{transform:none}}
       ` }} />
       <div className="fvb">

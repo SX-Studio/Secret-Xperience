@@ -125,6 +125,16 @@ export default function FeaturedVenuePage({ params }: { params: { slug: string }
       </header>
 
       <main className="fv-wrap">
+        {v.promoVideo && (
+          <section className="fv-card" aria-labelledby="fv-video">
+            <h2 className="fv-h2" id="fv-video"><i className="ti ti-movie" aria-hidden="true" /> Promo video</h2>
+            <video className="fv-video" controls playsInline preload="none" poster={v.promoVideo.poster} aria-label={`${v.name} promo video`}>
+              <source src={v.promoVideo.src} type="video/mp4" />
+            </video>
+            <p className="fv-note" style={{ marginTop: 10 }}>The club&rsquo;s own promo video, from {v.website.replace('https://', '')}.</p>
+          </section>
+        )}
+
         <section className="fv-card" aria-labelledby="fv-about">
           <h2 className="fv-h2" id="fv-about"><i className="ti ti-building-pavilion" aria-hidden="true" /> About the club</h2>
           {v.intro.map(p => <p className="fv-p" key={p}>{p}</p>)}
@@ -142,16 +152,6 @@ export default function FeaturedVenuePage({ params }: { params: { slug: string }
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {v.photos.map(p => <img key={p.src} src={p.src} alt={p.alt} loading="lazy" />)}
             </div>
-          </section>
-        )}
-
-        {v.promoVideo && (
-          <section className="fv-card" aria-labelledby="fv-video">
-            <h2 className="fv-h2" id="fv-video"><i className="ti ti-movie" aria-hidden="true" /> Promo video</h2>
-            <video className="fv-video" controls playsInline preload="none" poster={v.promoVideo.poster} aria-label={`${v.name} promo video`}>
-              <source src={v.promoVideo.src} type="video/mp4" />
-            </video>
-            <p className="fv-note" style={{ marginTop: 10 }}>The club&rsquo;s own promo video, from {v.website.replace('https://', '')}.</p>
           </section>
         )}
 

@@ -26,6 +26,8 @@ export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?
     ? <a href={reel} target="_blank" rel="noopener noreferrer nofollow sponsored" className={`fvb-art fvb-reel${photo ? ' has-photo' : ''}`} aria-label={`Watch the ${v.name} reel on Instagram (opens in a new tab)`}>{children}</a>
     : <Link href={`/venues/${v.slug}`} className={`fvb-art${photo ? ' has-photo' : ''}`} tabIndex={-1} aria-hidden="true">{children}</Link>
 
+  const video = v.promoVideo
+
   const banner = (
     <>
       <style dangerouslySetInnerHTML={{ __html: `
@@ -44,6 +46,10 @@ export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?
         .fvb-art.has-photo{justify-content:flex-end;padding-bottom:14px}
         .fvb-art.has-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(8,6,4,.7))}
         .fvb-art.has-photo .fvb-play{z-index:1}
+        .fvb-vid{padding:0!important;background:#000}
+        .fvb-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+        .fvb-reel2{position:absolute;right:14px;bottom:14px;text-decoration:none;z-index:2}
+        .fvb-reel2:hover{background:#e8c97a;color:#1a1206}.fvb-reel2:hover i{color:#1a1206}
         .fvb-mono{position:relative;font:italic 500 clamp(40px,7vw,70px)/1 'Cormorant Garamond',serif;color:#e0b25a;text-shadow:0 4px 26px rgba(214,168,78,.45);letter-spacing:.01em;white-space:nowrap}
         .fvb-mono small{display:block;font:600 10px/1 Poppins,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#f4ecdc;opacity:.85;margin-bottom:8px;font-style:normal;text-align:center}
         .fvb-shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,236,190,.16) 50%,transparent 65%);transform:translateX(-120%);animation:fvbShine 5.5s ease-in-out infinite}
@@ -55,10 +61,17 @@ export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?
         .fvb-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font:400 12.5px/1.4 Poppins,sans-serif;color:rgba(244,236,220,.72)}
         .fvb-meta i{color:#e0b25a;margin-right:4px}
         .fvb-cta{align-self:flex-start;margin-top:4px;padding:9px 18px;border-radius:999px;background:linear-gradient(90deg,#c99a3f,#e8c97a);color:#1a1206;font:700 12.5px/1 Poppins,sans-serif;letter-spacing:.03em}
-        @media(max-width:560px){.fvb{grid-template-columns:1fr}.fvb-art{min-height:190px;padding:18px 0}.fvb-body{padding:1.1rem 1.2rem 1.3rem}}
+        @media(max-width:560px){.fvb{grid-template-columns:1fr}.fvb-art{min-height:190px;padding:18px 0}.fvb-vid{min-height:0;aspect-ratio:16/9}.fvb-body{padding:1.1rem 1.2rem 1.3rem}}
         @media(prefers-reduced-motion:reduce){.fvb,.fvb-shine{animation:none;transition:none}.fvb:hover{transform:none}}
       ` }} />
       <div className="fvb">
+        {video ? (
+          <div className="fvb-art fvb-vid">
+            <video controls playsInline preload="none" poster={video.poster} aria-label={`${v.name} promo video`}>
+              <source src={video.src} type="video/mp4" />
+            </video>
+          </div>
+        ) : (<>
         {renderArt(<>
           {photo
             // eslint-disable-next-line @next/next/no-img-element
@@ -66,6 +79,7 @@ export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?
             : <span className="fvb-mono" translate="no">{tail.length > 0 && <small>{first}</small>}{tail.length ? tail.join(' ') : first}</span>}
           <span className="fvb-shine" aria-hidden="true" />
           {v.reel && <span className="fvb-play"><i className="ti ti-player-play-filled" aria-hidden="true" /> Watch the reel <i className="ti ti-brand-instagram" aria-hidden="true" /></span>}
+        </>)}
         </>)}
         <Link href={`/venues/${v.slug}`} className="fvb-body" aria-label={`${v.name} — featured venue in ${v.city}`}>
           <span className="fvb-eyebrow">✦ Featured venue · 18+</span>
@@ -78,6 +92,7 @@ export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?
           </span>
           <span className="fvb-cta">Discover the club →</span>
         </Link>
+        {video && v.reel && <a href={v.reel} target="_blank" rel="noopener noreferrer nofollow sponsored" className="fvb-play fvb-reel2" aria-label={`Watch the ${v.name} reel on Instagram (opens in a new tab)`}><i className="ti ti-brand-instagram" aria-hidden="true" /> Reel</a>}
       </div>
     </>
   )

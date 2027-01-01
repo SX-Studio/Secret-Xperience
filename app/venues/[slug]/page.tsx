@@ -72,6 +72,7 @@ const CSS = `
 .fv-link b{display:block;font:600 14px/1.3 Poppins,sans-serif;color:#fff}
 .fv-link span{font-size:12.5px;line-height:1.5;color:rgba(236,232,225,.62)}
 .fv-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.fv-video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:#000;object-fit:cover}
 .fv-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
 .fv-final{text-align:center;padding:2.2rem 1.5rem;border-radius:18px;border:1px solid rgba(214,168,78,.45);background:radial-gradient(ellipse at 50% 0,rgba(214,168,78,.2),transparent 70%),#0b0906}
 .fv-final h2{font:400 clamp(24px,3.4vw,32px)/1.15 'Cormorant Garamond',serif;color:#fff;margin:0 0 .5rem}
@@ -124,6 +125,16 @@ export default function FeaturedVenuePage({ params }: { params: { slug: string }
       </header>
 
       <main className="fv-wrap">
+        {v.promoVideo && (
+          <section className="fv-card" aria-labelledby="fv-video">
+            <h2 className="fv-h2" id="fv-video"><i className="ti ti-movie" aria-hidden="true" /> Promo video</h2>
+            <video className="fv-video" controls playsInline preload="none" poster={v.promoVideo.poster} aria-label={`${v.name} promo video`}>
+              <source src={v.promoVideo.src} type="video/mp4" />
+            </video>
+            <p className="fv-note" style={{ marginTop: 10 }}>The club&rsquo;s own promo video, from {v.website.replace('https://', '')}.</p>
+          </section>
+        )}
+
         <section className="fv-card" aria-labelledby="fv-about">
           <h2 className="fv-h2" id="fv-about"><i className="ti ti-building-pavilion" aria-hidden="true" /> About the club</h2>
           {v.intro.map(p => <p className="fv-p" key={p}>{p}</p>)}

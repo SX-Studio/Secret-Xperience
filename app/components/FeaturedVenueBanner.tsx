@@ -48,6 +48,8 @@ export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?
         .fvb-art.has-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(8,6,4,.7))}
         .fvb-art.has-photo .fvb-play{z-index:1}
         .fvb-vid{padding:0!important;background:#000}
+        .fvb-big{grid-template-columns:minmax(0,58%) 1fr}
+        .fvb-big .fvb-vid{aspect-ratio:16/9;min-height:0}
         .fvb-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
         .fvb-reel2{position:absolute;right:14px;bottom:14px;text-decoration:none;z-index:2}
         .fvb-reel2:hover{background:#e8c97a;color:#1a1206}.fvb-reel2:hover i{color:#1a1206}
@@ -62,10 +64,10 @@ export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?
         .fvb-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font:400 12.5px/1.4 Poppins,sans-serif;color:rgba(244,236,220,.72)}
         .fvb-meta i{color:#e0b25a;margin-right:4px}
         .fvb-cta{align-self:flex-start;margin-top:4px;padding:9px 18px;border-radius:999px;background:linear-gradient(90deg,#c99a3f,#e8c97a);color:#1a1206;font:700 12.5px/1 Poppins,sans-serif;letter-spacing:.03em}
-        @media(max-width:560px){.fvb{grid-template-columns:1fr}.fvb-art{min-height:190px;padding:18px 0}.fvb-vid{min-height:0;aspect-ratio:16/9}.fvb-body{padding:1.1rem 1.2rem 1.3rem}}
+        @media(max-width:560px){.fvb{grid-template-columns:1fr}.fvb-art{min-height:190px;padding:18px 0}.fvb-vid{min-height:0;aspect-ratio:16/9}.fvb-big{grid-template-columns:1fr}.fvb-big .fvb-vid{aspect-ratio:4/5}.fvb-body{padding:1.1rem 1.2rem 1.3rem}}
         @media(prefers-reduced-motion:reduce){.fvb,.fvb-shine{animation:none;transition:none}.fvb:hover{transform:none}}
       ` }} />
-      <div className="fvb">
+      <div className={`fvb${video && !compact ? ' fvb-big' : ''}`}>
         {video ? (
           <div className="fvb-art fvb-vid">
             <AutoPlayVideo src={video.src} poster={video.poster} label={`${v.name} promo video`} />

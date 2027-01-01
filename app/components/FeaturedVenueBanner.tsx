@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { FEATURED_VENUES } from '../data/featuredVenues'
+import AutoPlayVideo from './AutoPlayVideo'
 
 // Premium banner for a featured venue (app/data/featuredVenues.ts). Opens the
 // venue's own page at /venues/<slug>. Typographic on purpose: it needs no photo,
@@ -67,9 +68,7 @@ export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?
       <div className="fvb">
         {video ? (
           <div className="fvb-art fvb-vid">
-            <video controls playsInline preload="none" poster={video.poster} aria-label={`${v.name} promo video`}>
-              <source src={video.src} type="video/mp4" />
-            </video>
+            <AutoPlayVideo src={video.src} poster={video.poster} label={`${v.name} promo video`} />
           </div>
         ) : (<>
         {renderArt(<>

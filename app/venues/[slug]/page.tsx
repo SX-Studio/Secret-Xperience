@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { FEATURED_VENUES, featuredVenue } from '../../data/featuredVenues'
+import AutoPlayVideo from '../../components/AutoPlayVideo'
 
 // Page of a featured venue (app/data/featuredVenues.ts): what it is, where it is,
 // opening hours, theme days, its social channels and a link to its own website.
@@ -128,9 +129,7 @@ export default function FeaturedVenuePage({ params }: { params: { slug: string }
         {v.promoVideo && (
           <section className="fv-card" aria-labelledby="fv-video">
             <h2 className="fv-h2" id="fv-video"><i className="ti ti-movie" aria-hidden="true" /> Promo video</h2>
-            <video className="fv-video" controls playsInline preload="none" poster={v.promoVideo.poster} aria-label={`${v.name} promo video`}>
-              <source src={v.promoVideo.src} type="video/mp4" />
-            </video>
+            <AutoPlayVideo className="fv-video" src={v.promoVideo.src} poster={v.promoVideo.poster} label={`${v.name} promo video`} />
             <p className="fv-note" style={{ marginTop: 10 }}>The club&rsquo;s own promo video, from {v.website.replace('https://', '')}.</p>
           </section>
         )}

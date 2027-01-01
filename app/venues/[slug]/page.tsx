@@ -67,6 +67,7 @@ const CSS = `
 .fv-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .fv-link{display:flex;gap:13px;align-items:center;padding:15px 16px;border-radius:14px;border:.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);text-decoration:none;transition:border-color .2s}
 .fv-link:hover{border-color:rgba(232,201,122,.7)}
+.fv-reel{border:1px solid rgba(214,168,78,.6);background:linear-gradient(150deg,rgba(214,168,78,.18),rgba(120,40,90,.16))}
 .fv-link i{font-size:26px;color:#e0b25a;flex:none}
 .fv-link b{display:block;font:600 14px/1.3 Poppins,sans-serif;color:#fff}
 .fv-link span{font-size:12.5px;line-height:1.5;color:rgba(236,232,225,.62)}
@@ -175,6 +176,9 @@ export default function FeaturedVenuePage({ params }: { params: { slug: string }
           <h2 className="fv-h2" id="fv-social"><i className="ti ti-player-play" aria-hidden="true" /> Videos &amp; social</h2>
           <p className="fv-p">The club posts its videos, reels and behind-the-scenes clips on its own channels.</p>
           <div className="fv-links">
+            {v.reel && (
+              <a className="fv-link fv-reel" href={v.reel} {...ext}><i className="ti ti-player-play-filled" aria-hidden="true" /><span><b>Watch the reel</b><span>Opens on Instagram · 18+ account, sign-in needed</span></span></a>
+            )}
             {v.videos.map(x => (
               <a className="fv-link" key={x.href} href={x.href} {...ext}><i className="ti ti-player-play" aria-hidden="true" /><span><b>{x.title}</b><span>Watch on {x.platform}</span></span></a>
             ))}

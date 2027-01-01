@@ -4,7 +4,8 @@
 // Business details only, taken from the venue's own public channels — never a
 // person's name. Photos and videos are shown only when the venue supplied the
 // files or agreed to their use: put photos in /public/ads/featured/<slug>/ and
-// list them under `photos`; list public post URLs under `videos`.
+// list them under `photos`; list public post URLs under `videos`. `reel` is a link to the venue's
+// Instagram reel; the video itself is not copied.
 
 export interface FeaturedVenue {
   slug: string
@@ -28,6 +29,8 @@ export interface FeaturedVenue {
   media: { label: string; text: string; href: string; icon: string }[]
   photos: { src: string; alt: string }[]
   videos: { title: string; href: string; platform: string }[]
+  /** Instagram reel linked from the banner and the page (opens on Instagram). */
+  reel?: string
   /** Where and when the details were read. */
   source: string
 }
@@ -83,6 +86,7 @@ export const FEATURED_VENUES: FeaturedVenue[] = [
     ],
     photos: [],
     videos: [],
+    reel: 'https://www.instagram.com/reel/DhVebADzIig/',
     source: "Venue's own website and social channels, read 2027-01-01",
   },
 ]

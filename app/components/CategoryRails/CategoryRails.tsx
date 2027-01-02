@@ -101,17 +101,17 @@ function RailRow({ rail }: { rail: Rail }) {
         </div>
       </header>
       <div ref={ref} className={`crl-rail crl-rows-${rail.rows}`}>
-        {rail.items.map(l => <Card key={l.id} l={l} star={rail.star} />)}
+        {rail.items.map((l, i) => <Card key={l.id} l={l} star={rail.star} look={(i % 6) + 1} />)}
       </div>
     </section>
   )
 }
 
-function Card({ l, star }: { l: L; star?: boolean }) {
+function Card({ l, star, look }: { l: L; star?: boolean; look: number }) {
   const img = l.images![0]
   const adult = ['escorts', 'companionship', 'massage', 'domination'].includes(l.category)
   return (
-    <a className="crl-card" href={`/listings/${l.id}`}>
+    <a className={`crl-card lcs-${look}`} href={`/listings/${l.id}`}>
       <span className="crl-photo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt={l.title} loading="lazy" decoding="async"

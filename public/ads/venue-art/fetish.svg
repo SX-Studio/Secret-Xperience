@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="a" cx="28%" cy="22%" r="80%"><stop offset="0" stop-color="#e8684a" stop-opacity=".55"/><stop offset=".55" stop-color="#e8684a" stop-opacity=".08"/><stop offset="1" stop-color="#120d16" stop-opacity="0"/></radialGradient>
+<radialGradient id="b" cx="85%" cy="90%" r="70%"><stop offset="0" stop-color="#8a1f3a" stop-opacity=".45"/><stop offset="1" stop-color="#120d16" stop-opacity="0"/></radialGradient>
+<filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="s"><feGaussianBlur stdDeviation="16"/></filter>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="800" height="500" fill="#120d16"/><rect width="800" height="500" fill="url(#a)"/><rect width="800" height="500" fill="url(#b)"/>
+<g filter="url(#s)"><circle cx="637" cy="130" r="61" fill="#fff" opacity="0.10"/><circle cx="757" cy="333" r="47" fill="#8a1f3a" opacity="0.05"/><circle cx="794" cy="482" r="29" fill="#e8684a" opacity="0.15"/><circle cx="115" cy="190" r="44" fill="#8a1f3a" opacity="0.18"/><circle cx="556" cy="52" r="50" fill="#fff" opacity="0.09"/><circle cx="221" cy="208" r="31" fill="#8a1f3a" opacity="0.08"/><circle cx="163" cy="390" r="65" fill="#fff" opacity="0.06"/><circle cx="632" cy="227" r="22" fill="#e8684a" opacity="0.07"/><circle cx="214" cy="396" r="27" fill="#e8684a" opacity="0.19"/><circle cx="170" cy="148" r="34" fill="#fff" opacity="0.19"/><circle cx="694" cy="320" r="27" fill="#fff" opacity="0.08"/><circle cx="201" cy="494" r="38" fill="#8a1f3a" opacity="0.09"/><circle cx="424" cy="84" r="23" fill="#8a1f3a" opacity="0.09"/><circle cx="308" cy="418" r="52" fill="#fff" opacity="0.14"/><circle cx="694" cy="362" r="35" fill="#8a1f3a" opacity="0.06"/><circle cx="313" cy="246" r="58" fill="#8a1f3a" opacity="0.10"/></g>
+<path d="M0 410 H800 V500 H0Z" fill="url(#f)"/>
+<g fill="none" stroke="#e8684a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#g)"><rect x="320" y="230" width="160" height="140" rx="18"/><path d="M350 230 v-50 a50 50 0 0 1 100 0 v50"/><circle cx="400" cy="290" r="14"/><path d="M400 304 v30"/>
+<ellipse cx="240" cy="300" rx="44" ry="24"/><ellipse cx="170" cy="300" rx="44" ry="24" transform="rotate(90 170 300)"/><ellipse cx="100" cy="300" rx="44" ry="24"/>
+<ellipse cx="560" cy="300" rx="44" ry="24"/><ellipse cx="630" cy="300" rx="44" ry="24" transform="rotate(90 630 300)"/><ellipse cx="700" cy="300" rx="44" ry="24"/></g>
+<g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="320" y="230" width="160" height="140" rx="18"/><path d="M350 230 v-50 a50 50 0 0 1 100 0 v50"/><circle cx="400" cy="290" r="14"/><path d="M400 304 v30"/>
+<ellipse cx="240" cy="300" rx="44" ry="24"/><ellipse cx="170" cy="300" rx="44" ry="24" transform="rotate(90 170 300)"/><ellipse cx="100" cy="300" rx="44" ry="24"/>
+<ellipse cx="560" cy="300" rx="44" ry="24"/><ellipse cx="630" cy="300" rx="44" ry="24" transform="rotate(90 630 300)"/><ellipse cx="700" cy="300" rx="44" ry="24"/></g>
+</svg>

@@ -491,3 +491,21 @@ What's next (user hasn't asked for these yet, don't do proactively):
 1. `git push -u origin main` (auto-deploys on Vercel)
 2. Check deployment status via GitHub MCP or Vercel dashboard
 3. User confirms in browser at secretxperience.eu (hard refresh if needed)
+
+## 2027 refresh of Xperience & Venues (2027-01-02)
+
+- Nightlife cards without an interior photo now show our own type illustration
+  (`public/ads/venue-art/<type>.svg`, wired through `TYPE_STYLE.art` in
+  `app/nightlife/BelgiumVenues.tsx`) instead of the letter monogram. The
+  "interior photos only" rule still stands: nearly every venue site only shows
+  models, so only Cocoon Brussels and Club Riviera got a real photo
+  (`public/ads/venues-be/`).
+- `app/data/venues.ts`: `website: ''` means the venue's own domain no longer
+  exists (checked 2027-01-02); cards then render without a link. Do not put
+  the old URLs back without checking them.
+- Erotic Advisor blocks automated reading (Cloudflare challenge), so it was not
+  used as a source; facts come from the venues' and organisers' own sites.
+- `events` table: January–February 2027 agenda added for Cocoon Brussels,
+  Acanthus and Le Frisson (source: their agenda pages). Venus Berlin is
+  14–17 Oct 2027 (organiser). eroFame and EroSexpo Lyon had no 2027 dates
+  published; their cards say "Dates to be confirmed".

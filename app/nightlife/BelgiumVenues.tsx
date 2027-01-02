@@ -14,12 +14,13 @@ export interface AgendaEvent {
   image_url: string | null
 }
 
-const TYPE_STYLE: Record<BeType, { icon: string; hue: string; short: string }> = {
-  'Private bars & clubs': { icon: 'ti-glass-cocktail', hue: '#c5a05a', short: 'Private bar' },
-  'Swingers clubs': { icon: 'ti-key', hue: '#e0577f', short: 'Swingers' },
-  'Saunas & massage': { icon: 'ti-droplet', hue: '#4fc3d9', short: 'Sauna' },
-  'Strip clubs': { icon: 'ti-sparkles', hue: '#b07cf0', short: 'Strip club' },
-  Fetish: { icon: 'ti-lock', hue: '#e8684a', short: 'Fetish' },
+// `art` is our own illustration in /public/ads/venue-art, shown when a venue has no interior photo.
+const TYPE_STYLE: Record<BeType, { icon: string; hue: string; short: string; art: string }> = {
+  'Private bars & clubs': { icon: 'ti-glass-cocktail', hue: '#c5a05a', short: 'Private bar', art: 'private-bar' },
+  'Swingers clubs': { icon: 'ti-key', hue: '#e0577f', short: 'Swingers', art: 'swingers' },
+  'Saunas & massage': { icon: 'ti-droplet', hue: '#4fc3d9', short: 'Sauna', art: 'sauna' },
+  'Strip clubs': { icon: 'ti-sparkles', hue: '#b07cf0', short: 'Strip club', art: 'strip-club' },
+  Fetish: { icon: 'ti-lock', hue: '#e8684a', short: 'Fetish', art: 'fetish' },
 }
 
 const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -72,11 +73,8 @@ function VenueCard({ v }: { v: BeVenue }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img ref={imgRef} src={v.image} alt={v.name} loading="lazy" referrerPolicy="no-referrer" onError={() => setImgOk(false)} />
         ) : (
-          <div className="bev-ph">
-            <span className="bev-ph-glow" />
-            <span className="bev-ph-mono" translate="no">{v.name.replace(/^(club|le|la|de|the)\s+/i, '').slice(0, 1)}</span>
-            <i className={`ti ${st.icon}`} aria-hidden="true" />
-          </div>
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={`bev-art${v.name.length % 2 ? ' bev-art-flip' : ''}`} src={`/ads/venue-art/${st.art}.svg`} alt="" aria-hidden="true" loading="lazy" />
         )}
         <span className="bev-pill"><i className={`ti ${st.icon}`} aria-hidden="true" /> {v.label || st.short}</span>
         {!!v.nights?.length && <span className="bev-live">Regular nights</span>}
@@ -87,7 +85,7 @@ function VenueCard({ v }: { v: BeVenue }) {
         {v.note && <p className="bev-note">{v.note}</p>}
         {v.hours && <div className="bev-hours"><i className="ti ti-clock" aria-hidden="true" /> {v.hours}</div>}
         {!!v.tags?.length && <div className="bev-tags">{v.tags.map(t => <span key={t}>{t}</span>)}</div>}
-        <span className="bev-cta">{v.website ? <>Visit website <i className="ti ti-arrow-up-right" aria-hidden="true" /></> : 'Website coming soon'}</span>
+        <span className="bev-cta">{v.website ? <>Visit website <i className="ti ti-arrow-up-right" aria-hidden="true" /></> : 'No website listed'}</span>
       </div>
     </Tag>
   )
@@ -244,12 +242,8 @@ a.bev-it:hover{background:rgba(255,255,255,.06)}
 .bev-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .bev-card:hover .bev-media img{transform:scale(1.05)}
 .bev-media::after{content:'';position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(17,13,19,.85));pointer-events:none}
-.bev-ph{position:relative;overflow:hidden;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--hue) 45%,transparent),transparent 60%),radial-gradient(circle at 80% 85%,color-mix(in srgb,var(--hue) 22%,transparent),transparent 55%),#16111a}
-.bev-ph i{position:absolute;right:14px;bottom:12px;font-size:22px;color:color-mix(in srgb,var(--hue) 85%,#fff);opacity:.9;z-index:1}
-.bev-ph-mono{position:relative;z-index:1;font-family:var(--serif,'Cormorant Garamond',serif);font-style:italic;font-size:96px;line-height:1;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--hue) 75%,#fff);text-shadow:0 0 28px color-mix(in srgb,var(--hue) 55%,transparent)}
-.bev-ph-glow{position:absolute;inset:-30%;background:conic-gradient(from 210deg at 50% 50%,transparent 0deg,color-mix(in srgb,var(--hue) 30%,transparent) 60deg,transparent 140deg,color-mix(in srgb,var(--hue) 18%,transparent) 250deg,transparent 330deg);filter:blur(18px);animation:bevSpin 18s linear infinite}
-@keyframes bevSpin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.bev-ph-glow{animation:none}}
+.bev-art-flip{transform:scaleX(-1)}
+.bev-card:hover .bev-media img.bev-art-flip{transform:scaleX(-1) scale(1.05)}
 .bev-pill{position:absolute;top:12px;left:12px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;background:rgba(10,8,12,.72);backdrop-filter:blur(8px);color:#fff;font:600 11px var(--sans,'Poppins',sans-serif);border:.5px solid color-mix(in srgb,var(--hue) 60%,transparent)}
 .bev-pill i{color:var(--hue)}
 .bev-live{position:absolute;top:12px;right:12px;z-index:1;padding:5px 10px;border-radius:20px;background:#e0577f;color:#fff;font:700 10px var(--sans,'Poppins',sans-serif);letter-spacing:.06em;text-transform:uppercase}
@@ -271,6 +265,5 @@ a.bev-it:hover{background:rgba(255,255,255,.06)}
   .bev-note{display:none}
   .bev-pill{top:8px;left:8px;padding:4px 8px;font-size:10px}
   .bev-live{display:none}
-  .bev-ph-mono{font-size:64px}
 }
 `

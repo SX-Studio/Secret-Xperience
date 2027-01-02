@@ -7,6 +7,7 @@ export type Venue = {
   city: string
   country: 'Belgium' | 'Germany' | 'Netherlands' | 'France'
   category: VenueCategory
+  /** Empty when the venue's own site no longer exists (checked 2027-01-02). */
   website: string
   image: string
 }
@@ -32,23 +33,23 @@ export const VENUE_CATEGORY_ORDER: VenueCategory[] = [
 
 export const venues: Venue[] = [
   // ── Gentlemen's Clubs & Bars ──────────────────────────────────────────────
-  { name: 'Funny Horse Club', city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://www.funnyhorse.be/', image: '/ads/venues/funny-horse-club-0c3.jpg' },
-  { name: 'Dorsia Club', city: 'Antwerp', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://www.dorsiaclub.be/index.html', image: '/ads/venues/dorsia-club-982.jpg' },
-  { name: 'New Club Cocoon', city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://www.newclubcocoon.com/site2015/index.php', image: '/ads/venues/new-club-cocoon-ecb.jpg' },
-  { name: 'Amnesia Night Club', city: 'Antwerp', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://www.clubamnesia.be', image: '/ads/venues/amnesia-night-club-2f0.jpg' },
+  { name: 'Funny Horse Club', city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: '', image: '/ads/venues/funny-horse-club-0c3.jpg' },
+  { name: 'Dorsia Club', city: 'Antwerp', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'https://dorsiaclub.be/', image: '/ads/venues/dorsia-club-982.jpg' },
+  { name: 'New Club Cocoon', city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'https://cocoonbrussels.com/en', image: '/ads/venues/new-club-cocoon-ecb.jpg' },
+  { name: 'Amnesia Night Club', city: 'Antwerp', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: '', image: '/ads/venues/amnesia-night-club-2f0.jpg' },
   { name: 'Bodytalk', city: 'Antwerp', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://www.bodytalk69.be', image: '/ads/venues/bodytalk-c9e.jpg' },
-  { name: 'Dox', city: 'Antwerp', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://www.doxgirls.eu', image: '/ads/venues/dox-608.jpg' },
+  { name: 'Dox', city: 'Antwerp', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: '', image: '/ads/venues/dox-608.jpg' },
   { name: 'Myoo', city: 'Antwerp', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://www.myoo.be/', image: '/ads/venues/myoo-0a9.jpg' },
   { name: 'Silk', city: 'Antwerp', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://www.club-silk.be/', image: '/ads/venues/silk-052.jpg' },
   { name: 'XS Gentlemens Club', city: 'Antwerp', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://xsgentlemensclub.com/', image: '/ads/venues/xs-652.jpg' },
-  { name: "Charlie's Angels Bar", city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://www.sexy-charlies-angels.com/', image: '/ads/venues/charlie-s-angels-bar-37c.jpg' },
-  { name: 'Clara Moore', city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://en.claramoore.be/', image: '/ads/venues/clara-moore-df6.jpg' },
+  { name: "Charlie's Angels Bar", city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: '', image: '/ads/venues/charlie-s-angels-bar-37c.jpg' },
+  { name: 'Clara Moore', city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'https://claramoore.be/', image: '/ads/venues/clara-moore-df6.jpg' },
   { name: 'Le VIP', city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://www.euro-vip.com/home_2009.php', image: '/ads/venues/le-vip-02e.jpg' },
-  { name: 'Love Bar Room', city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'https://love-bar-room.be/', image: '/ads/venues/love-bar-room-ed7.jpg' },
-  { name: 'Mademoiselle X', city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://www.mellex.be/', image: '/ads/venues/mademoiselle-x-c39.jpg' },
+  { name: 'Love Bar Room', city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: '', image: '/ads/venues/love-bar-room-ed7.jpg' },
+  { name: 'Mademoiselle X', city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: '', image: '/ads/venues/mademoiselle-x-c39.jpg' },
   { name: 'Mary Hash', city: 'Brussels', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://maryhash.be', image: '/ads/venues/mary-hash-c8e.jpg' },
   { name: 'Club Privé 337', city: 'Mouscron', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://leclub337.com/', image: '/ads/venues/club-prive-337-1783277776583-TDT8X9IWWkRj3dFt.jpg' },
-  { name: 'Club Riviera', city: 'Harelbeke', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'http://www.clubriviera.be/', image: '/ads/venues/club-riviera-1783557368044-ecrRbMH4TCMTbIP8.png' },
+  { name: 'Club Riviera', city: 'Harelbeke', country: 'Belgium', category: "Gentlemen's Clubs & Bars", website: 'https://www.clubriviera.be/', image: '/ads/venues/club-riviera-1783557368044-ecrRbMH4TCMTbIP8.png' },
 
   // ── Erotic Massage & Sauna ────────────────────────────────────────────────
   { name: 'De Massagerie', city: 'Antwerp', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://www.massagerie.be/', image: '/ads/venues/de-massagerie-1784026570650-SUv7pxOR5Bf8emSX.jpg' },
@@ -58,21 +59,21 @@ export const venues: Venue[] = [
   { name: 'Janphen Thai Massage', city: 'Mechelen', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://www.janphenmassage.be/', image: '/ads/venues/janphen-thai-massage-1783681570521-B37fmoOyCvaT01KG.jpg' },
   { name: 'Bhumjai Thai Massage', city: 'Wommelgem', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://bhumjai.be/', image: '/ads/venues/bhumjai-thai-massage-H5OfHbjpd42L56fs.jpg' },
   { name: 'Alizée Détente', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://www.alizeedetente.com/', image: '/ads/venues/alizee-detente-1783442171808-G2EYXcq82ZR104cE.jpg' },
-  { name: 'Aphrodite', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://www.massageaphrodite.be/en/our-center', image: '/ads/venues/aphrodite-557.jpg' },
+  { name: 'Aphrodite', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: '', image: '/ads/venues/aphrodite-557.jpg' },
   { name: 'Aqua Massage', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://www.aquamassagesauna.com/site/welkom-en/', image: '/ads/venues/aqua-massage-d63.jpg' },
   { name: 'Aqua Massage Sauna', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://www.aquamassagesauna.com/', image: '/ads/venues/aqua-massage-sauna-1783452371575-La6BGlb9MZMkqdh0.png' },
   { name: 'Bo Karma', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'https://www.bokarma.be/', image: '/ads/venues/bo-karma-723.jpg' },
-  { name: 'Jardins Secret', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://www.jardins-secret.be/fr/centre-massage-1830', image: '/ads/venues/jardins-secret-0db.jpg' },
-  { name: 'Le Hammam', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'https://www.lehammam.be/', image: '/ads/venues/le-hammam-b94.jpg' },
+  { name: 'Jardins Secret', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: '', image: '/ads/venues/jardins-secret-0db.jpg' },
+  { name: 'Le Hammam', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: '', image: '/ads/venues/le-hammam-b94.jpg' },
   { name: 'Sweetness', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://www.sweetness-massage.be/', image: '/ads/venues/sweetness-dd6.jpeg' },
   { name: 'Vertigo', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://vertigobrusselsmassage.be/', image: '/ads/venues/vertigo-994.jpg' },
-  { name: 'Anna Berry Louise', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://annaberry.be/en/salon-louise/', image: '/ads/venues/anna-berry-louise-53d.jpg' },
-  { name: 'Anna Berry Schuman', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'https://annaberry.be/en/salon-schuman/', image: '/ads/venues/anna-berry-schuman-bbb.jpg' },
+  { name: 'Anna Berry Louise', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'https://annaberry.be/', image: '/ads/venues/anna-berry-louise-53d.jpg' },
+  { name: 'Anna Berry Schuman', city: 'Brussels', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'https://annaberry.be/', image: '/ads/venues/anna-berry-schuman-bbb.jpg' },
   { name: 'Victoria Secret Garden', city: 'Meise', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://www.victoriasecretgarden.be/', image: '/ads/venues/victoria-secret-garden-1784272272921-ryCByQFn6BXJosbV.jpg' },
   { name: 'Dreams Club', city: 'Wevelgem', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'http://www.dreams-erotic-massage.be/', image: '/ads/venues/dreams-club-1783588270207-kwsuwxfBDX9exvb5.jpg' },
 
   // ── Strip Clubs ───────────────────────────────────────────────────────────
-  { name: 'Abilux Stripclub', city: 'Antwerp', country: 'Belgium', category: 'Strip Clubs', website: 'http://abilux.be/', image: '/ads/venues/abilux-stripclub-8dd.jpg' },
+  { name: 'Abilux Stripclub', city: 'Antwerp', country: 'Belgium', category: 'Strip Clubs', website: '', image: '/ads/venues/abilux-stripclub-8dd.jpg' },
 
   // ── Swingers Clubs ────────────────────────────────────────────────────────
   { name: 'Le Frisson', city: 'Pin (Habay)', country: 'Belgium', category: 'Swingers Clubs', website: 'http://lefrisson.be/', image: '/ads/venues/le-frisson-1783278076463-EAwQyohdbNkQunVf.jpg' },

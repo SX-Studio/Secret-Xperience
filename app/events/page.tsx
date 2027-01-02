@@ -207,8 +207,6 @@ export default function EventsPage() {
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 14, maxWidth: 880 }}>
                 {[
-                  { title: 'ERO-EXPO ANTWERP', date: '09–11 October 2026', venue: 'Antwerp Expo' },
-                  { title: 'ERO-EXPO HASSELT', date: '06–08 November 2026', venue: 'Trixxo Arena' },
                   { title: 'ERO-EXPO ANTWERP', date: '13–14 February 2027', venue: 'Antwerp Expo' },
                 ].map((ev, i) => (
                   <a key={i} href="https://ero-expo.fairtix.io/" target="_blank" rel="noopener noreferrer nofollow" style={{ display: 'block', background: 'rgba(16,14,18,0.92)', border: '1.5px solid #ff2ecc', borderRadius: 16, padding: '1.1rem 1.2rem', textDecoration: 'none', transition: 'transform .15s, box-shadow .2s', boxShadow: '0 0 0 rgba(255,46,204,0)' }}
@@ -269,7 +267,7 @@ export default function EventsPage() {
         </div>
       )}
 
-      {/* ══ KAMASUTRA BEURS — Netherlands, October 2026 edition ══ */}
+      {/* ══ KAMASUTRA BEURS — Netherlands, March 2027 edition (dates from kamasutra.nl, 2027-01-02) ══ */}
       {(country === 'All' || country === 'Netherlands') && (category === 'All' || category === 'lifestyle' || category === 'expo') && (
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '3rem 1.5rem 0' }}>
           <a href="https://presaleksa.blue.nl/" target="_blank" rel="noopener noreferrer nofollow" aria-label="Kamasutra beurs tickets" style={{ display: 'block', position: 'relative', overflow: 'hidden', borderRadius: 20, border: '1px solid rgba(220,30,40,0.55)', minHeight: 320, boxShadow: '0 14px 44px rgba(0,0,0,0.55)', textDecoration: 'none', transition: 'transform .15s, border-color .2s' }}
@@ -280,12 +278,12 @@ export default function EventsPage() {
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(10,8,10,0.85) 0%, transparent 45%)' }} />
             <div style={{ position: 'absolute', top: 0, left: 0, padding: '14px 22px', background: 'rgba(20,26,38,0.94)', borderBottomRightRadius: 14, display: 'flex', alignItems: 'center', gap: 12 }}>
               <span style={{ fontFamily: 'var(--serif)', fontSize: 22, letterSpacing: '0.12em', color: '#fff' }}>KAMASUTRA</span>
-              <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '0.14em', color: '#e02030', textTransform: 'uppercase' }}>October 2026 Edition · 🇳🇱 Nederland</span>
+              <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '0.14em', color: '#e02030', textTransform: 'uppercase' }}>March 2027 Edition · 🇳🇱 Nederland</span>
             </div>
             <div style={{ position: 'absolute', left: 22, right: 22, bottom: 20, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div style={{ color: '#fff' }}>
                 <div style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(19px,3vw,27px)', lineHeight: 1.15, textShadow: '0 2px 12px rgba(0,0,0,0.8)' }}>Nederland&apos;s grootste <em style={{ fontStyle: 'italic', color: '#ff4550' }}>erotische beurs</em></div>
-                <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.75)', marginTop: 4, textShadow: '0 1px 8px rgba(0,0,0,0.8)' }}>29, 30, 31 oktober &amp; 1 november 2026 · Early bird tickets nu verkrijgbaar</div>
+                <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.75)', marginTop: 4, textShadow: '0 1px 8px rgba(0,0,0,0.8)' }}>26, 27, 28 &amp; 29 maart 2027 · Tickets via de officiële ticketshop</div>
               </div>
               <span style={{ display: 'inline-block', padding: '13px 30px', background: '#e02030', borderRadius: 10, color: '#fff', fontSize: 14.5, fontWeight: 700, letterSpacing: '0.02em', whiteSpace: 'nowrap' }}>Buy tickets →</span>
             </div>

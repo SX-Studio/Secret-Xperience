@@ -3,7 +3,7 @@
 //
 // Two sources:
 //  1. the Belgian entries of app/data/venues.ts (photos already in /public/ads/venues)
-//  2. EXTRA below — venues found in public sources on 2026-11-25 (address,
+//  2. EXTRA below — venues found in public sources on 2026-11-25 (websites re-checked 2027-01-02) (address,
 //     hours and regular nights as those sources state them; `source` says where).
 // Regular nights feed the agenda on the page; one-off events come from the
 // `events` table (Admin → Events). Business details only — never a person's name.
@@ -73,7 +73,7 @@ const FROM_DIRECTORY: BeVenue[] = venues
     type: STRIP_OVERRIDE.has(v.name) ? 'Strip clubs' : TYPE_FROM_CATEGORY[v.category]!,
     city: CITY_OVERRIDE[v.city] || v.city,
     label: v.category === 'Erotic Massage & Sauna' && !/sauna|hammam/i.test(v.name) ? 'Massage' : undefined,
-    website: v.website,
+    website: v.website || undefined,
     image: MODEL_PHOTOS.has(v.name) ? undefined : v.image,
   }))
 
@@ -130,6 +130,13 @@ const EXTRA: BeVenue[] = [
 
 // Directory entries that EXTRA describes in more detail.
 const FROM_DIRECTORY_ENRICH: Record<string, Partial<BeVenue>> = {
+  // Interior / building photos from the venues' own sites, saved locally (2027-01-02).
+  // Every other venue site only shows models, so those cards use the type
+  // illustration in /public/ads/venue-art instead (see BelgiumVenues.tsx).
+  'new-club-cocoon': {
+    address: 'Chaussée de Louvain 42, 1210 Brussels',
+    image: '/ads/venues-be/cocoon-brussels.webp',
+  },
   'le-frisson': {
     address: 'Rue Albert 1er 134, 6810 Pin (Chiny)',
     note: 'Libertine club in the Belgian Ardennes with a sauna, jacuzzi, mezzanine and themed alcoves; known for large themed evenings.',
@@ -197,6 +204,7 @@ const FROM_DIRECTORY_ENRICH: Record<string, Partial<BeVenue>> = {
     note: 'Social bar promising a relaxed atmosphere, security and discretion.',
   },
   'club-riviera': {
+    image: '/ads/venues-be/club-riviera.webp',
     address: 'Kortrijksesteenweg 227, 8530 Harelbeke',
     hours: 'Sun–Thu 17:00–03:00 · Fri–Sat 18:00–05:00',
     note: "Gentlemen's club near Kortrijk with striptease shows, lap dances and private rooms with jacuzzi; own parking.",

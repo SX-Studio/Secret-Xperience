@@ -535,3 +535,8 @@ What's next (user hasn't asked for these yet, don't do proactively):
 - `app/components/Content24Banner.tsx` advertises the owner's own app Content24 Marketplace on the homepage (portal into `#content24Mount`, between All My Links and Shop the Look; owner moved it there 2027-01-02) and near the top of `/creators`. Logo `public/promos/content24-mark.webp` is Content24's own mark.
 - The link is `rel="noopener noreferrer"` so the click sends no referrer: the two sites stay separate for a processor reviewing either. Never add a link back from Content24 to this site.
 - No App Store / Google Play badges: on 2027-01-02 those buttons on content24market.space opened its `/login` page, not a store listing.
+
+## Homepage listing card looks (2027-01-02)
+
+- Owner chose six looks taken in turn by card position (`lcs-1`..`lcs-6` in `app/globals.css`: gold glow, neon pink, neon cyan, navy, gradient edge, navy + gold + cyan pill) for the homepage grid (`app/page.tsx` renderCards) and all category rails (`CategoryRails.tsx`), plus a pop-out (scale 1.07) on hover, focus and press. The look says nothing about the advertiser; Premium is still marked by its star.
+- The rails and grid pages carry padding so the glow and the enlarged card are not clipped; keep it when changing those containers.

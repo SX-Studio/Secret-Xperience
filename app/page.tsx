@@ -1535,7 +1535,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
         if (countEl) countEl.textContent = '0 listings'
         return
       }
-      container.innerHTML = listings.map((l: any) => {
+      container.innerHTML = listings.map((l: any, cardIdx: number) => {
         const badges: any[] = []
         const isFeatured = l.featured_until && new Date(l.featured_until) > new Date()
         const isLive = liveProviderIds.has(l.profile_id || '')
@@ -1566,7 +1566,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
         const ff = l.image_focus && l.images && l.images[0] ? l.image_focus[l.images[0]] : null
         const firstZoom = ff && typeof ff.z === 'number' && ff.z > 1 ? `transform:scale(${ff.z});transform-origin:${ff.ox ?? 50}% ${ff.oy ?? 50}%;` : ''
         const hasSlider = l.images && l.images.length > 1
-        return `<div class="card" role="listitem" tabindex="0"
+        return `<div class="card lcs-${(cardIdx % 6) + 1}" role="listitem" tabindex="0"
           data-lid="${l.id||''}" data-pid="${l.profile_id||''}" data-images="${imgsJson}" data-focus="${focusJson}"
           onclick="window.location.href='/listings/${l.id||''}'"
           style="cursor:pointer">

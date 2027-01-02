@@ -1927,7 +1927,30 @@ html[data-theme="velvet"]:has(#editorialHero) body {
 html[data-theme="dark"]:has(#editorialHero) :is(.wr-section, main.main),
 html[data-theme="velvet"]:has(#editorialHero) :is(.wr-section, main.main) { background: transparent; }
 
-/* Homepage listing cards: fine gold edge and the location line in gold (owner 2027-01-02) */
-.card{border:1px solid rgba(197,160,90,.6)}
-.card:hover{border-color:#e8c97a}
-.card-loc,.card-loc .ti{color:#c5a05a}
+/* Homepage listing cards (owner 2027-01-02): six looks taken in turn (lcs-1..6, set by card position in
+   app/page.tsx and CategoryRails) and a pop-out on hover. Rails and the grid get padding so the glow and
+   the enlarged card are not clipped by their scroll containers. */
+.lcs-1,.lcs-2,.lcs-3,.lcs-4,.lcs-5,.lcs-6{position:relative;border-style:solid!important;border-width:1px!important;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s!important;will-change:transform}
+.lcs-1{border-color:rgba(197,160,90,.75)!important;box-shadow:0 6px 18px rgba(197,160,90,.26)}
+.lcs-2{border-color:#ff3ea5!important;box-shadow:0 0 14px rgba(255,62,165,.5)}
+.lcs-3{border-color:#22e3ff!important;box-shadow:0 0 14px rgba(34,227,255,.45)}
+.lcs-4{border-color:#2f4fa8!important;background:#0b1b3f!important;box-shadow:0 8px 18px rgba(5,12,40,.65)}
+.lcs-5{border:2px solid transparent!important;background:linear-gradient(#141033,#141033) padding-box,linear-gradient(135deg,#a855f7,#ff3ea5,#ff8a3d) border-box!important;box-shadow:0 0 16px rgba(168,85,247,.42)}
+.lcs-6{border-color:rgba(197,160,90,.8)!important;background:#0b1b3f!important;box-shadow:0 0 14px rgba(34,227,255,.28)}
+.lcs-1 :is(.card-loc,.crl-city),.lcs-4 :is(.card-loc,.crl-city){color:#d4b06a}
+.lcs-2 :is(.card-loc,.crl-city){color:#ff6fc0}
+.lcs-3 :is(.card-loc,.crl-city){color:#5feaff}
+.lcs-5 :is(.card-loc,.crl-city){color:#ff9ad5}
+.lcs-6 :is(.card-loc,.crl-city){color:#5feaff;background:rgba(34,227,255,.14);border:1px solid rgba(34,227,255,.55);border-radius:999px;padding:0 7px;align-self:flex-start;max-width:100%}
+.lcs-1 .card-loc .ti,.lcs-2 .card-loc .ti,.lcs-3 .card-loc .ti,.lcs-4 .card-loc .ti,.lcs-5 .card-loc .ti,.lcs-6 .card-loc .ti{color:inherit}
+:is(.lcs-1,.lcs-2,.lcs-3,.lcs-4,.lcs-5,.lcs-6):is(:hover,:focus-visible,:active){transform:scale(1.07)!important;z-index:6}
+.lcs-1:is(:hover,:focus-visible,:active){box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 22px rgba(197,160,90,.5)}
+.lcs-2:is(:hover,:focus-visible,:active){box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 26px rgba(255,62,165,.75)}
+.lcs-3:is(:hover,:focus-visible,:active){box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 26px rgba(34,227,255,.7)}
+.lcs-4:is(:hover,:focus-visible,:active){box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 22px rgba(47,79,168,.8)}
+.lcs-5:is(:hover,:focus-visible,:active){box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 28px rgba(168,85,247,.7)}
+.lcs-6:is(:hover,:focus-visible,:active){box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 24px rgba(34,227,255,.55)}
+.crl-rail{padding:14px 10px 16px!important;margin:-14px -10px -14px;scroll-padding-left:10px}
+#listingCards>.lc-page{padding:14px 10px 16px}
+@media(prefers-reduced-motion:reduce){.lcs-1,.lcs-2,.lcs-3,.lcs-4,.lcs-5,.lcs-6{transition:none!important}:is(.lcs-1,.lcs-2,.lcs-3,.lcs-4,.lcs-5,.lcs-6):is(:hover,:focus-visible,:active){transform:none!important}}

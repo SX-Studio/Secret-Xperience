@@ -1926,3 +1926,8 @@ html[data-theme="velvet"]:has(#editorialHero) body {
 /* Let the silk show through the big homepage sections. */
 html[data-theme="dark"]:has(#editorialHero) :is(.wr-section, main.main),
 html[data-theme="velvet"]:has(#editorialHero) :is(.wr-section, main.main) { background: transparent; }
+
+/* Homepage listing cards: fine gold edge and the location line in gold (owner 2027-01-02) */
+.card{border:1px solid rgba(197,160,90,.6)}
+.card:hover{border-color:#e8c97a}
+.card-loc,.card-loc .ti{color:#c5a05a}

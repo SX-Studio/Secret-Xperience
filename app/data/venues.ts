@@ -232,4 +232,15 @@ export const venues: Venue[] = [
   { name: 'Le Vahine', city: 'Marseille', country: 'France', category: "Gentlemen's Clubs & Bars", website: 'http://www.levahine.com/index.html', image: '/ads/venues/le-vahine-644.jpg' },
   { name: 'LEden', city: 'Marseille', country: 'France', category: "Gentlemen's Clubs & Bars", website: 'https://www.clubpriveeden.fr/', image: '/ads/venues/leden-b60.jpg' },
   { name: 'Les Thermes', city: 'Marseille', country: 'France', category: "Gentlemen's Clubs & Bars", website: 'http://www.lesthermesclub.fr/', image: '/ads/venues/les-thermes-674.jpg' },
+  // ── Added 2027-01-02: each checked on the venue's own website (name, town, live site); photo from that site ──
+  { name: 'Acanthus', city: 'Harelbeke', country: 'Belgium', category: 'Swingers Clubs', website: 'https://www.acanthus.be/', image: '/ads/venues-be/acanthus.webp' },
+  { name: 'Eroxx', city: 'Balen', country: 'Belgium', category: 'Swingers Clubs', website: 'https://www.eroxx.be/', image: '/ads/venues-be/eroxx.webp' },
+  { name: 'The Boots', city: 'Antwerp', country: 'Belgium', category: 'Domina & Fetish', website: 'https://www.the-boots.com/', image: '/ads/venues-be/the-boots.webp' },
+  { name: 'Spades4Gents', city: 'Ghent', country: 'Belgium', category: 'Erotic Massage & Sauna', website: 'https://spades4gents.be/', image: '/ads/venues-be/spades4gents.webp' },
+  { name: 'KitKatClub', city: 'Berlin', country: 'Germany', category: 'Domina & Fetish', website: 'https://www.kitkatclub.org/', image: '/ads/venues-be/kitkatclub.webp' },
+  { name: 'Club Church', city: 'Amsterdam', country: 'Netherlands', category: 'Domina & Fetish', website: 'https://www.clubchurch.nl/', image: '' },
+  { name: 'Pascha', city: 'Cologne', country: 'Germany', category: 'Brothels & Laufhaus', website: 'https://www.pascha.de/', image: '/ads/venues-be/pascha.webp' },
+  { name: 'FKK Sharks', city: 'Darmstadt', country: 'Germany', category: 'Erotic Massage & Sauna', website: 'https://www.fkk-sharks.de/', image: '/ads/venues-be/fkk-sharks.webp' },
+  { name: 'FKK Oase', city: 'Friedrichsdorf', country: 'Germany', category: 'Erotic Massage & Sauna', website: 'https://www.fkk-oase.de/', image: '/ads/venues-be/fkk-oase.webp' },
+  { name: 'Samya', city: 'Cologne', country: 'Germany', category: 'Erotic Massage & Sauna', website: 'https://www.samya.de/', image: '/ads/venues-be/samya.webp' },
 ]

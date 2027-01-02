@@ -28,6 +28,7 @@ function VenueCard({ v }: { v: Venue }) {
       }}
     >
       <div className="venue-photo" style={{ position: 'relative', height: 150, background: 'linear-gradient(135deg, rgba(197,160,90,0.18), rgba(20,14,26,0.6))' }}>
+        {v.image && (<>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={v.image}
@@ -36,6 +37,7 @@ function VenueCard({ v }: { v: Venue }) {
           onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
+        </>)}
       </div>
       <div className="venue-body" style={{ padding: '12px 14px 14px' }}>
         <div style={{ font: '400 17px/1.2 "Cormorant Garamond", Georgia, serif', color: '#f2ede4' }}>{v.name}</div>

@@ -509,3 +509,11 @@ What's next (user hasn't asked for these yet, don't do proactively):
   Acanthus and Le Frisson (source: their agenda pages). Venus Berlin is
   14–17 Oct 2027 (organiser). eroFame and EroSexpo Lyon had no 2027 dates
   published; their cards say "Dates to be confirmed".
+- Owner 2027-01-02 (later the same day): a model photo taken from the venue's
+  OWN website may be used as that venue's card image. This relaxes the
+  2026-11-25 "interior photos only" rule for own-site photos only; third-party
+  directory photos stay excluded (`MODEL_PHOTOS`). Chosen photos avoid explicit
+  nudity and recognisable faces where the site offered a choice; saved in
+  `public/ads/venues-be/`. Ten venues were added to `app/data/venues.ts`, each
+  checked on its own live website. `job_posts` was left empty: job ads are only
+  posted when the employer submits them.

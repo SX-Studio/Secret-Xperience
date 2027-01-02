@@ -9,8 +9,14 @@ import AutoPlayVideo from './AutoPlayVideo'
 // Premium banner for a featured venue (app/data/featuredVenues.ts). Opens the
 // venue's own page at /venues/<slug>. Typographic on purpose: it needs no photo,
 // and shows the venue's first photo only once one has been supplied.
+// Without a slug it renders one banner per featured venue, in the order of the data file.
 export default function FeaturedVenueBanner({ slug, portalTo, compact }: { slug?: string; portalTo?: string; compact?: boolean }) {
-  const v = slug ? FEATURED_VENUES.find(x => x.slug === slug) : FEATURED_VENUES[0]
+  if (!slug) return <>{FEATURED_VENUES.map(x => <OneBanner key={x.slug} slug={x.slug} portalTo={portalTo} compact={compact} />)}</>
+  return <OneBanner slug={slug} portalTo={portalTo} compact={compact} />
+}
+
+function OneBanner({ slug, portalTo, compact }: { slug: string; portalTo?: string; compact?: boolean }) {
+  const v = FEATURED_VENUES.find(x => x.slug === slug)
   const [mountEl, setMountEl] = useState<HTMLElement | null>(null)
 
   useEffect(() => {

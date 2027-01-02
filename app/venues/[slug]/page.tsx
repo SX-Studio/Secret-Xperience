@@ -175,12 +175,14 @@ export default function FeaturedVenuePage({ params }: { params: { slug: string }
           </section>
         </div>
 
+        {v.themeDays.length > 0 && (
         <section className="fv-card" aria-labelledby="fv-days">
           <h2 className="fv-h2" id="fv-days"><i className="ti ti-calendar-star" aria-hidden="true" /> Weekly theme days</h2>
           <div className="fv-days">
             {v.themeDays.map(t => <div className="fv-day" key={t.day}><small>{t.day}</small><b>{t.title}</b>{t.text && <span>{t.text}</span>}</div>)}
           </div>
         </section>
+        )}
 
         <section className="fv-card" aria-labelledby="fv-social">
           <h2 className="fv-h2" id="fv-social"><i className="ti ti-player-play" aria-hidden="true" /> Videos &amp; social</h2>

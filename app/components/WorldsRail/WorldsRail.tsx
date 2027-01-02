@@ -25,7 +25,7 @@ const WORLDS: { label: string; slug: string; route: string; }[] = [
 
 export default function WorldsRail() {
   return (
-    <section className="wr-section" data-screen-label="Thirteen worlds">
+    <section className="wr-section wr-emerald" data-screen-label="Thirteen worlds">
       <div className="wr-inner">
         <header className="wr-head">
           <div>

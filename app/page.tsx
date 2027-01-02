@@ -6,6 +6,7 @@ import CategoryRails from './components/CategoryRails/CategoryRails'
 import StoutrKeys from './components/StoutrKeys/StoutrKeys'
 import PremiumBanner from './components/PremiumBanner/PremiumBanner'
 import FeaturedVenueBanner from './components/FeaturedVenueBanner'
+import Content24Banner from './components/Content24Banner'
 import JoyBanner from './components/JoyBanner/JoyBanner'
 import LiveBanner from './components/LiveBanner/LiveBanner'
 import WorldsRail from './components/WorldsRail/WorldsRail'
@@ -2408,6 +2409,8 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
         <StoutrKeys />
         {/* Featured venue (app/data/featuredVenues.ts) — directly under the Stoutr ad (owner 2027-01-01), opens /venues/<slug> */}
         <FeaturedVenueBanner />
+        {/* Own app ad, under the featured venues (owner 2027-01-02) */}
+        <Content24Banner />
       </div>
 
       <div dangerouslySetInnerHTML={{ __html: `

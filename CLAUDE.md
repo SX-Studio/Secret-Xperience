@@ -529,3 +529,9 @@ What's next (user hasn't asked for these yet, don't do proactively):
 - Owner sent screenshots of acanthus.be; the details were then read from the club's own home, club and events pages. Nightlife card: prices per night, facilities as tags. `/rentals` gained "Acanthus Private Rooms" (`acanthus-rooms`, links to kamerverhuur-acanthus.be; photo = the club's own room photo).
 - Ten more of the club's own event posters are in `public/events/acanthus/`. Set `events.image_url` to a new file only after the deploy that ships it.
 - Event rows carry the couple price of that weekday in `price_from` (Mon €80, Fri €90, Sat €130) and the full price line in the description. Sunday 14 Feb has no published price.
+
+## Content24 ad frame (2027-01-02)
+
+- `app/components/Content24Banner.tsx` advertises the owner's own app Content24 Marketplace on the homepage (under the featured venue banners) and near the top of `/creators`. Logo `public/promos/content24-mark.webp` is Content24's own mark.
+- The link is `rel="noopener noreferrer"` so the click sends no referrer: the two sites stay separate for a processor reviewing either. Never add a link back from Content24 to this site.
+- No App Store / Google Play badges: on 2027-01-02 those buttons on content24market.space opened its `/login` page, not a store listing.

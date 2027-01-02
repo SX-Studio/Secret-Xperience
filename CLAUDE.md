@@ -517,3 +517,9 @@ What's next (user hasn't asked for these yet, don't do proactively):
   `public/ads/venues-be/`. Ten venues were added to `app/data/venues.ts`, each
   checked on its own live website. `job_posts` was left empty: job ads are only
   posted when the employer submits them.
+
+## Business contacts (2027-01-02)
+
+- `/controlekamer/contacten` lists the public contact details of listed businesses (venues, clubs, saunas, salons, rentals, expos) for outreach. Data lives only in Supabase table `business_contacts` (RLS on, no policies, service role reads) and never in the repo.
+- Role addresses only (info@, contact@, or the business's own name). A named person's address is left out. Individual advertisers (escorts, companions, masseurs) are not in this list.
+- Source is each business's own website. Status per business (`outreach_status`) is set on the page; 'do not contact' and 'declined' are left out of "Copy emails".

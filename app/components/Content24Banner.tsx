@@ -1,15 +1,27 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+
 // Ad frame for Content24 Marketplace, the owner's own group content box app.
 // noreferrer on purpose: SX and Content24 stay separate sites (see CLAUDE.md), so the
 // click carries no referrer. No store badges: the app opens in the browser.
 const URL = 'https://content24market.space/'
 
-export default function Content24Banner({ compact }: { compact?: boolean }) {
+export default function Content24Banner({ compact, portalTo }: { compact?: boolean; portalTo?: string }) {
+  const [mountEl, setMountEl] = useState<HTMLElement | null>(null)
+  useEffect(() => { if (portalTo) setMountEl(document.getElementById(portalTo)) }, [portalTo])
+  if (portalTo) return mountEl ? createPortal(<Frame compact={compact} />, mountEl) : null
+  return <Frame compact={compact} />
+}
+
+function Frame({ compact }: { compact?: boolean }) {
   return (
     <a href={URL} target="_blank" rel="noopener noreferrer" className="c24b" translate="no"
       aria-label="Content24 Marketplace, the 24 hour group content box (opens in a new tab)">
       <style dangerouslySetInnerHTML={{ __html: `
         .c24b{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;overflow:hidden;text-decoration:none;color:#fff;
-          margin:${compact ? '0 0 2.5rem' : '0 0 1.5rem'};padding:22px 26px;border-radius:18px;border:1px solid rgba(168,85,247,.5);
+          margin:${compact ? '0 0 2.5rem' : '0'};padding:22px 26px;border-radius:18px;border:1px solid rgba(168,85,247,.5);
           background:radial-gradient(circle at 88% 120%,rgba(56,189,248,.35),transparent 55%),radial-gradient(circle at 8% -20%,rgba(217,70,239,.3),transparent 55%),linear-gradient(120deg,#070b24,#0d1440 55%,#0a0f30);
           box-shadow:0 14px 44px rgba(0,0,0,.5);transition:transform .2s,border-color .2s,box-shadow .2s}
         .c24b:hover{transform:translateY(-2px);border-color:#d946ef;box-shadow:0 20px 54px rgba(0,0,0,.6),0 0 0 1px rgba(217,70,239,.3)}

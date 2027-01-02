@@ -532,6 +532,6 @@ What's next (user hasn't asked for these yet, don't do proactively):
 
 ## Content24 ad frame (2027-01-02)
 
-- `app/components/Content24Banner.tsx` advertises the owner's own app Content24 Marketplace on the homepage (under the featured venue banners) and near the top of `/creators`. Logo `public/promos/content24-mark.webp` is Content24's own mark.
+- `app/components/Content24Banner.tsx` advertises the owner's own app Content24 Marketplace on the homepage (portal into `#content24Mount`, between All My Links and Shop the Look; owner moved it there 2027-01-02) and near the top of `/creators`. Logo `public/promos/content24-mark.webp` is Content24's own mark.
 - The link is `rel="noopener noreferrer"` so the click sends no referrer: the two sites stay separate for a processor reviewing either. Never add a link back from Content24 to this site.
 - No App Store / Google Play badges: on 2027-01-02 those buttons on content24market.space opened its `/login` page, not a store listing.

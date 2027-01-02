@@ -2409,8 +2409,6 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
         <StoutrKeys />
         {/* Featured venue (app/data/featuredVenues.ts) — directly under the Stoutr ad (owner 2027-01-01), opens /venues/<slug> */}
         <FeaturedVenueBanner />
-        {/* Own app ad, under the featured venues (owner 2027-01-02) */}
-        <Content24Banner />
       </div>
 
       <div dangerouslySetInnerHTML={{ __html: `
@@ -3460,6 +3458,9 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
     </div>
   </section>
 
+  <!-- ══ Content24 own-app ad (React portal, owner 2027-01-02: between All My Links and the boutiques) ══ -->
+  <div id="content24Mount" style="max-width:1320px;margin:0 auto;padding:0 20px 2rem"></div>
+
   <!-- ══ BOUTIQUES / SHOP THE LOOK (React portal — ShopShowcase) ══ -->
   <div id="shopShowcaseMount"></div>
 
@@ -4163,6 +4164,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       <AIAngelsBanner portalTo="aiAngelsMount" />
       <OnlyFansShowcase portalTo="onlyfansShowcaseMount" />
       {/* Partner boutiques — portal between OnlyFans creators and Partners & Links */}
+      <Content24Banner portalTo="content24Mount" />
       <ShopShowcase variant="compact" portalTo="shopShowcaseMount" />
       {/* Visitor-selectable hero styles — 🎨 picker, persists in localStorage */}
       <HeroThemes />

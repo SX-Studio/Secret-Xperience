@@ -1059,7 +1059,7 @@ export default function TokensPage() {
 
       <footer style={{ borderTop: '0.5px solid rgba(197,160,90,0.1)', padding: '2rem 24px', textAlign: 'center' }}>
         <p style={{ fontSize: 11, color: 'rgba(236,232,225,0.25)', fontWeight: 300 }}>
-          © 2026 SecretXperience ·{' '}
+          © 2027 SecretXperience ·{' '}
           <a href="/terms" style={{ color: 'rgba(197,160,90,0.5)', textDecoration: 'none' }}>Terms of Sale</a>
           {' '}·{' '}
           <a href="/privacy" style={{ color: 'rgba(197,160,90,0.5)', textDecoration: 'none' }}>Privacy</a>

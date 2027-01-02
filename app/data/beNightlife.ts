@@ -3,7 +3,7 @@
 //
 // Two sources:
 //  1. the Belgian entries of app/data/venues.ts (photos already in /public/ads/venues)
-//  2. EXTRA below — venues found in public sources on 2026-11-25 (address,
+//  2. EXTRA below — venues found in public sources on 2026-11-25 (websites re-checked 2027-01-02) (address,
 //     hours and regular nights as those sources state them; `source` says where).
 // Regular nights feed the agenda on the page; one-off events come from the
 // `events` table (Admin → Events). Business details only — never a person's name.
@@ -73,7 +73,7 @@ const FROM_DIRECTORY: BeVenue[] = venues
     type: STRIP_OVERRIDE.has(v.name) ? 'Strip clubs' : TYPE_FROM_CATEGORY[v.category]!,
     city: CITY_OVERRIDE[v.city] || v.city,
     label: v.category === 'Erotic Massage & Sauna' && !/sauna|hammam/i.test(v.name) ? 'Massage' : undefined,
-    website: v.website,
+    website: v.website || undefined,
     image: MODEL_PHOTOS.has(v.name) ? undefined : v.image,
   }))
 
@@ -93,7 +93,7 @@ const EXTRA: BeVenue[] = [
     ],
     source: 'parenclubacanthus.be; acanthus.be/nl/events; vice.com',
   },
-  { name: 'Eroxx', type: 'Swingers clubs', city: 'Balen', note: 'Swingers club with a disco and a restaurant.', source: 'vrt.be (2025)' },
+  { name: 'Eroxx', type: 'Swingers clubs', city: 'Balen', address: 'Bert Leysenlaan 20, 2490 Balen', note: 'Swingers club for couples and singles with a disco and a restaurant; themed parties with buffet and drinks included.', website: 'https://www.eroxx.be/', image: '/ads/venues-be/eroxx.webp', source: 'eroxx.be' },
   { name: 'Cap Hot', type: 'Swingers clubs', city: 'Menen', address: 'Rue de Bousbecque 20, 8930 Menen', note: 'Swingers club, recently extended on the ground floor.', source: 'petitfute.com' },
   { name: 'Le Pas-Sage Secret', type: 'Swingers clubs', city: 'Anderlues', address: 'Chaussée de Thuin 429, 6150 Anderlues', note: 'Libertine club built around wellness.', source: 'petitfute.com' },
   { name: 'Le Mi-Noï', type: 'Swingers clubs', city: 'Pecq', address: 'Chaussée de Courtrai 68, 7740 Pecq', note: 'Libertine club.', source: 'petitfute.com' },
@@ -104,7 +104,7 @@ const EXTRA: BeVenue[] = [
   { name: 'Club 3000', type: 'Saunas & massage', city: 'Brussels', address: 'Boulevard Jamar 9, 1060 Brussels', note: 'Large sauna near Brussels-Midi station.', source: 'petitfute.com' },
   { name: 'Macho Sauna', type: 'Saunas & massage', city: 'Brussels', address: 'Rue du Marché au Charbon 106, 1000 Brussels', tags: ['Men only'], note: 'Gay sauna in the city centre.', source: 'misterbandb.com' },
   { name: "L'Oasis", type: 'Saunas & massage', city: 'Brussels', address: 'Rue Van Orley 10, 1000 Brussels', tags: ['Men only'], note: 'Men-only sauna in a renovated townhouse near Botanique and Madou.', source: 'misterbandb.com' },
-  { name: 'Spades4Gents', type: 'Saunas & massage', city: 'Ghent', tags: ['Men only'], note: 'Modern 850 m² gay sauna, walking distance from Gent-Sint-Pieters station; reopened late 2025.', source: 'misterbandb.com' },
+  { name: 'Spades4Gents', type: 'Saunas & massage', city: 'Ghent', address: 'Koning Albertlaan 172, 9000 Ghent', website: 'https://spades4gents.be/', image: '/ads/venues-be/spades4gents.webp', tags: ['Men only'], note: 'Modern 850 m² gay sauna, walking distance from Gent-Sint-Pieters station; reopened late 2025.', source: 'misterbandb.com' },
   { name: "Sauna 't Herenhuis", type: 'Saunas & massage', city: 'Antwerp', address: 'De Lescluzestraat 63, 2600 Antwerp', tags: ['Men only'], note: 'Gay sauna in a converted townhouse with a 15-person jacuzzi, dry sauna and steam room.', source: 'travelgay.com' },
   { name: 'Sauna Aquarius', type: 'Saunas & massage', city: 'Ostend', address: 'Peter Benoitstraat 77, 8400 Ostend', note: 'Sauna in a townhouse with steam room, jacuzzi, cabins and bar; open to couples, bi men and women.', source: 'travelgay.com' },
   { name: 'Max21', type: 'Saunas & massage', city: 'Kortrijk', address: 'Heule, 8501 Kortrijk', note: 'Intimate mixed sauna of about 400 m² with dry sauna and hammam.', source: 'misterbandb.com' },
@@ -122,7 +122,7 @@ const EXTRA: BeVenue[] = [
     source: 'misterbandb.com',
   },
   { name: "The Kinky's", type: 'Fetish', city: 'Antwerp', address: 'Lange Beeldekensstraat 10, 2000 Antwerp', tags: ['Men only', 'Dress code'], note: 'Leather and fetish venue a short walk from the centre.', source: 'petitfute.com; misterbandb.com' },
-  { name: 'The Boots', type: 'Fetish', city: 'Antwerp', address: 'Van Aerdtstraat 22, Antwerp', tags: ['Men only', 'Members card', 'Dress code'], note: 'Leather and fetish club on six floors; membership card bought on site with ID.', source: 'misterbandb.com' },
+  { name: 'The Boots', type: 'Fetish', city: 'Antwerp', address: 'Van Aerdtstraat 22, Antwerp', website: 'https://www.the-boots.com/', image: '/ads/venues-be/the-boots.webp', tags: ['Men only', 'Members card', 'Dress code'], note: 'Leather and fetish club on six floors; membership card bought on site with ID.', source: 'misterbandb.com' },
 
   // ── Strip clubs ──
   { name: "Club 't Hazepad", type: 'Strip clubs', city: 'Antwerp', note: 'Lap club running for more than 20 years.', source: 'maximise.co.uk' },
@@ -130,6 +130,19 @@ const EXTRA: BeVenue[] = [
 
 // Directory entries that EXTRA describes in more detail.
 const FROM_DIRECTORY_ENRICH: Record<string, Partial<BeVenue>> = {
+  // Interior / building photos from the venues' own sites, saved locally (2027-01-02).
+  // Owner 2027-01-02: a model photo from the venue's OWN website may be used as its
+  // card image (this relaxes the 2026-11-25 interiors-only rule; third-party
+  // directory photos stay excluded via MODEL_PHOTOS). Venues whose site is gone
+  // or has no usable image keep the type illustration in /public/ads/venue-art.
+  'anna-berry-louise': { image: '/ads/venues-be/anna-berry.webp' },
+  'anna-berry-schuman': { image: '/ads/venues-be/anna-berry.webp' },
+  'sweetness': { image: '/ads/venues-be/sweetness.webp' },
+  'dorsia-club': { image: '/ads/venues-be/dorsia-club.webp' },
+  'new-club-cocoon': {
+    address: 'Chaussée de Louvain 42, 1210 Brussels',
+    image: '/ads/venues-be/cocoon-brussels.webp',
+  },
   'le-frisson': {
     address: 'Rue Albert 1er 134, 6810 Pin (Chiny)',
     note: 'Libertine club in the Belgian Ardennes with a sauna, jacuzzi, mezzanine and themed alcoves; known for large themed evenings.',
@@ -149,15 +162,18 @@ const FROM_DIRECTORY_ENRICH: Record<string, Partial<BeVenue>> = {
     image: 'https://static.wixstatic.com/media/c67807_c656edfbd6f84f608a8b376359bdfe38~mv2.jpg/v1/fill/w_640,h_760,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/High-End%20Interior%20Photo%20Edit_edited.jpg',
   },
   'bo-karma': {
+    image: '/ads/venues-be/bo-karma.webp',
     address: 'Rue de Livourne 88, 1050 Brussels',
     hours: 'Mon–Fri 10:30–20:00 · Sat–Sun 12:00–18:00',
     note: "Tantric massage salon in Brussels' Louise district, with massages, rituals and workshops.",
   },
   'clara-moore': {
+    image: '/ads/venues-be/clara-moore.webp',
     hours: 'Mon–Fri 11:00–22:00 · Sat–Sun 13:00–19:00',
     note: 'Wellness centre of about 230 m² near central Brussels with tantric massage, aquamassage, jacuzzi and sauna.',
   },
   'alizee-detente': {
+    image: '/ads/venues-be/alizee-detente.webp',
     address: 'Avenue de la Floride 152, 1180 Uccle (Brussels)',
     hours: 'Mon–Fri 10:30–22:00 · Sat 12:00–18:30 · Sun closed',
     note: 'Massage salon in Uccle offering Nuru, tantric and erotic massage, plus a VIP service.',
@@ -169,16 +185,19 @@ const FROM_DIRECTORY_ENRICH: Record<string, Partial<BeVenue>> = {
     website: 'https://vertigomassage.be/',
   },
   'victoria-secret-garden': {
+    image: '/ads/venues-be/victoria-secret-garden.webp',
     address: 'Nieuwelaan 81, 1860 Meise',
     hours: 'Mon–Fri 10:00–20:00 · Sat 12:00–20:00 · with or without appointment',
     note: 'Massage salon offering tantric and erotic massage.',
   },
   'aqua-massage-sauna': {
+    image: '/ads/venues-be/aqua-massage-sauna.webp',
     address: 'Sint-Bernardusstraat 19, 1060 Sint-Gillis (Brussels)',
     hours: 'Mon–Fri 11:00–22:00 · Sat–Sun 12:00–22:00',
     note: 'Massage venue with female and male staff, private rooms and private parking.',
   },
   'mary-hash': {
+    image: '/ads/venues-be/mary-hash.webp',
     city: 'Namur',
     address: 'Boulevard de la Meuse 68, 5100 Namur',
     hours: 'Mon–Fri 09:00–18:00 · weekends closed',
@@ -186,6 +205,7 @@ const FROM_DIRECTORY_ENRICH: Record<string, Partial<BeVenue>> = {
   },
   bodytalk: { website: undefined, note: 'Website currently offline.' },
   'janphen-thai-massage': {
+    image: '/ads/venues-be/janphen-thai-massage.webp',
     address: 'Zandpoortvest 29, 2800 Mechelen',
     hours: 'Mon–Fri 10:00–21:00 · Sat 10:00–18:00',
     note: 'Salon in central Mechelen offering Thai, body and erotic massage.',
@@ -197,6 +217,7 @@ const FROM_DIRECTORY_ENRICH: Record<string, Partial<BeVenue>> = {
     note: 'Social bar promising a relaxed atmosphere, security and discretion.',
   },
   'club-riviera': {
+    image: '/ads/venues-be/club-riviera.webp',
     address: 'Kortrijksesteenweg 227, 8530 Harelbeke',
     hours: 'Sun–Thu 17:00–03:00 · Fri–Sat 18:00–05:00',
     note: "Gentlemen's club near Kortrijk with striptease shows, lap dances and private rooms with jacuzzi; own parking.",

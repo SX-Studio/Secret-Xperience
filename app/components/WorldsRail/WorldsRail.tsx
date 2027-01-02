@@ -4,8 +4,8 @@ import './styles.css'
 
 // The thirteen worlds as a compact rail: two rows that swipe sideways on a phone,
 // a 7-column grid on wider screens. Uses the same branded photos as before
-// (/categories/<slug>.jpg — label and icon are baked into the image), shown
-// uncropped at their own 300:486 ratio.
+// (/categories/<slug>.jpg). The small label baked into the foot of each image is
+// shaded out and the name is drawn large in the middle (owner 2027-01-02).
 
 const WORLDS: { label: string; slug: string; route: string; }[] = [
   { label: 'Escorts',           slug: 'escorts',    route: '/escorts' },
@@ -36,10 +36,11 @@ export default function WorldsRail() {
         </header>
 
         <nav className="wr-rail" aria-label="Thirteen worlds">
-          {WORLDS.map((w) => (
-            <a key={w.route} href={w.route} className="wr-card" aria-label={w.label}>
+          {WORLDS.map((w, i) => (
+            <a key={w.route} href={w.route} className={`wr-card lcs-${(i % 6) + 1}`} aria-label={w.label}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="wr-photo" src={`/categories/${w.slug}.jpg`} alt={w.label} loading="lazy" />
+              <span className="wr-name" aria-hidden="true">{w.label}</span>
             </a>
           ))}
         </nav>

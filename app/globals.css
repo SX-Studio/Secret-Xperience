@@ -1944,13 +1944,14 @@ html[data-theme="velvet"]:has(#editorialHero) :is(.wr-section, main.main) { back
 .lcs-5 :is(.card-loc,.crl-city){color:#ff9ad5}
 .lcs-6 :is(.card-loc,.crl-city){color:#5feaff;background:rgba(34,227,255,.14);border:1px solid rgba(34,227,255,.55);border-radius:999px;padding:0 7px;align-self:flex-start;max-width:100%}
 .lcs-1 .card-loc .ti,.lcs-2 .card-loc .ti,.lcs-3 .card-loc .ti,.lcs-4 .card-loc .ti,.lcs-5 .card-loc .ti,.lcs-6 .card-loc .ti{color:inherit}
-:is(.lcs-1,.lcs-2,.lcs-3,.lcs-4,.lcs-5,.lcs-6):is(:hover,:focus-visible,:active){transform:scale(1.07)!important;z-index:6}
+:is(.lcs-1,.lcs-2,.lcs-3,.lcs-4,.lcs-5,.lcs-6):is(:hover,:focus-visible,:active){transform:scale(1.13)!important;z-index:6}
+.wr-card:is(.lcs-1,.lcs-2,.lcs-3,.lcs-4,.lcs-5,.lcs-6):is(:hover,:focus-visible,:active){transform:scale(1.16)!important}
 .lcs-1:is(:hover,:focus-visible,:active){box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 22px rgba(197,160,90,.5)}
 .lcs-2:is(:hover,:focus-visible,:active){box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 26px rgba(255,62,165,.75)}
 .lcs-3:is(:hover,:focus-visible,:active){box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 26px rgba(34,227,255,.7)}
 .lcs-4:is(:hover,:focus-visible,:active){box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 22px rgba(47,79,168,.8)}
 .lcs-5:is(:hover,:focus-visible,:active){box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 28px rgba(168,85,247,.7)}
 .lcs-6:is(:hover,:focus-visible,:active){box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 24px rgba(34,227,255,.55)}
-.crl-rail{padding:14px 10px 16px!important;margin:-14px -10px -14px;scroll-padding-left:10px}
-#listingCards>.lc-page{padding:14px 10px 16px}
+.crl-rail{padding:20px 14px 22px!important;margin:-20px -14px -20px;scroll-padding-left:14px}
+#listingCards>.lc-page{padding:18px 12px 20px}
 @media(prefers-reduced-motion:reduce){.lcs-1,.lcs-2,.lcs-3,.lcs-4,.lcs-5,.lcs-6{transition:none!important}:is(.lcs-1,.lcs-2,.lcs-3,.lcs-4,.lcs-5,.lcs-6):is(:hover,:focus-visible,:active){transform:none!important}}

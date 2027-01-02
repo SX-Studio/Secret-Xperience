@@ -189,7 +189,7 @@ function CardRotator() {
 
 function NeonNights() {
   return (
-    <section style={{ position: 'relative', overflow: 'hidden', padding: 'clamp(2rem,5vw,4rem) clamp(1rem,4vw,3.5rem)', background: '#0f0817' }}>
+    <section style={{ position: 'relative', overflow: 'hidden', padding: 'clamp(2rem,5vw,4rem) clamp(1rem,4vw,3.5rem)', background: 'transparent' }}>
       <span style={{ position: 'absolute', width: 420, height: 420, borderRadius: '50%', background: 'radial-gradient(circle,rgba(255,60,180,.4),transparent 65%)', right: -80, top: -120, filter: 'blur(10px)' }} />
       <span style={{ position: 'absolute', width: 380, height: 380, borderRadius: '50%', background: 'radial-gradient(circle,rgba(80,200,255,.28),transparent 65%)', left: -100, bottom: -140, filter: 'blur(10px)' }} />
       <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 40, flexWrap: 'wrap' }}>

@@ -37,6 +37,14 @@ export const PRIVATE_SPACES: PrivateSpace[] = [
     url: 'https://intense-experience.be/', source: 'intense-experience.be',
   },
   {
+    slug: 'acanthus-rooms', name: 'Acanthus Private Rooms', city: 'Harelbeke', region: 'West Flanders', country: 'BE',
+    kind: 'Private rooms',
+    blurb: 'Four luxurious private rooms at the Acanthus club, for a whole night or a few hours, also when the club itself is closed.',
+    features: ['Open 24/7', 'Bath & shower (rooms 1 & 4)', 'Shower (rooms 2 & 3)', 'Pay in cash on site'],
+    price: 'Overnight on party nights (18:00–12:00): €110–€130 per room',
+    url: 'https://www.kamerverhuur-acanthus.be/nl', source: 'acanthus.be (read 2027-01-02)',
+  },
+  {
     slug: 'saunaprive', name: 'Saunaprive.eu', city: 'Schaerbeek', region: 'Brussels', country: 'BE',
     kind: 'Private spa',
     blurb: 'A spa reserved entirely for you: pool, jacuzzi, sauna and steam bath. As a couple, with family or friends.',

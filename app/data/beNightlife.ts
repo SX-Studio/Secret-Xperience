@@ -81,8 +81,9 @@ const EXTRA: BeVenue[] = [
   // ── Swingers clubs ──
   {
     name: 'Acanthus', type: 'Swingers clubs', city: 'Harelbeke', address: 'Brugsesteenweg 24b, 8531 Harelbeke',
-    hours: 'Mon 19:00–01:00 · Fri 20:00–03:00 · Sat 20:00–05:00 · couple from €80',
-    note: 'Calls itself the largest swingers club in Flanders: two dance floors, an erotic cinema, garden, saunas and jacuzzis, and a buffet.',
+    hours: 'Mon 19:00–01:00 (couple €80) · Fri 20:00–03:00 (couple €90) · Sat 20:00–05:00 (couple €130)',
+    note: 'Swingers club for couples and singles: three restaurants with its own catering, a disco and lounge bar, a relax area with jacuzzi and sauna, some 30 play rooms (mirror room, four-poster bed, dark room), an erotic cinema and the Extasiapark garden with terrace. No reservation needed. Single man €140 on Monday and Friday; single lady €40 Monday, €45 Friday, €65 Saturday, free on Monday and Friday with the VIB card. Four private rooms can be rented around the clock.',
+    tags: ['3 restaurants', 'Disco', 'Jacuzzi & sauna', 'Erotic cinema', 'Garden', 'Private rooms'],
     website: 'https://www.acanthus.be/',
     // Owner 2026-12-03: the club's own logo (from acanthus.be) as its card photo.
     image: '/events/acanthus/logo.jpg',
@@ -91,7 +92,7 @@ const EXTRA: BeVenue[] = [
       { day: 5, title: 'Friday night', from: '20:00', to: '03:00' },
       { day: 6, title: 'Saturday night', from: '20:00', to: '05:00' },
     ],
-    source: 'parenclubacanthus.be; acanthus.be/nl/events; vice.com',
+    source: 'acanthus.be (home, club and events pages, read 2027-01-02); vice.com',
   },
   { name: 'Eroxx', type: 'Swingers clubs', city: 'Balen', address: 'Bert Leysenlaan 20, 2490 Balen', note: 'Swingers club for couples and singles with a disco and a restaurant; themed parties with buffet and drinks included.', website: 'https://www.eroxx.be/', image: '/ads/venues-be/eroxx.webp', source: 'eroxx.be' },
   { name: 'Cap Hot', type: 'Swingers clubs', city: 'Menen', address: 'Rue de Bousbecque 20, 8930 Menen', note: 'Swingers club, recently extended on the ground floor.', source: 'petitfute.com' },

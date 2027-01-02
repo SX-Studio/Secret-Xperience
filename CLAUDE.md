@@ -523,3 +523,9 @@ What's next (user hasn't asked for these yet, don't do proactively):
 - `/controlekamer/contacten` lists the public contact details of listed businesses (venues, clubs, saunas, salons, rentals, expos) for outreach. Data lives only in Supabase table `business_contacts` (RLS on, no policies, service role reads) and never in the repo.
 - Role addresses only (info@, contact@, or the business's own name). A named person's address is left out. Individual advertisers (escorts, companions, masseurs) are not in this list.
 - Source is each business's own website. Status per business (`outreach_status`) is set on the page; 'do not contact' and 'declined' are left out of "Copy emails".
+
+## Acanthus completed (2027-01-02)
+
+- Owner sent screenshots of acanthus.be; the details were then read from the club's own home, club and events pages. Nightlife card: prices per night, facilities as tags. `/rentals` gained "Acanthus Private Rooms" (`acanthus-rooms`, links to kamerverhuur-acanthus.be; photo = the club's own room photo).
+- Ten more of the club's own event posters are in `public/events/acanthus/`. Set `events.image_url` to a new file only after the deploy that ships it.
+- Event rows carry the couple price of that weekday in `price_from` (Mon €80, Fri €90, Sat €130) and the full price line in the description. Sunday 14 Feb has no published price.

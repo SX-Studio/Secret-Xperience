@@ -8,6 +8,7 @@ import CreatorFeed from './CreatorFeed'
 import CreatorHub from './CreatorHub'
 import CollabsPromo from './CollabsPromo'
 import AIGirlfriendBanner from './AIGirlfriendBanner'
+import Content24Banner from '../components/Content24Banner'
 import OnlyFansShowcase from '../components/OnlyFansShowcase/OnlyFansShowcase'
 import AIAngelsBanner from '../components/AIAngelsBanner'
 import { CURRENT_MODEL } from '../data/modelOfTheMonth'
@@ -172,6 +173,8 @@ export default async function CreatorsPage() {
               </div>
             </div>
           </div>
+
+          <Content24Banner compact />
 
           {/* ALL CREATORS — marketplace grid with filter rail + search (in CreatorFeed) — pinned to top */}
           <div id="latest" style={{ marginBottom: '3rem' }}>

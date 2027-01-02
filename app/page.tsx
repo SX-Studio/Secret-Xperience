@@ -6,6 +6,7 @@ import CategoryRails from './components/CategoryRails/CategoryRails'
 import StoutrKeys from './components/StoutrKeys/StoutrKeys'
 import PremiumBanner from './components/PremiumBanner/PremiumBanner'
 import FeaturedVenueBanner from './components/FeaturedVenueBanner'
+import Content24Banner from './components/Content24Banner'
 import JoyBanner from './components/JoyBanner/JoyBanner'
 import LiveBanner from './components/LiveBanner/LiveBanner'
 import WorldsRail from './components/WorldsRail/WorldsRail'
@@ -3457,6 +3458,9 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
     </div>
   </section>
 
+  <!-- ══ Content24 own-app ad (React portal, owner 2027-01-02: between All My Links and the boutiques) ══ -->
+  <div id="content24Mount" style="max-width:1320px;margin:0 auto;padding:0 20px 2rem"></div>
+
   <!-- ══ BOUTIQUES / SHOP THE LOOK (React portal — ShopShowcase) ══ -->
   <div id="shopShowcaseMount"></div>
 
@@ -4160,6 +4164,7 @@ document.getElementById('msgModal').addEventListener('transitionend',function(){
       <AIAngelsBanner portalTo="aiAngelsMount" />
       <OnlyFansShowcase portalTo="onlyfansShowcaseMount" />
       {/* Partner boutiques — portal between OnlyFans creators and Partners & Links */}
+      <Content24Banner portalTo="content24Mount" />
       <ShopShowcase variant="compact" portalTo="shopShowcaseMount" />
       {/* Visitor-selectable hero styles — 🎨 picker, persists in localStorage */}
       <HeroThemes />
